@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>融合工作台 · 一个网址用全站 | 同构四六级</title>
+<meta name="description" content="把词网、任意词、场景词群、词总表、试卷答题、方法论六种能力装进一个页面，标签切换即可用。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='24' text-anchor='middle' fill='%23f4f0e7'%3E%E8%9E%8D%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.fs-hero{padding:clamp(20px,3vw,34px) 0 8px}
+.fs-hero h1{font-size:clamp(22px,3.2vw,34px); margin:6px 0 8px}
+.fs-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.fs-hero .lede{max-width:76ch; color:var(--ink-2); margin:0; font-size:13.5px}
+.fs-tabs{display:flex; gap:6px; flex-wrap:wrap; margin:12px 0 8px; position:sticky; top:0; z-index:5; background:var(--paper); padding:8px 0}
+.fs-t{border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:7px 13px; font-size:12.5px; cursor:pointer; color:var(--ink-2)}
+.fs-t.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.fs-frame{width:100%; height:78vh; min-height:560px; border:1px solid var(--line); border-radius:var(--r); background:#fff; box-shadow:var(--shadow)}
+.fs-hint{font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-top:6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="hub.html"><span class="brand-mark">同构</span><span class="brand-sub">融合工作台</span></a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="fuse.html" class="active"><i>43</i>融合台</a>
+      <a href="wordnet3.html"><i>39</i>卡片流</a>
+      <a href="deep.html"><i>42</i>深度模式</a>
+      <a href="hub.html"><i>00</i>总目录</a>
+    </nav>
+    <a class="back-link" href="hub.html">← 回到总目录</a>
+  </div>
+</header>
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 24px">
+  <section class="fs-hero">
+    <p class="kicker">一个网址 · 六种能力 · 标签切换</p>
+    <h1>不用来回跳页，<br /><em>六种能力嵌在这一页里。</em></h1>
+    <p class="lede">下面是六块能力：中心词词网、任意词、场景词群、词总表、试卷答题、方法论。点标签即在原地切换，页面状态各自保留。</p>
+    <div class="fs-tabs" id="fsTabs"></div>
+  </section>
+  <iframe class="fs-frame" id="fsFrame" src="wordnet3.html" title="能力面板"></iframe>
+  <p class="fs-hint" id="fsHint">当前：中心词词网（卡片流）</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <div><p class="brand-line">同构四六级</p><p class="foot-note">融合工作台 · 原创整理。</p></div>
+  <div class="foot-cols">
+    <div><span class="mini-label">词</span><a href="wordnet3.html">卡片流</a><a href="root4500b.html">场景词群</a></div>
+    <div><span class="mini-label">法</span><a href="deep.html">深度模式</a><a href="svo-types.html">全题型主谓宾</a></div>
+  </div>
+</div></footer>
+<script>
+(function () {
+  "use strict";
+  var PANELS = [
+    { k: "net", name: "中心词词网", src: "wordnet3.html", hint: "卡片流：12 个中心词 × S/M/W × A/B/C" },
+    { k: "word", name: "任意词", src: "wordnet-word.html", hint: "输入任意四级词，生成它的词网（词族/同缀/同场景/真题）" },
+    { k: "scene", name: "场景词群", src: "root4500b.html", hint: "work + 10 场景，4549 词全列" },
+    { k: "table", name: "词总表", src: "all-words.html", hint: "4549 词按字母排，可搜可筛" },
+    { k: "quiz", name: "试卷答题", src: "quiz-papers.html", hint: "4588 题，判分含主谓宾" },
+    { k: "method", name: "方法论", src: "svo-types.html", hint: "全题型主谓宾 + 本质结构" }
+  ];
+  var cur = PANELS[0].k, frame = document.getElementById("fsFrame"), hint = document.getElementById("fsHint");
+  document.getElementById("fsTabs").innerHTML = PANELS.map(function (p) {
+    return '<button class="fs-t' + (p.k === cur ? " on" : "") + '" data-k="' + p.k + '">' + p.name + "</button>";
+  }).join("");
+  document.getElementById("fsTabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".fs-t");
+    if (!b) return;
+    cur = b.getAttribute("data-k");
+    var p = PANELS.filter(function (x) { return x.k === cur; })[0];
+    frame.src = p.src;
+    hint.textContent = "当前：" + p.name + " —— " + p.hint;
+    document.querySelectorAll(".fs-t").forEach(function (x) { x.classList.toggle("on", x === b); });
+  });
+  hint.textContent = "当前：" + PANELS[0].name + " —— " + PANELS[0].hint;
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>
