@@ -93,21 +93,20 @@
   function card(scene, i) {
     var all = wordsOf(scene);
     var list = all.filter(match);
-    var shown = list.slice(0, 90);
-    return '<div class="rb-card"><h3>' + (i + 1) + " " + esc(scene) + ' <small>补网词 ' + esc(NET[scene] || "—") + " · 共 " + all.length + " 词</small></h3>" +
+    var shown = list;
+    return '<div class="rb-card"><h3>' + (i + 1) + " " + esc(scene) + ' <small>补网词 ' + esc(NET[scene] || "—") + " · 共 " + all.length + " 词（本页全列）</small></h3>" +
       '<div class="rb-row" style="border:0"><span class="k">主根词</span><span class="v">work</span></div>' +
       '<div class="rb-grid">' +
       shown.map(function (r) {
         return '<div class="rb-w"><b>' + esc(r.w) + '</b><span class="st st-' + r.st + '">' + r.st + "</span> " + esc(r.zh || "") + "</div>";
       }).join("") + "</div>" +
-      (list.length > shown.length ? '<p style="font-size:12px;color:var(--muted);margin-top:6px">还有 ' + (list.length - shown.length) + " 词，用搜索或去词总表看全部。</p>" : "") +
       "</div>";
   }
 
   function render() {
     body.innerHTML = R4.scenes.map(function (s, i) { return card(s.name, i); }).join("");
     var total = MXR.filter(match).length;
-    document.getElementById("rbBar").textContent = "匹配 " + total + " 词 · 显示每场景前 90 个";
+    document.getElementById("rbBar").textContent = "匹配 " + total + " 词 · 全部列出（共 " + MXR.length + " 词）";
   }
 
   document.getElementById("rbIn").addEventListener("input", function (e) { kw = e.target.value.trim().toLowerCase(); render(); });
