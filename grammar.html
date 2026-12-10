@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>句子构成搭建课程包 · 四级语法 | 同构四六级</title>
+<meta name="description" content="用「句子积木」的方式搭句子：词性→成分→句型→时态→从句→非谓语，六模块逐层搭建，附综合拆句训练与30天学习顺序。" />
+<meta name="theme-color" content="#f4f0e7" />
+<meta property="og:title" content="四级语法 · 句子构成搭建课程包" />
+<meta property="og:description" content="不背术语，只搞懂一个句子是怎么搭起来的。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://tonggou-map.surge.sh/grammar.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f4f0e7'%3E%E5%8F%A5%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="grammar.css" />
+</head>
+<body class="grammar-page">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html#coach">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">语法 · 句子构成搭建课程包</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="index.html#vocab"><i>04</i>词汇</a>
+      <a href="index.html#confuse"><i>05</i>辨词</a>
+      <a href="index.html#analogy"><i>06</i>类比</a>
+      <a href="quiz.html"><i>09</i>刷题</a>
+      <a href="coach.html"><i>10</i>带练</a>
+      <a href="map.html"><i>11</i>图谱</a>
+      <a href="grammar.html" class="active" aria-current="page"><i>12</i>语法</a>
+      <a href="drill.html"><i>13</i>陪练</a>
+      <a href="reading.html"><i>14</i>阅读</a>
+      <a href="resources.html"><i>15</i>资源</a>
+      <a href="skills.html"><i>16</i>技巧</a>
+    </nav>
+    <a class="back-link" href="map.html">← 回到图谱</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="gr-hero">
+    <p class="kicker">CET-4 · 句子积木 · 400–450 分起步</p>
+    <h1>不背术语，<br /><em>只搞懂句子怎么搭。</em></h1>
+    <p class="lede">
+      你不缺单词，缺的是<b>「句子怎么构成」</b>的底层框架。这套课程用「句子积木」的方式，
+      按 <b>词性 → 成分 → 句型 → 时态 → 从句 → 非谓语</b> 六层往上搭，每一步都反复回到
+      <b>主干—修饰—连接</b> 三层结构。例句控制在四级阅读/写作难度。
+    </p>
+    <nav class="gr-nav" id="grNav" aria-label="模块导航"></nav>
+  </section>
+
+  <!-- 句子构成总地图 -->
+  <section class="panel gr-map" id="map">
+    <div class="panel-head">
+      <p class="sec-label">MAP / 句子构成总地图</p>
+      <h2>六层积木，从下往上搭</h2>
+    </div>
+    <div class="map-flow" id="mapFlow"></div>
+    <p class="map-note" id="mapNote"></p>
+  </section>
+
+  <!-- 六大模块 -->
+  <div id="modules" aria-live="polite"></div>
+
+  <!-- 综合拆句训练 -->
+  <section class="panel gr-parse" id="parse">
+    <div class="panel-head">
+      <p class="sec-label">PARSE / 综合拆句训练</p>
+      <h2>三个四级句子，逐句拆到底</h2>
+      <p>分别包含一个从句、一个非谓语、一个完成时。逐句标主干、成分、词性、时态、从句、非谓语，再还原中文。</p>
+    </div>
+    <div id="parseOut"></div>
+  </section>
+
+  <!-- 30 天学习顺序 -->
+  <section class="panel gr-plan" id="plan">
+    <div class="panel-head">
+      <p class="sec-label">PLAN / 30 天学习顺序</p>
+      <h2>先搭骨架，再学转弯</h2>
+    </div>
+    <div id="planOut"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p class="brand-line">同构四六级</p>
+      <p class="foot-note">句子构成搭建课程包 · 例句为四级难度原创改编，非官方真题。</p>
+    </div>
+    <div class="foot-cols">
+      <div><span class="mini-label">语法</span><a href="grammar.html#mod-M1">词性</a><a href="grammar.html#mod-M2">成分</a><a href="grammar.html#mod-M3">句型</a></div>
+      <div><span class="mini-label">继续</span><a href="grammar.html#mod-M4">时态</a><a href="grammar.html#mod-M5">从句</a><a href="grammar.html#mod-M6">非谓语</a></div>
+      <div><span class="mini-label">入口</span><a href="quiz.html">刷题</a><a href="coach.html">带练台</a><a href="map.html">图谱</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="grammar.js"></script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

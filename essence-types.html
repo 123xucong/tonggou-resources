@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>所有题型的本质结构 · 小朋友版 | 同构四六级</title>
+<meta name="description" content="六种题型的本质结构与小朋友类比：选词、阅读P1/P2、长篇匹配、翻译、写作；每种配真题示范与当场练习。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='32' text-anchor='middle' fill='%23f4f0e7'%3E%E5%9E%8B%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.et-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.et-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.et-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.et-hero .lede{max-width:74ch; color:var(--ink-2); margin:0}
+.et-tabs{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 6px}
+.et-t{border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; color:var(--ink-2)}
+.et-t.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.et-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 18px; margin-top:12px}
+.et-card h3{margin:0 0 6px; font-size:17px}
+.et-row{display:flex; gap:10px; padding:6px 0; border-top:1px dotted var(--line); font-size:13.8px; line-height:1.85}
+.et-row .k{flex:0 0 84px; font-family:var(--mono); font-size:10.5px; color:var(--accent); padding-top:3px}
+.et-row .v{color:var(--ink-2)}
+.et-row .v b{color:var(--ink)}
+.et-kid{background:var(--paper-2); border-left:3px solid var(--jade); border-radius:2px; padding:8px 10px; font-size:13.5px; line-height:1.85; margin-top:8px; color:var(--ink)}
+.et-q{margin-top:10px; border-top:1px dashed var(--line); padding-top:8px}
+.et-q .qq{font-family:var(--serif); font-size:14px; line-height:1.8; margin:4px 0}
+.et-q .o{display:block; width:100%; text-align:left; margin:5px 0; border:1px solid var(--line-2); background:var(--paper); border-radius:8px; padding:7px 10px; font-size:13.5px; cursor:pointer; color:var(--ink)}
+.et-q .o b{font-family:var(--mono); font-size:10px; color:var(--accent); margin-right:6px}
+.et-q .o.right{border-color:var(--jade); background:#eef6f2}
+.et-q .o.wrong{border-color:var(--accent); background:#fbeeec}
+.et-fb{display:none; font-size:12.5px; line-height:1.8; color:var(--ink-2); margin-top:4px}
+.et-fb.show{display:block}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="essence.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">所有题型 · 本质结构</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="essence.html"><i>25</i>本质结构</a>
+      <a href="essence-types.html" class="active"><i>26</i>全题型</a>
+      <a href="papers-essence.html"><i>27</i>逐套内容</a>
+      <a href="apply.html"><i>24</i>作文/题型应用</a>
+      <a href="quiz-papers.html"><i>27</i>试卷答题</a>
+    </nav>
+    <a class="back-link" href="essence.html">← 回到本质结构</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="et-hero">
+    <p class="kicker">六种题型 · 一套骨架 · 小朋友类比 · 当场练</p>
+    <h1>题型不同，<br /><em>骨架是同一副。</em></h1>
+    <p class="lede">选词填空、阅读 P1/P2、长篇匹配、翻译、写作——每种只讲“它本质上在考什么”，配一个小朋友类比、一条真题、一道练习。</p>
+    <div class="et-tabs" id="etTabs"></div>
+  </section>
+
+  <section id="etBody"></section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">所有题型 · 本质结构 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">法</span><a href="essence.html">本质结构</a><a href="apply.html">作文应用</a></div>
+      <div><span class="mini-label">练</span><a href="quiz-papers.html">试卷答题</a><a href="quiz-affix.html">构词答题</a></div>
+      <div><span class="mini-label">卷</span><a href="cloze-full.html">选词全文</a><a href="grammar-papers.html">全题型分布</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var TYPES = [
+    {
+      k: "cloze", name: "选词填空",
+      essence: "空里缺什么：先定词性，再看固定搭配，最后看上下句逻辑。",
+      kid: "🧩 拼图缺一块：先看缺口的形状（词性），再看图案接不接得上（搭配），最后看整幅图说不说得通（上下文）。",
+      demoTag: "选词填空 2026-06-1 第 26 题",
+      demo: "The parents and grandparents of your students are resources and __(26)__ for their children.",
+      frame: "主语 The parents and grandparents；谓语 are；表语 resources and ___（两个名词并列）",
+      word: "asset = as-(向) + set(足够) → 有用之物 → 资源/资产",
+      use: "空位在 be 后面、和 resources 并列 → 一定填名词；词库里只有 assets 是名词复数。",
+      q: "这个空为什么只能填名词？", o: ["因为它在系动词 are 后面，和 resources 并列作表语", "因为它是句子的主语", "因为它是副词"], a: 0,
+      e: "are 是系动词，后面接表语；resources and ___ 是并列名词短语。"
+    },
+    {
+      k: "p1", name: "阅读 P1",
+      essence: "先找主干（谁 + 做什么 + 什么），再用同义替换对上选项。",
+      kid: "📦 找快递：先看大路名（主干），再看门牌号（同义替换），不要一上来就逐字翻译。",
+      demoTag: "阅读 P1 2026-06-1",
+      demo: "Is organic food worth the higher price?",
+      frame: "主语 organic food + 系动词 is + 表语 worth the higher price（值不值这个价）",
+      word: "worth = 值…的；organic = organ(器官/有机) + -ic(…的)",
+      use: "这句没有动作，只有等号（is）→ 主旨句问“值不值”，后面段落一定围绕 price / nutrition / environment 展开。",
+      q: "这句的主干是哪种结构？", o: ["主系表", "主谓宾", "主谓"], a: 0,
+      e: "is 是系动词，后面 worth… 是表语，所以是主系表。"
+    },
+    {
+      k: "p2", name: "阅读 P2",
+      essence: "套盒结构：外层是主句，里面 whether/that 从句才是真正被讨论的内容。",
+      kid: "📦 俄罗斯套娃：外面写着“有争议”，打开里面才是“我们到底慷不慷慨”。",
+      demoTag: "阅读 P2 2026-06-1",
+      demo: "It is still controversial whether we are fundamentally generous or selfish.",
+      frame: "形式主语 It + is + 表语 controversial；真正主语是 whether 从句",
+      word: "controversial = contro-(相反) + vers(转) + -ial(…的) → 有争议的",
+      use: "选项若写“作者认为人都是自私的”就错——作者只说“有争议”。",
+      q: "这句话真正的主语是什么？", o: ["whether 从句（我们慷慨还是自私）", "It", "controversial"], a: 0,
+      e: "It 只是形式主语占位，真正的主语是后面的 whether 从句。"
+    },
+    {
+      k: "match", name: "长篇匹配",
+      essence: "题干给特征，段落给特征，两边对同义替换；不是逐字找相同。",
+      kid: "🔍 找人：先记住“戴眼镜、背红书包”（题干特征），再一排排扫过去对特征。",
+      demoTag: "长篇匹配 2021-06-1（真题）",
+      demo: "Steve Jobs considered himself lucky to have been fired once by Apple.",
+      frame: "主语 Steve Jobs + 谓语 considered + 宾语 himself + 补语 lucky；to have been fired 是 lucky 的原因",
+      word: "consider = con-(一起) + sider(星) → 一起看星象 → 考虑/认为",
+      use: "段落里出现 Mr. Jobs、suggested much the same thing、fired —— 特征全对上，选 N 段。",
+      q: "匹配题最有效的第一步是？", o: ["圈出题干里的人名、数字、动作等硬特征", "把段落逐字翻译", "先看选项长度"], a: 0,
+      e: "硬特征（人名/数字/独特动作）最容易在段落里被同义复现。"
+    },
+    {
+      k: "trans", name: "翻译",
+      essence: "先翻主干（谁 + 做什么 + 什么），再把时间、地点、修饰挂上去。",
+      kid: "🧍 先搭骨架再穿衣服：先把“谁做什么”立住，再往上加“什么时候、在哪、怎么样”。",
+      demoTag: "翻译 2023-12-2（真题）",
+      demo: "Since the reform and opening up, Chinese people's diet has changed significantly.",
+      frame: "主干：Chinese people's diet + has changed；Since… 时间状语；significantly 程度状语",
+      word: "reform = re-(再) + form(成形) → 再成形 → 改革",
+      use: "“自改革开放以来”固定套 Since the reform and opening up，主句用现在完成时。",
+      q: "这句的主干是？", o: ["Chinese people's diet has changed", "Since the reform", "significantly"], a: 0,
+      e: "Since 引导时间状语，significantly 是状语；主干只有“饮食 + 变了”。"
+    },
+    {
+      k: "write", name: "写作",
+      essence: "一段 = 观点 + 理由 + 例子；句子 = 谁 + 做什么 + 什么，再加从句补充。",
+      kid: "🍔 汉堡三片：上面一片“观点”，中间一片“理由”，下面一片“例子”；三片齐了才像一顿饭。",
+      demoTag: "写作 2026-06-2（真题）",
+      demo: "In laboratories, robots could handle dangerous chemicals or repeat simple tests many times without becoming tired.",
+      frame: "主语 robots + 并列谓语 could handle / repeat + 宾语 chemicals / tests",
+      word: "repeat = re-(再) + peat(追求) → 再做一遍 → 重复",
+      use: "写作里写“机器人能做 A 或 B”，就用 or 把两个动作挂在同一个主语后面。",
+      q: "这句用了什么并列结构？", o: ["两个谓语共用一个主语 robots", "两个主语共用一个谓语", "两个从句并列"], a: 0,
+      e: "robots 后面挂 could handle… or repeat…，是并列谓语。"
+    }
+  ];
+
+  var cur = 0;
+  document.getElementById("etTabs").innerHTML = TYPES.map(function (t, i) {
+    return '<button class="et-t' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + esc(t.name) + "</button>";
+  }).join("");
+
+  function render() {
+    var t = TYPES[cur];
+    document.getElementById("etBody").innerHTML = '<div class="et-card"><h3>' + esc(t.name) + ' · 本质上考什么</h3>' +
+      '<div class="et-row" style="border:0"><span class="k">本质</span><span class="v">' + esc(t.essence) + "</span></div>" +
+      '<div class="et-kid">' + esc(t.kid) + "</div>" +
+      '<div class="et-row"><span class="k">真题</span><span class="v">' + esc(t.demoTag) + "<br>" + esc(t.demo) + "</span></div>" +
+      '<div class="et-row"><span class="k">骨架</span><span class="v">' + esc(t.frame) + "</span></div>" +
+      '<div class="et-row"><span class="k">单词骨架</span><span class="v">' + esc(t.word) + "</span></div>" +
+      '<div class="et-row"><span class="k">怎么用</span><span class="v">' + esc(t.use) + "</span></div>" +
+      '<div class="et-q"><p class="qq"><b>当场练：</b>' + esc(t.q) + "</p>" +
+      t.o.map(function (o, k) { return '<button class="o" data-a="' + (k === t.a ? 1 : 0) + '"><b>' + "ABC"[k] + "</b>" + esc(o) + "</button>"; }).join("") +
+      '<div class="et-fb">解析：' + esc(t.e) + "</div></div></div>";
+  }
+
+  document.getElementById("etTabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".et-t");
+    if (!b) return;
+    cur = Number(b.getAttribute("data-i"));
+    document.querySelectorAll(".et-t").forEach(function (x) { x.classList.toggle("on", x === b); });
+    render();
+  });
+
+  document.getElementById("etBody").addEventListener("click", function (e) {
+    var b = e.target.closest(".et-q .o");
+    if (!b) return;
+    var q = b.closest(".et-q");
+    if (q.getAttribute("data-done")) return;
+    q.setAttribute("data-done", "1");
+    var ok = b.getAttribute("data-a") === "1";
+    q.querySelectorAll(".o").forEach(function (x) {
+      if (x.getAttribute("data-a") === "1") x.classList.add("right");
+      else if (x === b) x.classList.add("wrong");
+    });
+    var fb = q.querySelector(".et-fb");
+    fb.classList.add("show");
+    fb.innerHTML = (ok ? "✓ 对了" : "× 再看看") + "　" + fb.innerHTML;
+  });
+
+  render();
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

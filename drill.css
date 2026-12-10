@@ -1,0 +1,69 @@
+/* ===========================================================
+   同构四六级 · 语法陪练台
+   One-question-at-a-time drill UI.
+   =========================================================== */
+
+.dr-hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,30px)}
+.dr-hero h1{font-size:clamp(34px,5.4vw,64px); margin:8px 0 14px}
+.dr-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.dr-hero .lede{max-width:62ch; color:var(--ink-2); margin:0}
+.dr-hero .lede b{font-weight:700}
+
+.dr-console{margin-top:18px}
+.dr-modules{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0}
+.dr-modules button{
+  font-family:var(--mono); font-size:11px; letter-spacing:.05em; padding:8px 14px;
+  border:1px solid var(--line-2); border-radius:999px; background:transparent; color:var(--ink-2);
+  cursor:pointer; transition:border-color .15s,background .15s,color .15s;
+}
+.dr-modules button:hover{border-color:var(--accent); color:var(--accent)}
+.dr-modules button.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.dr-modules button.on .k{color:var(--accent-soft)}
+.dr-modules button .k{color:var(--accent); margin-right:6px}
+.dr-modules button.auto{font-style:italic}
+
+.dr-stage{border-top:1px solid var(--line); padding-top:18px; margin-top:4px}
+.dr-qtop{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+.dr-mod-tag{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--accent); border:1px solid var(--line-2); padding:2px 8px; border-radius:999px}
+.dr-type-tag{font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; color:var(--muted); border:1px solid var(--line-2); padding:2px 8px; border-radius:999px}
+.dr-count{font-family:var(--mono); font-size:10px; color:var(--muted); margin-left:auto}
+
+.dr-question{font-size:clamp(15px,2vw,17px); line-height:1.8; color:var(--ink); margin-bottom:14px}
+.dr-question .stem{display:block; font-family:var(--en-serif); font-size:clamp(17px,2.4vw,21px); line-height:1.7; color:var(--ink); padding:14px 16px; background:var(--paper); border-left:3px solid var(--accent); border-radius:0 var(--r) var(--r) 0; margin:8px 0}
+.dr-question .stem .blank{color:var(--accent); font-weight:700; border-bottom:2px solid var(--accent)}
+.dr-question .zh{display:block; font-family:var(--sans); font-size:13.5px; color:var(--muted); margin-top:4px}
+
+.dr-options{display:grid; gap:8px}
+.dr-opt{
+  text-align:left; background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  padding:12px 16px; font-size:14.5px; cursor:pointer; transition:border-color .15s,background .15s;
+  display:flex; gap:12px; align-items:flex-start;
+}
+.dr-opt:hover{border-color:var(--accent)}
+.dr-opt .k{font-family:var(--mono); font-size:11px; color:var(--muted); flex:0 0 auto; margin-top:1px}
+.dr-opt .v{font-family:var(--en-serif); line-height:1.6}
+.dr-opt.sel{border-color:var(--accent)}
+.dr-opt.right{border-color:var(--jade); background:rgba(47,93,80,.07)}
+.dr-opt.right .k{color:var(--jade)}
+.dr-opt.wrong{border-color:var(--accent); background:rgba(168,41,29,.05)}
+.dr-opt.wrong .k{color:var(--accent)}
+.dr-opt.disabled{pointer-events:none}
+
+.dr-free textarea{width:100%; min-height:72px; border:1px solid var(--line-2); border-radius:var(--r); background:var(--paper); color:var(--ink); font:inherit; font-size:14px; padding:10px 12px; resize:vertical}
+.dr-free textarea:focus{outline:none; border-color:var(--accent)}
+
+.dr-feedback{margin-top:16px; border:1px solid var(--line); border-radius:var(--r); background:var(--paper)}
+.dr-fb-row{padding:12px 16px; border-top:1px dashed var(--line-2); font-size:13.5px; line-height:1.8}
+.dr-fb-row:first-child{border-top:none}
+.dr-fb-row b{font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; color:var(--accent); display:block; text-transform:uppercase; margin-bottom:2px}
+.dr-fb-row .ok{color:var(--jade); font-weight:700}
+.dr-fb-row .no{color:var(--accent); font-weight:700}
+.dr-fb-row .en{font-family:var(--en-serif); font-size:14px; color:var(--ink)}
+.dr-fb-row .zh{color:var(--muted); font-size:12.5px}
+
+.dr-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+.dr-stats{margin-top:24px; margin-bottom:20px}
+.dr-stat-strip{display:flex; gap:clamp(20px,4vw,48px); margin-top:10px}
+.dr-stat-strip > div{display:flex; flex-direction:column}
+.dr-stat-strip b{font-family:var(--serif); font-size:26px; line-height:1}
+.dr-stat-strip span{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; margin-top:5px}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>语法带练台 · 四级教练 | 同构四六级</title>
+<meta name="description" content="四级语法与词汇带练台：每次只练一个点，按类比→情境→拆句→变式→归纳→复述六步走，做到万变不离其宗。" />
+<meta name="theme-color" content="#f4f0e7" />
+<meta property="og:title" content="语法带练台 · 四级教练" />
+<meta property="og:description" content="先答后看，成分拆解，变式推演，一句话宗。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://tonggou-culture.surge.sh/coach.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f4f0e7'%3E%E5%B8%88%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="coach.css" />
+</head>
+<body class="coach-page">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html#coach">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">语法带练台 · 四级教练</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="index.html#vocab"><i>04</i>词汇</a>
+      <a href="index.html#confuse"><i>05</i>辨词</a>
+      <a href="index.html#analogy"><i>06</i>类比</a>
+      <a href="quiz.html"><i>09</i>刷题</a>
+      <a href="coach.html" class="active" aria-current="page"><i>10</i>带练</a>
+      <a href="map.html"><i>11</i>图谱</a>
+      <a href="grammar.html"><i>12</i>语法</a>
+      <a href="drill.html"><i>13</i>陪练</a>
+      <a href="reading.html"><i>14</i>阅读</a>
+      <a href="resources.html"><i>15</i>资源</a>
+      <a href="skills.html"><i>16</i>技巧</a>
+    </nav>
+    <a class="back-link" href="quiz.html#coachBank">← 回到刷题</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="coach-hero">
+    <p class="kicker">CET-4 · 六步带练 · 万变不离其宗</p>
+    <h1>先答，再拆，<br /><em>变了还能认出来。</em></h1>
+    <p class="lede">
+      每次只练<b>一个微知识点</b>，控制在 15 分钟内。按
+      <b>类比 → 情境 → 拆句 → 变式 → 归纳 → 复述</b> 六步走：
+      先让你作答说理由，我再诊断；类比只帮你理解、最后回到四级规则；
+      句子成分标注清楚<b>主语 / 谓语 / 宾语 / 表语 / 定语 / 状语 / 补语 / 同位语</b>，
+      从句说明它充当什么成分，非谓语说明逻辑主语是谁。进度只存本机。
+    </p>
+
+    <div class="coach-stat-strip" aria-label="带练统计">
+      <div><b id="statDone">0</b><span>已带练</span></div>
+      <div><b id="statMastered">0</b><span>已掌握</span></div>
+      <div><b id="statReview">0</b><span>待复盘</span></div>
+    </div>
+  </section>
+
+  <!-- 选择微目标 -->
+  <section class="panel setup" id="pickPanel" aria-labelledby="pickTitle">
+    <div class="panel-head">
+      <p class="sec-label">PICK / 定一个点</p>
+      <h2 id="pickTitle">今天只练一个点</h2>
+      <p>五个入口各是一类「宗」。先选一个，一次只攻一处，别贪多。</p>
+    </div>
+    <div class="lesson-grid" id="lessonGrid" role="group" aria-label="选择微知识点"></div>
+  </section>
+
+  <!-- 带练台 -->
+  <section class="lesson" id="lessonView" hidden aria-live="polite"></section>
+
+  <!-- 错题本 -->
+  <section class="panel wrongbook" id="reviewBook">
+    <div class="sec-head">
+      <h2>错题本 · 复盘记录</h2>
+      <p>每条带练的复盘字段：<b>原题 / 错因 / 核心规则 / 类比 / 变式 / 掌握度</b>。只存本机。</p>
+      <div class="wb-tools">
+        <button class="btn ghost" id="exportReviewBtn" type="button">导出复盘</button>
+        <button class="linkbtn danger" id="clearReviewBtn" type="button">清空</button>
+      </div>
+    </div>
+    <div class="review-list" id="reviewList"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="quiz-foot">
+    <p><b>同构四六级</b> · 语法带练台 · 例句取自站内四级词库与真题长难句，由人工改写为四级难度，非官方真题。</p>
+    <p><a href="index.html">← 返回主站</a>　<span>进度只存本机 · 不上传</span></p>
+  </div>
+</footer>
+
+<script src="coach.js"></script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

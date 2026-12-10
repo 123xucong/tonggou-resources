@@ -1,0 +1,163 @@
+/* ===========================================================
+   同构四六级 · 语法带练台（四级教练）
+   Six-step coaching UI on the ink-on-paper system.
+   =========================================================== */
+
+.coach-hero{padding:clamp(28px,5vw,56px) 0 clamp(20px,3vw,36px)}
+.coach-hero h1{font-size:clamp(34px,5.4vw,64px); margin:8px 0 14px}
+.coach-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.coach-hero .lede{max-width:60ch; color:var(--ink-2); margin:0}
+.coach-hero .lede b{font-weight:700}
+
+.coach-stat-strip{display:flex; gap:clamp(20px,4vw,48px); margin-top:22px}
+.coach-stat-strip > div{display:flex; flex-direction:column}
+.coach-stat-strip b{font-family:var(--serif); font-size:26px; line-height:1}
+.coach-stat-strip span{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; margin-top:5px}
+
+/* ---------- lesson picker ---------- */
+.lesson-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:16px}
+.lesson-card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:16px; text-align:left; cursor:pointer;
+  transition:border-color .15s, transform .15s;
+}
+.lesson-card:hover{border-color:var(--accent); transform:translateY(-2px)}
+.lesson-card .lc-no{font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--accent)}
+.lesson-card .lc-tag{font-family:var(--mono); font-size:9px; letter-spacing:.08em; color:var(--muted); border:1px solid var(--line-2); padding:1px 6px; border-radius:999px; display:inline-block; margin-top:8px}
+.lesson-card h3{font-family:var(--serif); font-size:17px; line-height:1.35; margin:8px 0 6px}
+.lesson-card p{font-size:12px; line-height:1.6; color:var(--muted); margin:0}
+.lesson-card.done{border-color:var(--jade)}
+.lesson-card.done .lc-no{color:var(--jade)}
+@media (max-width:720px){ .lesson-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:460px){ .lesson-grid{grid-template-columns:1fr} }
+
+/* ---------- lesson view ---------- */
+.lesson{max-width:860px; margin:0 auto}
+.lesson-head{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:clamp(18px,4vw,28px); margin-bottom:18px;
+}
+.lesson-head .sec-label{margin:0 0 10px}
+.lesson-head h2{font-size:clamp(24px,3.6vw,34px); margin:0 0 8px}
+.lesson-head .lh-goal{font-size:15px; color:var(--ink-2); margin:0 0 12px; max-width:62ch}
+.lesson-head .lh-goal b{color:var(--accent); font-weight:700}
+.lesson-head .lh-meta{display:flex; gap:16px; flex-wrap:wrap; font-family:var(--mono); font-size:10px; letter-spacing:.06em; color:var(--muted)}
+
+/* step block */
+.step{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:clamp(16px,3vw,24px); margin-bottom:14px;
+}
+.step-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:10px}
+.step-no{font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--accent); border:1px solid var(--line-2); padding:2px 8px; border-radius:999px; white-space:nowrap}
+.step-title{font-family:var(--serif); font-size:19px; font-weight:700; margin:0}
+.step-sub{font-size:13px; color:var(--muted); margin:0 0 10px}
+.step p{margin:0 0 10px; line-height:1.8}
+
+/* source sentence */
+.src-sentence{
+  font-family:var(--en-serif); font-size:clamp(18px,2.6vw,22px); line-height:1.6; color:var(--ink);
+  padding:14px 16px; border-left:3px solid var(--accent); background:rgba(168,41,29,.05); border-radius:0 var(--r) var(--r) 0;
+  margin:6px 0;
+}
+.src-sentence .zh{display:block; font-family:var(--sans); font-size:13px; color:var(--muted); margin-top:6px}
+
+/* answer-first area */
+.ask-area{border:1px dashed var(--line-2); border-radius:var(--r); padding:14px 16px; margin:10px 0}
+.ask-q{font-size:15px; font-weight:600; margin:0 0 8px}
+.ask-hint{font-family:var(--mono); font-size:11px; color:var(--muted); margin:0 0 10px; letter-spacing:.02em}
+.ask-btns{display:flex; gap:10px; flex-wrap:wrap}
+
+/* reveal */
+.reveal-box{background:rgba(47,93,80,.07); border:1px solid rgba(47,93,80,.25); border-radius:var(--r); padding:14px 16px; margin-top:10px}
+.reveal-box .rb-label{font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; color:var(--jade); text-transform:uppercase; margin:0 0 6px}
+
+/* analogy */
+.analogy{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px}
+.analogy .an-box{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:12px 14px}
+.analogy .an-box h4{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--accent); margin:0 0 6px; text-transform:uppercase}
+.analogy .an-box p{font-size:13.5px; line-height:1.75; margin:0; color:var(--ink-2)}
+.analogy .an-boundary{grid-column:1 / -1; background:rgba(168,41,29,.04); border:1px solid rgba(168,41,29,.18)}
+.analogy .an-boundary h4{color:var(--accent)}
+@media (max-width:720px){ .analogy{grid-template-columns:1fr} }
+
+/* parse / sentence breakdown */
+.parse-line{font-family:var(--en-serif); font-size:clamp(17px,2.4vw,20px); line-height:2; margin:12px 0; padding:12px 14px; background:var(--paper); border:1px solid var(--line); border-radius:var(--r)}
+.parse-line .tok{white-space:nowrap}
+.parse-line .tok::after{content:" "; }
+.parse-tags{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
+.parse-tags .pt{font-family:var(--mono); font-size:9px; letter-spacing:.05em; padding:2px 7px; border-radius:999px; border:1px solid var(--line-2); color:var(--muted)}
+.parse-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.parse-grid .pg-row{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:9px 12px}
+.parse-grid .pg-row b{font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; display:block; margin-bottom:2px}
+.parse-grid .pg-row .pg-en{font-family:var(--en-serif); font-size:14px; color:var(--ink)}
+.parse-grid .pg-row .pg-role{font-size:12px; color:var(--muted)}
+@media (max-width:720px){ .parse-grid{grid-template-columns:1fr} }
+
+/* role token colors */
+.t-subj{color:var(--jade); font-weight:700}
+.t-pred{color:var(--accent); font-weight:700}
+.t-obj{color:#3f5a9c; font-weight:700}
+.t-predc{color:#7a4f8f; font-weight:700}
+.t-attr{color:#8f6b2a}
+.t-adv{color:#2f7a6b}
+.t-comp{color:#b0433f}
+.t-app{color:#555; text-decoration:underline dotted}
+.t-clause{color:var(--muted); font-style:italic}
+.t-nonf{color:#6b7a2a}
+.t-mark{color:var(--muted)}
+
+/* variation */
+.var-box{border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; margin-top:10px; background:var(--paper)}
+.var-box .var-src{font-family:var(--en-serif); font-size:16px; line-height:1.7; margin:0 0 4px}
+.var-box .var-src .zh{font-family:var(--sans); font-size:12.5px; color:var(--muted); display:block; margin-top:2px}
+.var-arrow{font-family:var(--mono); color:var(--accent); margin:6px 0; font-size:14px; letter-spacing:.1em}
+.var-move{font-size:13px; line-height:1.7; color:var(--ink-2); margin:6px 0 0}
+.var-move b{color:var(--accent); font-weight:700}
+
+/* checklist (万变不离其宗) */
+.checklist{margin-top:10px}
+.checklist label{display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line); border-radius:var(--r); background:var(--paper); margin-bottom:6px; cursor:pointer; font-size:13px; line-height:1.6}
+.checklist input{margin-top:4px; accent-color:var(--jade)}
+.checklist .done-tag{color:var(--jade)}
+
+/* transfer write */
+.transfer-area{border:1px dashed var(--line-2); border-radius:var(--r); padding:14px 16px; margin-top:10px}
+.transfer-area textarea{width:100%; min-height:64px; border:1px solid var(--line-2); border-radius:var(--r); background:var(--paper); color:var(--ink); font:inherit; font-size:14px; padding:10px 12px; resize:vertical}
+.transfer-area textarea:focus{outline:none; border-color:var(--accent)}
+
+/* zong (一句话宗) */
+.zong-card{background:var(--ink); color:var(--paper); border-radius:var(--r); padding:16px 20px; margin-top:10px}
+.zong-card .zong-label{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; color:var(--accent-soft); text-transform:uppercase; margin:0 0 6px}
+.zong-card p{font-family:var(--serif); font-size:18px; line-height:1.6; margin:0}
+
+/* review / wrongbook form */
+.review-form{display:grid; gap:10px; margin-top:10px}
+.review-form label{display:flex; flex-direction:column; gap:4px; font-family:var(--mono); font-size:10px; letter-spacing:.06em; color:var(--muted); text-transform:uppercase}
+.review-form input, .review-form select, .review-form textarea{border:1px solid var(--line-2); border-radius:var(--r); background:var(--paper); color:var(--ink); font:inherit; font-size:13.5px; padding:9px 11px}
+.review-form textarea{min-height:56px; resize:vertical}
+.review-form input:focus, .review-form select:focus, .review-form textarea:focus{outline:none; border-color:var(--accent)}
+
+.review-list{display:grid; gap:10px; margin-top:16px}
+.review-item{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px 16px}
+.review-item .ri-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:6px}
+.review-item .ri-title{font-family:var(--serif); font-size:16px; font-weight:700; margin:0}
+.review-item .ri-mastery{font-family:var(--mono); font-size:10px; letter-spacing:.06em; color:var(--jade)}
+.review-item .ri-field{font-size:12.5px; line-height:1.7; margin:2px 0}
+.review-item .ri-field b{font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; color:var(--muted); display:block; text-transform:uppercase; margin-bottom:1px}
+.review-item time{font-family:var(--mono); font-size:9.5px; color:var(--muted)}
+.review-empty{color:var(--muted); font-size:13px; padding:18px 0; border-top:1px solid var(--line)}
+
+/* buttons */
+.btn{display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:var(--paper); border:none; border-radius:var(--r); padding:10px 16px; font-size:13.5px; font-weight:600; cursor:pointer; transition:opacity .15s}
+.btn:hover{opacity:.86}
+.btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line-2)}
+.btn.ghost:hover{border-color:var(--accent); color:var(--accent)}
+.btn.small{padding:7px 12px; font-size:12px}
+.linkbtn{background:none; border:none; color:var(--muted); font-size:12.5px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; padding:0}
+.linkbtn:hover{color:var(--accent)}
+.linkbtn.danger{color:var(--accent)}
+.btn .arr{font-family:var(--mono)}
+
+.lesson-nav{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px}
+.muted{color:var(--muted)}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>四级题型地图 · 小朋友视角 | 同构四六级</title>
+<meta name="description" content="用小朋友能懂的话讲清四级六种题型：写作、听力、选词填空、长篇匹配、仔细阅读、翻译——每种题型像什么、考什么、卷面长什么样、先看哪一步。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f4f0e7'%3E%E5%9B%BE%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.tp-hero{padding:clamp(28px,5vw,56px) 0 clamp(14px,3vw,22px)}
+.tp-hero h1{font-size:clamp(28px,4.4vw,50px); margin:8px 0 12px}
+.tp-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.tp-hero .lede{max-width:72ch; color:var(--ink-2); margin:0}
+.tp-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin-top:18px}
+.tp-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 18px}
+.tp-card h3{font-size:20px; margin:0 0 4px}
+.tp-card .tag{font-family:var(--mono); font-size:9px; letter-spacing:.08em; color:var(--accent); text-transform:uppercase}
+.tp-card p{margin:8px 0; line-height:1.85; font-size:14px; color:var(--ink-2)}
+.tp-card b{color:var(--ink)}
+.tp-card .kid{background:var(--paper-2); border-left:3px solid var(--jade); padding:8px 10px; border-radius:2px; margin:10px 0; font-size:13.5px}
+.tp-card .go{font-size:12.5px}
+.tp-card .go a{color:var(--accent); border-bottom:1px dotted var(--accent)}
+.tp-flow{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; font-family:var(--mono); font-size:12px; color:var(--ink-2)}
+.tp-flow span{padding:6px 10px; border:1px solid var(--line-2); border-radius:999px; background:var(--card)}
+.tp-flow i{font-style:normal; color:var(--muted)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="jingdu.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">题型地图 · 小朋友视角</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="index.html#vocab"><i>04</i>词汇</a>
+      <a href="index.html#confuse"><i>05</i>辨词</a>
+      <a href="index.html#analogy"><i>06</i>类比</a>
+      <a href="quiz.html"><i>09</i>刷题</a>
+      <a href="coach.html"><i>10</i>带练</a>
+      <a href="map.html"><i>11</i>图谱</a>
+      <a href="grammar.html"><i>12</i>语法</a>
+      <a href="drill.html"><i>13</i>陪练</a>
+      <a href="reading.html"><i>14</i>阅读</a>
+      <a href="resources.html"><i>15</i>资源</a>
+      <a href="skills.html"><i>16</i>技巧</a>
+    </nav>
+    <a class="back-link" href="jingdu.html#coach">← 回到教练</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+
+  <section class="tp-hero">
+    <p class="kicker">题型地图 · 写作 / 听力 / 阅读 / 翻译</p>
+    <h1>四级卷子像一张地图，<br /><em>每个题都在问你一件事。</em></h1>
+    <p class="lede">
+      小朋友不用背“题型说明”，只要知道：这张卷子分几块、每块在考什么、先看哪一步。
+      下面六张卡片，就是六道题的“说明书”。
+    </p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="sec-label">WHOLE PAPER / 整张卷</p>
+      <h2>一张卷子，四件大事</h2>
+    </div>
+    <table class="pp-table">
+      <thead><tr><th>顺序</th><th>板块</th><th>像什么</th><th>占分</th><th>时间</th></tr></thead>
+      <tbody>
+        <tr><td class="w">Part I</td><td>写作</td><td>给同学写一张说明卡</td><td>15%</td><td>30 分钟</td></tr>
+        <tr><td class="w">Part II</td><td>听力</td><td>听老师念故事，边听边打勾</td><td>35%</td><td>约 25 分钟</td></tr>
+        <tr><td class="w">Part III</td><td>阅读（选词 + 匹配 + 仔细）</td><td>拼图、贴便利贴、找答案句</td><td>35%</td><td>40 分钟</td></tr>
+        <tr><td class="w">Part IV</td><td>翻译</td><td>把一段中文“搬”成英文</td><td>15%</td><td>30 分钟</td></tr>
+      </tbody>
+    </table>
+    <div class="tp-flow">
+      <span>先写作</span><i>→</i><span>再听力</span><i>→</i><span>再阅读</span><i>→</i><span>最后翻译</span>
+    </div>
+  </section>
+
+  <section style="margin-top:28px">
+    <div class="sec-head">
+      <p class="sec-label">SIX TYPES / 六种题型</p>
+      <h2>每种题，先看哪一步</h2>
+    </div>
+    <div class="tp-grid">
+
+      <div class="tp-card">
+        <span class="tag">PART I · WRITING</span>
+        <h3>写作：写一张“说明卡”</h3>
+        <p><b>像什么：</b>同学问你“周末去哪玩”，你要写一张卡片告诉他：去哪、为什么、怎么去。</p>
+        <p><b>考什么：</b>能不能用 120–180 个词，把一件事说清楚，句子别写错。</p>
+        <p><b>卷面长什么样：</b>1 道题，30 分钟，15 分。</p>
+        <div class="kid"><b>小朋友三步：</b>① 先写一句“我要说什么”；② 中间写 2–3 句“为什么/怎么做”；③ 最后一句“所以……”。</div>
+        <p><b>最容易踩的坑：</b>一上来写漂亮句子，结果跑题；或者字数不够。</p>
+        <p class="go">对应练习：<a href="jingjiang.html">整篇精讲（写作待接入）</a> · <a href="skills.html">写作技巧</a></p>
+      </div>
+
+      <div class="tp-card">
+        <span class="tag">PART II · LISTENING</span>
+        <h3>听力：边听边打勾</h3>
+        <p><b>像什么：</b>老师念一段故事，你手里有四个小框，听到哪个就勾哪个。</p>
+        <p><b>考什么：</b>抓“谁、做了什么、结果怎样”，不是听懂每个词。</p>
+        <p><b>卷面长什么样：</b>25 题，35 分：新闻 3 篇（7 题）+ 长对话 2 篇（8 题）+ 短文 3 篇（10 题）。</p>
+        <div class="kid"><b>小朋友三步：</b>① 先扫选项，圈出人名/数字/动作；② 听的时候等“信号词”（but / so / because）；③ 听到就勾，别回头纠结。</div>
+        <p><b>最容易踩的坑：</b>一个词没听懂就慌，后面的全丢了。</p>
+        <p class="go">对应练习：<a href="coach-q.html">题库里的听力题</a> · <a href="skills.html">听力技巧</a></p>
+      </div>
+
+      <div class="tp-card">
+        <span class="tag">PART III-A · CLOZE</span>
+        <h3>选词填空：补 10 块拼图</h3>
+        <p><b>像什么：</b>拼图缺了 10 块，盒子里给了 15 块；先看缺口是圆的还是方的，再挑。</p>
+        <p><b>考什么：</b>词性 + 搭配 + 上下文，不是“哪个词高级选哪个”。</p>
+        <p><b>卷面长什么样：</b>1 篇短文，10 个空，15 个词选 10 个，5 分。</p>
+        <div class="kid"><b>小朋友三步：</b>① 先给 15 个词标“名词/动词/形容词”；② 看每个空前后，判断缺什么词性；③ 同词性里再比意思。</div>
+        <p><b>最容易踩的坑：</b>不看词性，凭“读着顺”选，结果填了个副词。</p>
+        <p class="go">对应练习：<a href="jingjiang.html">整篇精讲（选词待接入）</a> · <a href="grammar.html">语法</a></p>
+      </div>
+
+      <div class="tp-card">
+        <span class="tag">PART III-B · MATCHING</span>
+        <h3>长篇匹配：把 10 张便利贴贴回去</h3>
+        <p><b>像什么：</b>10 张便利贴写着“第几段讲了什么”，你要把它们贴回 10 个段落。</p>
+        <p><b>考什么：</b>找“同义替换”——便利贴和段落说的是同一件事，但换了词。</p>
+        <p><b>卷面长什么样：</b>1 篇长文（10 段左右），10 个句子，10 分。</p>
+        <div class="kid"><b>小朋友三步：</b>① 先读 10 个句子，圈关键词；② 再去段落里找“换了个说法”的地方；③ 一段只贴一张，贴完划掉。</div>
+        <p><b>最容易踩的坑：</b>看到原词就贴，结果贴错——原词往往不是答案。</p>
+        <p class="go">对应练习：<a href="jingjiang.html">整篇精讲（匹配待接入）</a> · <a href="coach-q.html">题库</a></p>
+      </div>
+
+      <div class="tp-card">
+        <span class="tag">PART III-C · READING</span>
+        <h3>仔细阅读：答案都藏在某一句</h3>
+        <p><b>像什么：</b>一篇小故事后面 5 个问题，每个问题都能在文中找到“那一句”。</p>
+        <p><b>考什么：</b>定位 + 同义替换 + 排除干扰项。</p>
+        <p><b>卷面长什么样：</b>2 篇，每篇 5 题，共 10 题，20 分。</p>
+        <div class="kid"><b>小朋友三步：</b>① 读题干，圈定位词；② 回原文找那一句；③ 把那句的主干翻成中文，再对选项。</div>
+        <p><b>最容易踩的坑：</b>凭印象选，不回原文；或者被“原词很多”的选项骗。</p>
+        <p class="go">对应练习：<a href="jingjiang.html">76 套 Passage One/Two 逐句精讲</a> · <a href="coach-q.html">675 题题库</a></p>
+      </div>
+
+      <div class="tp-card">
+        <span class="tag">PART IV · TRANSLATION</span>
+        <h3>翻译：把一段中文“搬”成英文</h3>
+        <p><b>像什么：</b>搬家：先把大柜子拆成小件（拆句），再一件一件搬（逐句译），最后摆好（连起来读一遍）。</p>
+        <p><b>考什么：</b>主干完整、时态语态、单复数、搭配，不是“逐字对译”。</p>
+        <p><b>卷面长什么样：</b>1 段中文（140–160 字），30 分钟，15 分。</p>
+        <div class="kid"><b>小朋友三步：</b>① 先把中文切成 4–6 个小句；② 每句先写“谁做什么”；③ 再补时间、地点、修饰。</div>
+        <p><b>最容易踩的坑：</b>一个长句硬翻，主干丢了；或者全篇一个时态。</p>
+        <p class="go">对应练习：<a href="jingjiang.html">整篇精讲（翻译待接入）</a> · <a href="skills.html">翻译技巧</a></p>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="margin-top:28px">
+    <div class="sec-head">
+      <p class="sec-label">KID RULE / 一句话记法</p>
+      <h2>所有题，其实只问三件事</h2>
+    </div>
+    <table class="pp-table">
+      <tbody>
+        <tr><td class="w">写作 / 翻译</td><td><b>你能不能自己造一个完整的句子？</b>——先有主干，再加修饰。</td></tr>
+        <tr><td class="w">阅读 / 匹配 / 选词</td><td><b>你能不能找到那句话，并看出它换了个说法？</b>——定位 + 同义替换。</td></tr>
+        <tr><td class="w">听力</td><td><b>你能不能边听边抓住“谁做了什么”？</b>——别等每个词。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="pp-note" style="margin-top:26px">
+    <p class="sec-label">NOTICE / 说明</p>
+    <p>本页只讲题型结构与考法，不涉及具体真题原文；真题逐句精讲见 <a href="jingjiang.html" style="color:var(--accent)">整篇精讲</a>。</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p class="brand-line">同构四六级</p>
+      <p class="foot-note">题型地图 · 小朋友视角 · 原创整理。</p>
+    </div>
+    <div class="foot-cols">
+      <div><span class="mini-label">练习</span><a href="jingjiang.html">整篇精讲</a><a href="coach-q.html">675 题题库</a></div>
+      <div><span class="mini-label">看卷</span><a href="jingdu.html">76 套精读</a><a href="papers.html">结构分析</a></div>
+      <div><span class="mini-label">入口</span><a href="resources.html">资源</a><a href="index.html">主站</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

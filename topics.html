@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>四级作文/翻译 · 主题 + 万能框架 + 词包 | 同构四六级</title>
+<meta name="description" content="统计 1182 句四级作文与翻译的主题分布，给六大主题的万能三段框架、小朋友类比和主题词包（含单词骨架）。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='30' text-anchor='middle' fill='%23f4f0e7'%3E%E9%A2%98%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.tp-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.tp-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.tp-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.tp-hero .lede{max-width:74ch; color:var(--ink-2); margin:0}
+.tp-stat{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+.tp-chip{font-family:var(--mono); font-size:11.5px; border:1px solid var(--line-2); border-radius:999px; padding:3px 10px; color:var(--ink-2); background:var(--paper)}
+.tp-tabs{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 6px}
+.tp-t{border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; color:var(--ink-2)}
+.tp-t.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.tp-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 18px; margin-top:12px}
+.tp-card h3{margin:0 0 6px; font-size:17px}
+.tp-card h3 small{font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:400; margin-left:8px}
+.tp-sec{font-size:13.8px; line-height:1.9; color:var(--ink-2); padding:6px 0; border-top:1px dotted var(--line)}
+.tp-sec b{color:var(--ink)}
+.tp-en{font-family:var(--serif); font-size:13.5px; color:var(--ink); display:block; margin:2px 0}
+.tp-kid{background:var(--paper-2); border-left:3px solid var(--jade); border-radius:2px; padding:7px 10px; font-size:13px; line-height:1.8; margin:6px 0; color:var(--ink)}
+.tp-words{display:grid; gap:6px; margin-top:6px}
+.tp-w{border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:var(--paper); cursor:pointer}
+.tp-w b{color:var(--ink)}
+.tp-w small{font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-left:6px}
+.tp-w .det{display:none; margin-top:5px; font-size:12.8px; line-height:1.8; color:var(--ink-2)}
+.tp-w.open .det{display:block}
+.tp-sample{font-family:var(--serif); font-size:13px; line-height:1.75; color:var(--ink); margin:3px 0}
+.tp-sample i{font-style:normal; font-family:var(--mono); font-size:10px; color:var(--accent); margin-right:6px}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="words-essence.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">作文主题 + 万能框架</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="words-essence.html"><i>28</i>全部单词</a>
+      <a href="topics.html" class="active"><i>29</i>作文主题</a>
+      <a href="template.html"><i>30</i>万能模板</a>
+      <a href="essence-types.html"><i>26</i>全题型本质</a>
+      <a href="apply.html"><i>24</i>作文应用</a>
+    </nav>
+    <a class="back-link" href="words-essence.html">← 回到全部单词</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="tp-hero">
+    <p class="kicker">1182 句作文/翻译 · 主题分布 · 三段框架 · 词包</p>
+    <h1>作文不用猜题，<br /><em>主题就那几个。</em></h1>
+    <p class="lede">统计站内 70 套的写作范文与翻译，句子落在六大主题里；每个主题给一个万能三段框架、小朋友类比、12 个主题词（带骨架）。</p>
+    <div class="tp-stat" id="tpStat"></div>
+    <div class="tp-tabs" id="tpTabs"></div>
+  </section>
+  <section id="tpBody"></section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">作文主题 + 万能框架 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">词</span><a href="words-essence.html">全部单词</a><a href="cook.html">煮菜版</a></div>
+      <div><span class="mini-label">法</span><a href="essence-types.html">全题型本质</a><a href="apply.html">作文应用</a></div>
+      <div><span class="mini-label">练</span><a href="quiz-papers.html">试卷答题</a><a href="scene.html">情景词汇</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="topics-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var TP = window.TP || { total: 0, themes: [] };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+
+  var FRAMES = {
+    edu: {
+      title: "教育学习类",
+      kid: "🍔 汉堡：上面一片“学习很重要”，中间夹“为什么重要 + 一个学生例子”，下面一片“所以我准备怎么学”。",
+      p1: ["It is widely acknowledged that education plays a vital role in our life.", "学习在我们生活里扮演重要角色。"],
+      p2: ["For one thing, learning broadens our horizons; for another, it helps us develop practical skills.", "一来开阔眼界，二来培养实用技能。"],
+      p3: ["Therefore, we should form the habit of lifelong learning and make full use of every opportunity.", "所以我们要养成终身学习的习惯。"],
+      q: "用这三段，配 2 个教育类词，写一句自己的开头。"
+    },
+    tech: {
+      title: "科技网络类",
+      kid: "📱 手机像一把双刃剑：一面切菜快，一面容易切到手——先说便利，再说风险，最后说怎么用。",
+      p1: ["With the rapid development of technology, the Internet has become part of daily life.", "随着科技发展，互联网成了日常一部分。"],
+      p2: ["On the one hand, it brings convenience; on the other hand, it may distract us if used improperly.", "一方面带来便利，另一方面使用不当会让人分心。"],
+      p3: ["In my view, we should use technology wisely instead of being controlled by it.", "我们要明智使用，而不是被它控制。"],
+      q: "用 On the one hand / on the other hand 写一句你手机使用的两面。"
+    },
+    env: {
+      title: "环境自然类",
+      kid: "🌍 地球像一间大房子：垃圾多了要打扫，水电浪费了要关灯——先说问题，再说原因，最后说做法。",
+      p1: ["Environmental protection has aroused wide public concern in recent years.", "环境保护近年引起广泛关注。"],
+      p2: ["The problem results from waste and pollution, and it will affect our health if ignored.", "问题来自浪费与污染，忽视会影响健康。"],
+      p3: ["Therefore, everyone should take action, such as saving energy and reducing waste.", "因此人人都该行动，比如节能、减少浪费。"],
+      q: "用 result from / take action 写一句环保建议。"
+    },
+    health: {
+      title: "健康生活类",
+      kid: "🏃 身体像一辆自行车：不骑会生锈，骑太狠会掉链子——运动要适量，作息要规律。",
+      p1: ["Health is the foundation of everything we do.", "健康是一切的基础。"],
+      p2: ["Regular exercise and a balanced diet contribute to both physical and mental health.", "规律运动与均衡饮食有益身心。"],
+      p3: ["Therefore, we should keep a healthy lifestyle rather than stay up late.", "所以要保持健康生活方式，别熬夜。"],
+      q: "用 contribute to 写一句运动的好处。"
+    },
+    culture: {
+      title: "文化社会类",
+      kid: "🏮 传统文化像家里的老相册：不翻会忘，翻多了才知道自己从哪来——先说价值，再说现状，最后说传承。",
+      p1: ["Traditional culture is the root of a nation and deserves our respect.", "传统文化是民族的根，值得尊重。"],
+      p2: ["However, some traditions are fading because young people know little about them.", "但一些传统在消失，因为年轻人了解少。"],
+      p3: ["Therefore, we should pass on our culture while absorbing something new.", "所以要传承文化，也吸收新东西。"],
+      q: "用 pass on 写一句你会怎么传承文化。"
+    },
+    work: {
+      title: "职场经济类",
+      kid: "🧰 找工作像挑工具：先看合不合手（能力），再看有没有用（需求）——先说现象，再说原因，最后说准备。",
+      p1: ["Nowadays, more and more graduates pay attention to career planning.", "如今越来越多毕业生重视职业规划。"],
+      p2: ["The reason is that the job market is competitive and requires practical skills.", "原因是就业市场竞争激烈，需要实用技能。"],
+      p3: ["Therefore, we should improve our abilities and seize opportunities.", "所以要提升能力、抓住机会。"],
+      q: "用 competitive / seize 写一句你对就业的看法。"
+    }
+  };
+
+  document.getElementById("tpStat").innerHTML = '<span class="tp-chip">作文/翻译句 ' + TP.total + "</span>" +
+    TP.themes.map(function (t) { return '<span class="tp-chip">' + esc(t.name) + " " + t.count + "</span>"; }).join("");
+
+  var cur = 0;
+  document.getElementById("tpTabs").innerHTML = TP.themes.map(function (t, i) {
+    return '<button class="tp-t' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + esc(t.name) + "</button>";
+  }).join("");
+
+  function render() {
+    var t = TP.themes[cur];
+    var f = FRAMES[t.k] || FRAMES.edu;
+    var words = (t.words || []).map(function (x) {
+      return '<div class="tp-w"><b>' + esc(x.w) + "</b><small>" + esc(x.zh) + " ｜ 卷中 " + x.n + " 次</small>" +
+        '<div class="det"><b>单词骨架：</b>' + esc(x.split || "—") + (x.story ? "<br><b>记忆：</b>" + esc(x.story) : "") + "</div></div>";
+    }).join("");
+    var samples = (t.samples || []).map(function (s) {
+      return '<p class="tp-sample"><i>' + esc(s.id) + "</i>" + esc(s.en) + "</p>";
+    }).join("");
+
+    document.getElementById("tpBody").innerHTML = '<div class="tp-card"><h3>' + esc(f.title) + ' · 万能三段 <small>该主题句数 ' + t.count + "</small></h3>" +
+      '<div class="tp-sec"><b>第 1 段 · 引入</b><span class="tp-en">' + esc(f.p1[0]) + "</span>" + esc(f.p1[1]) + "</div>" +
+      '<div class="tp-sec"><b>第 2 段 · 论证</b><span class="tp-en">' + esc(f.p2[0]) + "</span>" + esc(f.p2[1]) + "</div>" +
+      '<div class="tp-sec"><b>第 3 段 · 结论</b><span class="tp-en">' + esc(f.p3[0]) + "</span>" + esc(f.p3[1]) + "</div>" +
+      '<div class="tp-kid">🧒 小朋友类比：' + esc(f.kid) + "</div>" +
+      '<div class="tp-sec"><b>再运用：</b>' + esc(f.q) + "</div></div>" +
+      '<div class="tp-card"><h3>主题词包 · 12 词 <small>点开看骨架</small></h3><div class="tp-words">' + words + "</div></div>" +
+      (samples ? '<div class="tp-card"><h3>主题真题句 <small>来自站内作文/翻译</small></h3>' + samples + "</div>" : "");
+  }
+
+  document.getElementById("tpTabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".tp-t");
+    if (!b) return;
+    cur = Number(b.getAttribute("data-i"));
+    document.querySelectorAll(".tp-t").forEach(function (x) { x.classList.toggle("on", x === b); });
+    render();
+  });
+  document.getElementById("tpBody").addEventListener("click", function (e) {
+    var w = e.target.closest(".tp-w");
+    if (w) w.classList.toggle("open");
+  });
+
+  render();
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

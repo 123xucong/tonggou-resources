@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>选词填空教练 · 句子成分 + 类比 | 同构四六级</title>
+<meta name="description" content="四级选词填空教练：先给词库词性分类，再逐空拆句子成分，用生活类比讲语义，最后给冲突检查与答案表。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f4f0e7'%3E%E9%80%89%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.cz-hero{padding:clamp(28px,5vw,56px) 0 clamp(14px,3vw,22px)}
+.cz-hero h1{font-size:clamp(28px,4.4vw,50px); margin:8px 0 12px}
+.cz-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.cz-hero .lede{max-width:72ch; color:var(--ink-2); margin:0}
+.cz-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px}
+@media (max-width:900px){.cz-grid{grid-template-columns:1fr}}
+.cz-form,.cz-out{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 18px}
+.cz-form label{display:block; font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--accent); margin:12px 0 5px; text-transform:uppercase}
+.cz-form label:first-child{margin-top:0}
+.cz-form textarea,.cz-form input{width:100%; border:1px solid var(--line-2); background:var(--paper); border-radius:3px; padding:9px 10px; font:13px/1.7 system-ui,sans-serif; color:var(--ink); resize:vertical}
+.cz-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+.cz-out textarea{width:100%; min-height:420px; border:1px solid var(--line-2); background:var(--paper); border-radius:3px; padding:10px 12px; font:12px/1.7 ui-monospace,Menlo,monospace; color:var(--ink); resize:vertical}
+.cz-hint{font-size:12px; color:var(--muted); margin-top:8px}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="jingdu.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">选词填空教练</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="quiz.html"><i>09</i>刷题</a>
+      <a href="quiz-juzi.html"><i>17</i>句子结构</a>
+      <a href="ci-kids.html"><i>18</i>词汇</a>
+      <a href="sentence.html"><i>19</i>成分方法</a>
+      <a href="types.html"><i>20</i>题型地图</a>
+    </nav>
+    <a class="back-link" href="jingdu.html#coach">← 回到教练</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+
+  <section class="cz-hero">
+    <p class="kicker">选词填空 · 成分 + 类比 · 小朋友版</p>
+    <h1>先看空里缺什么，<br /><em>再猜词，最后查冲突。</em></h1>
+    <p class="lede">
+      把「短文 + 词库」粘进来，教练会按固定顺序讲：<b>词性分类表 → 逐空拆成分 → 生活类比 → 冲突检查 → 答案表</b>。
+      生成的是给 AI 的完整指令，复制到任意 AI 即可。
+    </p>
+  </section>
+
+  <div class="cz-grid">
+    <div class="cz-form">
+      <label for="czPassage">短文（带 10 个空，用 __1__ 或 (1) 标）</label>
+      <textarea id="czPassage" rows="8" placeholder="把 Section A 的短文粘进来，空位保留原编号"></textarea>
+      <label for="czWords">词库（15 个词，A–O 或一行一个）</label>
+      <textarea id="czWords" rows="5" placeholder="A) abandon  B) available  C) ..."></textarea>
+      <label for="czMine">我的答案（可选，用于冲突检查）</label>
+      <input id="czMine" placeholder="如：1 B, 2 G, 3 A…" />
+      <div class="cz-actions">
+        <button type="button" class="btn" id="czBuild">生成「选词填空教练」提示词 →</button>
+        <button type="button" class="btn ghost" id="czCopy">复制提示词</button>
+        <button type="button" class="btn ghost" id="czExample">填个示例</button>
+      </div>
+      <p class="cz-hint" id="czHint">提示：没有答案也能生成，教练会先按语法分配，再做语义调整。</p>
+    </div>
+    <div class="cz-out">
+      <textarea id="czOut" readonly placeholder="生成结果会出现在这里"></textarea>
+    </div>
+  </div>
+
+  <section class="pp-note" style="margin-top:26px">
+    <p class="sec-label">NOTICE / 说明</p>
+    <p>本页只生成“给 AI 的指令”，不联网；短文与词库请用你手上的真题。逐句精讲见 <a href="jingjiang.html" style="color:var(--accent)">整篇精讲</a>。</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">选词填空教练 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">方法</span><a href="sentence.html">句子成分</a><a href="types.html">题型地图</a></div>
+      <div><span class="mini-label">拆句</span><a href="juzi-kids.html">P1/P2</a><a href="juzi-types.html">翻译/写作</a></div>
+      <div><span class="mini-label">入口</span><a href="kids.html">76 套</a><a href="plan.html">整卷方案</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="cloze.js"></script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

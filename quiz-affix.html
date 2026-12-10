@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>构词拆解答题 · 词根/前缀/后缀 | 同构四六级</title>
+<meta name="description" content="覆盖全部 4549 词的构词答题：看单词选词根含义、选前缀含义、选后缀词性；判分后给完整拆解与考纲义。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='34' text-anchor='middle' fill='%23f4f0e7'%3E%E6%8B%86%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.qa-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.qa-hero h1{font-size:clamp(26px,4vw,44px); margin:6px 0 10px}
+.qa-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.qa-filters{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 6px}
+.qa-f{border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; color:var(--ink-2)}
+.qa-f.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.qa-bar{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:12px; color:var(--ink-2); border-bottom:1px solid var(--line); padding-bottom:8px; margin-top:8px}
+.qa-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:18px 20px; margin-top:14px}
+.qa-q{font-family:var(--serif); font-size:clamp(17px,2.1vw,20px); line-height:1.8; margin:0 0 12px}
+.qa-opts{display:grid; gap:8px}
+.qa-opt{text-align:left; border:1px solid var(--line-2); background:var(--paper); border-radius:var(--r); padding:10px 12px; font-size:14px; cursor:pointer; color:var(--ink)}
+.qa-opt b{font-family:var(--mono); font-size:10px; color:var(--accent); margin-right:8px}
+.qa-opt.right{border-color:var(--jade); background:#eef6f2}
+.qa-opt.wrong{border-color:var(--accent); background:#fbeeec}
+.qa-fb{display:none; margin-top:12px}
+.qa-fb.show{display:block}
+.qa-fb p{margin:6px 0; font-size:13.5px; line-height:1.85}
+.qa-fb .tag{font-family:var(--mono); font-size:10px; color:var(--accent)}
+.qa-actions{margin-top:12px}
+.qa-done{text-align:center; padding:24px 0}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="cook.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">构词拆解答题</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="cook.html"><i>19</i>煮菜版</a>
+      <a href="coach-vocab.html"><i>20</i>类比教练</a>
+      <a href="quiz-affix.html" class="active"><i>21</i>构词答题</a>
+      <a href="scene.html"><i>22</i>情景词汇</a>
+      <a href="story-campus.html"><i>28</i>词汇故事</a>
+    </nav>
+    <a class="back-link" href="cook.html">← 回到煮菜版</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="qa-hero">
+    <p class="kicker">全部 4549 词 · 词根 / 前缀 / 后缀</p>
+    <h1>拆开看，<br /><em>每个词都能问三句。</em></h1>
+    <p class="lede">词根是什么意思？前缀把方向拧到哪？后缀决定什么词性？每题四选一，判完给完整拆解和考纲义。</p>
+
+    <div class="qa-filters" id="qaFilters">
+      <button class="qa-f on" data-k="all">全部</button>
+      <button class="qa-f" data-k="A">词根含义</button>
+      <button class="qa-f" data-k="B">前缀含义</button>
+      <button class="qa-f" data-k="C">后缀含义</button>
+      <button class="qa-f" data-k="D">中文意思</button>
+    </div>
+
+    <div class="qa-bar"><span id="qaCount">—</span><span id="qaScore">正确 0</span></div>
+    <div id="qaBody"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">构词拆解答题 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">词</span><a href="cook.html">煮菜版</a><a href="ci-kids.html">词汇卡</a></div>
+      <div><span class="mini-label">练</span><a href="coach-vocab.html">类比教练</a><a href="quiz-cook.html">煮菜答题</a></div>
+      <div><span class="mini-label">卷</span><a href="quiz-papers.html">试卷答题</a><a href="components.html">逐句成分</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="quiz-affix-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var QA = window.QA || { A: [], B: [], C: [] };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var NAMES = { A: "词根含义", B: "前缀含义", C: "后缀含义" };
+  var filter = "all", queue = [], idx = 0, right = 0, locked = false;
+  var body = document.getElementById("qaBody");
+
+  function pool() {
+    if (filter === "all") return [].concat(QA.A || [], QA.B || [], QA.C || [], QA.D || []);
+    return (QA[filter] || []).slice();
+  }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function start() {
+    var p = pool();
+    if (!p.length) { body.innerHTML = '<div class="qa-card">题库还没生成。</div>'; return; }
+    queue = shuffle(p).slice(0, 10);
+    idx = 0; right = 0; draw();
+  }
+  function draw() {
+    if (idx >= queue.length) {
+      body.innerHTML = '<div class="qa-card qa-done"><h3>这 10 道做完了</h3><p>答对 ' + right + " 题。</p>" +
+        '<button class="btn" id="qaAgain" style="margin-top:10px">再来 10 道 →</button></div>';
+      document.getElementById("qaAgain").addEventListener("click", start);
+      document.getElementById("qaCount").textContent = "完成";
+      return;
+    }
+    var q = queue[idx];
+    locked = false;
+    document.getElementById("qaCount").textContent = "第 " + (idx + 1) + " / " + queue.length + " 题";
+    document.getElementById("qaScore").textContent = "正确 " + right;
+    body.innerHTML = '<div class="qa-card"><p class="qa-q">' + esc(q.q) + "</p>" +
+      '<div class="qa-opts">' + q.opts.map(function (o, i) {
+        return '<button class="qa-opt" data-i="' + i + '"><b>' + "ABCD"[i] + "</b>" + esc(o) + "</button>";
+      }).join("") + "</div>" +
+      '<div class="qa-fb" id="qaFb"><span class="tag" id="qaTag"></span>' +
+      "<p><b>单词</b> " + esc(q.w) + " ｜ <b>考纲义</b> " + esc(q.exp.zh) + "</p>" +
+      "<p><b>完整拆解</b> " + esc(q.exp.split) + "</p>" +
+      (q.exp.hook ? "<p><b>记忆点</b> " + esc(q.exp.hook) + "</p>" : "") + "</div></div>";
+
+    body.querySelectorAll(".qa-opt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (locked) return;
+        locked = true;
+        var i = Number(b.getAttribute("data-i"));
+        if (i === q.ans) right++;
+        body.querySelectorAll(".qa-opt").forEach(function (x, n) {
+          if (n === q.ans) x.classList.add("right");
+          else if (n === i) x.classList.add("wrong");
+        });
+        document.getElementById("qaFb").classList.add("show");
+        document.getElementById("qaFb").insertAdjacentHTML("beforeend", '<div class="qa-actions"><button class="btn" id="qaNext">下一题 →</button></div>');
+        document.getElementById("qaNext").addEventListener("click", function () { idx++; draw(); });
+        document.getElementById("qaTag").textContent = i === q.ans ? "对了 ✓" : "再看看 ×";
+        document.getElementById("qaScore").textContent = "正确 " + right;
+      });
+    });
+  }
+  document.getElementById("qaFilters").addEventListener("click", function (e) {
+    var b = e.target.closest(".qa-f");
+    if (!b) return;
+    filter = b.getAttribute("data-k");
+    document.querySelectorAll(".qa-f").forEach(function (x) { x.classList.toggle("on", x === b); });
+    start();
+  });
+  var M = /#(\w+)/.exec(location.hash || "");
+  if (M && QA[M[1]]) filter = M[1];
+  document.querySelectorAll(".qa-f").forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-k") === filter); });
+  start();
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>76 套卷子 · 小朋友版 | 同构四六级</title>
+<meta name="description" content="2015–2026 全部 76 套四级真题，一套一句小朋友话：写作像什么、两篇阅读讲什么、翻译讲什么、这套要记住什么。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f4f0e7'%3E%E5%AD%A9%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.kd-hero{padding:clamp(28px,5vw,56px) 0 clamp(14px,3vw,22px)}
+.kd-hero h1{font-size:clamp(28px,4.4vw,50px); margin:8px 0 12px}
+.kd-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.kd-hero .lede{max-width:72ch; color:var(--ink-2); margin:0}
+.kd-year{margin-top:clamp(22px,3vw,34px)}
+.kd-year h2{font-size:clamp(20px,2.6vw,26px); margin:0 0 4px}
+.kd-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; margin-top:10px}
+.kd-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px 16px}
+.kd-card h3{font-size:17px; margin:0 0 8px; font-family:var(--mono); letter-spacing:.02em}
+.kd-card .r{display:flex; gap:8px; font-size:13.5px; line-height:1.8; margin:6px 0; color:var(--ink-2)}
+.kd-card .r b{flex:0 0 42px; color:var(--accent); font-family:var(--mono); font-size:10px; letter-spacing:.08em; padding-top:4px}
+.kd-card .r.rem b{color:var(--jade)}
+.kd-card .r.rem span{color:var(--ink)}
+.kd-pending{font-size:12px; color:var(--muted)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="jingdu.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">76 套 · 小朋友版</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="index.html#vocab"><i>04</i>词汇</a>
+      <a href="index.html#confuse"><i>05</i>辨词</a>
+      <a href="index.html#analogy"><i>06</i>类比</a>
+      <a href="quiz.html"><i>09</i>刷题</a>
+      <a href="coach.html"><i>10</i>带练</a>
+      <a href="map.html"><i>11</i>图谱</a>
+      <a href="grammar.html"><i>12</i>语法</a>
+      <a href="drill.html"><i>13</i>陪练</a>
+      <a href="reading.html"><i>14</i>阅读</a>
+      <a href="resources.html"><i>15</i>资源</a>
+      <a href="skills.html"><i>16</i>技巧</a>
+    </nav>
+    <a class="back-link" href="jingdu.html#coach">← 回到教练</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+
+  <section class="kd-hero">
+    <p class="kicker">76 套卷子 · 一套一句小朋友话</p>
+    <h1>不用懂所有词，<br /><em>先知道这套在讲什么。</em></h1>
+    <p class="lede">
+      每一套只写四句话：写作让你干什么、两篇阅读各讲什么、翻译那段中文讲什么、这套最该记住什么。
+      先看懂“讲什么”，再去抠句子。
+    </p>
+  </section>
+
+  <div id="kdList"></div>
+
+  <section class="pp-note" style="margin-top:26px">
+    <p class="sec-label">NOTICE / 说明</p>
+    <p>本页是<b>原创小朋友版导读</b>，只概括题材与任务，不转载原文；逐句精讲见 <a href="jingjiang.html" style="color:var(--accent)">整篇精讲</a>。</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p class="brand-line">同构四六级</p>
+      <p class="foot-note">76 套 · 小朋友版 · 原创整理。</p>
+    </div>
+    <div class="foot-cols">
+      <div><span class="mini-label">继续</span><a href="jingjiang.html">整篇精讲</a><a href="types.html">题型地图</a></div>
+      <div><span class="mini-label">看卷</span><a href="jingdu.html">76 套精读</a><a href="coach-q.html">675 题</a></div>
+      <div><span class="mini-label">入口</span><a href="resources.html">资源</a><a href="index.html">主站</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="kids-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DATA = window.KIDS || [];
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var el = document.getElementById("kdList");
+  if (!DATA.length) { el.innerHTML = '<p class="kd-pending">数据还没生成。</p>'; return; }
+  var years = [];
+  DATA.forEach(function (p) { if (years.indexOf(p.y) < 0) years.push(p.y); });
+  years.sort(function (a, b) { return b - a; });
+  el.innerHTML = years.map(function (y) {
+    var list = DATA.filter(function (p) { return p.y === y; }).sort(function (a, b) { return (a.m < b.m ? -1 : a.m > b.m ? 1 : a.s - b.s); });
+    return '<section class="kd-year"><h2>' + y + ' 年</h2><div class="kd-grid">' + list.map(function (p) {
+      return '<article class="kd-card"><h3>' + y + "." + p.m + " · 第 " + p.s + " 套</h3>" +
+        (p.write ? '<div class="r"><b>写作</b><span>' + esc(p.write) + "</span></div>" : "") +
+        (p.read ? '<div class="r"><b>阅读</b><span>' + esc(p.read) + "</span></div>" : "") +
+        (p.trans ? '<div class="r"><b>翻译</b><span>' + esc(p.trans) + "</span></div>" : "") +
+        (p.remember ? '<div class="r rem"><b>记住</b><span>' + esc(p.remember) + "</span></div>" : "") +
+        "</article>";
+    }).join("") + "</div></section>";
+  }).join("");
+})();
+</script>
+
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

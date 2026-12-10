@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>所有题型 × 只用主谓宾 | 同构四六级</title>
+<meta name="description" content="六种题型都用主谓宾讲：本质、小朋友类比、真题 S/V/O、作文里怎么用。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='28' text-anchor='middle' fill='%23f4f0e7'%3ESVO%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.st-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.st-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.st-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.st-hero .lede{max-width:74ch; color:var(--ink-2); margin:0}
+.st-tabs{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 6px}
+.st-t{border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; color:var(--ink-2)}
+.st-t.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.st-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 18px; margin-top:12px}
+.st-card h3{margin:0 0 6px; font-size:17px}
+.st-card h3 small{font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:400; margin-left:8px}
+.st-en{font-family:var(--serif); font-size:14.5px; line-height:1.8; color:var(--ink); margin:6px 0}
+.st-row{display:flex; gap:10px; padding:5px 0; border-top:1px dotted var(--line); font-size:13.5px; line-height:1.8}
+.st-row .k{flex:0 0 76px; font-family:var(--mono); font-size:10.5px; color:var(--accent); padding-top:3px}
+.st-row .v{color:var(--ink-2)}
+.st-row .v b{color:var(--ink)}
+.st-kid{background:var(--paper-2); border-left:3px solid var(--jade); border-radius:2px; padding:7px 10px; font-size:13px; line-height:1.8; margin:6px 0; color:var(--ink)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="svo.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">所有题型 · 只用主谓宾</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="svo.html"><i>31</i>只用主谓宾</a>
+      <a href="svo-types.html" class="active"><i>32</i>全题型</a>
+      <a href="essence-types.html"><i>26</i>全题型本质</a>
+      <a href="template.html"><i>30</i>万能模板</a>
+    </nav>
+    <a class="back-link" href="svo.html">← 回到只用主谓宾</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="st-hero">
+    <p class="kicker">六种题型 · 同一副三块积木 · 小朋友类比</p>
+    <h1>题型换，<br /><em>三块积木不换。</em></h1>
+    <p class="lede">选词填空、阅读 P1/P2、翻译、写作：每种先用主谓宾说清它在考什么，再拿真题拆 S/V/O，最后给一句作文里能直接用的主谓宾。</p>
+    <div class="st-tabs" id="stTabs"></div>
+  </section>
+  <section id="stBody"></section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">所有题型 × 只用主谓宾 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">法</span><a href="svo.html">只用主谓宾</a><a href="essence-types.html">全题型本质</a></div>
+      <div><span class="mini-label">写</span><a href="template.html">万能模板</a><a href="topics.html">作文主题</a></div>
+      <div><span class="mini-label">词</span><a href="words-essence.html">全部单词</a><a href="cook.html">煮菜版</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="svo-types-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SVT = window.SVT || {};
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+
+  var TYPES = [
+    {
+      k: "cloze", name: "选词填空",
+      essence: "空里缺的是三块中的哪一块：缺主语填名词，缺谓语填动词，缺宾语填名词。",
+      kid: "🧩 拼图缺一块：先看缺口是车头、车厢还是车尾，再找形状对得上的词。",
+      essay: "Education plays a vital role in our life.（S=Education, V=plays, O=a vital role）"
+    },
+    {
+      k: "p1", name: "阅读 P1",
+      essence: "先找 S/V/O，再把选项里的同义替换对上来。",
+      kid: "📦 找快递：先看大路名（S+V+O），再看门牌号（同义替换）。",
+      essay: "This trend brings both benefits and risks.（S=This trend, V=brings, O=benefits and risks）"
+    },
+    {
+      k: "p2", name: "阅读 P2",
+      essence: "套盒也是三块：外层 S+V+O，里面从句整块当 O。",
+      kid: "🪆 套娃：外面一列小火车，里面还装一列小火车。",
+      essay: "Some people believe that technology changes our life.（S=Some people, V=believe, O=that 从句）"
+    },
+    {
+      k: "trans", name: "翻译",
+      essence: "先把 S+V+O 翻出来，再把时间、地点、修饰挂上去。",
+      kid: "🧍 先搭骨架，再穿衣服：骨架就是谁 + 做什么 + 什么。",
+      essay: "Since the reform, our life has changed greatly.（S=our life, V=has changed）"
+    },
+    {
+      k: "write", name: "写作",
+      essence: "一段话 = 几个主谓宾排好队：观点一句、理由一句、例子一句。",
+      kid: "🍔 汉堡三片：每片都是一句“谁 + 做什么 + 什么”。",
+      essay: "We should take action to protect the environment.（S=We, V=should take, O=action）"
+    },
+    {
+      k: "match", name: "长篇匹配",
+      essence: "题干和段落都是主谓宾：先把两边各自的 S+V+O 找出来，再看谁和谁是同一件事。",
+      kid: "🔍 找人：题干是“戴眼镜、背红书包”的三块特征，段落里也找出三块，对上了就是它。",
+      essay: "The author says that practice makes perfect.（S=The author, V=says, O=that 从句）"
+    }
+  ];
+
+  var cur = 0;
+  document.getElementById("stTabs").innerHTML = TYPES.map(function (t, i) {
+    return '<button class="st-t' + (i === 0 ? " on" : "") + '" data-i="' + i + '">' + esc(t.name) + "</button>";
+  }).join("");
+
+  function render() {
+    var t = TYPES[cur];
+    var rows = (SVT[t.k] || []).map(function (x) {
+      return '<div class="st-card"><h3>真题 <small>' + esc(x.id) + " ｜ " + esc(x.type || "") + "</small></h3>" +
+        '<p class="st-en">' + esc(x.en) + "</p>" +
+        '<div class="st-row"><span class="k">S 谁</span><span class="v">' + esc(x.s) + "</span></div>" +
+        '<div class="st-row"><span class="k">V 做什么</span><span class="v">' + esc(x.v) + "</span></div>" +
+        '<div class="st-row"><span class="k">O 什么</span><span class="v">' + esc(x.o) + "</span></div></div>";
+    }).join("");
+
+    document.getElementById("stBody").innerHTML = '<div class="st-card"><h3>' + esc(t.name) + " · 用主谓宾说清它在考什么</h3>" +
+      '<div class="st-row" style="border:0"><span class="k">本质</span><span class="v">' + esc(t.essence) + "</span></div>" +
+      '<div class="st-kid">🧱 ' + esc(t.kid) + "</div>" +
+      '<div class="st-row"><span class="k">作文里用</span><span class="v"><b>' + esc(t.essay) + "</b></span></div></div>" + rows;
+  }
+
+  document.getElementById("stTabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".st-t");
+    if (!b) return;
+    cur = Number(b.getAttribute("data-i"));
+    document.querySelectorAll(".st-t").forEach(function (x) { x.classList.toggle("on", x === b); });
+    render();
+  });
+
+  render();
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

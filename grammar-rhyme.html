@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>四级试卷语法 · 12 句口诀版 | 同构四六级</title>
+<meta name="description" content="用 12 句口诀把四级试卷语法讲完：主干、及物不及物、系表、从句、后置定语、with、不定式、副词、被动、并列、there be、冠形名；每一条都配真题例句和每套卷分布。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='%23f4f0e7'%3E%E8%AF%AD%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.gr-hero{padding:clamp(26px,4.4vw,52px) 0 12px}
+.gr-hero h1{font-size:clamp(27px,4.2vw,48px); margin:8px 0 12px}
+.gr-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.gr-hero .lede{max-width:72ch; color:var(--ink-2); margin:0}
+.gr-rhyme{font-family:var(--serif); font-size:clamp(14px,1.6vw,16px); line-height:2.05; background:var(--paper-2); border:1px dashed var(--line-2); border-radius:var(--r); padding:14px 16px; margin-top:14px; color:var(--ink)}
+.gr-rhyme span{color:var(--accent); font-family:var(--mono); font-size:10px; margin-right:8px}
+.gr-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 18px; margin-top:12px}
+.gr-card h3{margin:2px 0 6px; font-size:18px}
+.gr-card .no{font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--accent); text-transform:uppercase}
+.gr-card .say{font-family:var(--serif); font-size:15px; color:var(--ink); margin:0 0 6px}
+.gr-card p{margin:6px 0; font-size:14px; line-height:1.85; color:var(--ink-2)}
+.gr-card b{color:var(--ink)}
+.gr-card .ex{font-family:var(--serif); font-size:13.5px; line-height:1.75; background:var(--paper-2); border-left:3px solid var(--jade); padding:8px 10px; border-radius:2px; margin:8px 0}
+.gr-card .ex i{font-style:normal; font-family:var(--mono); font-size:10px; color:var(--accent); display:block; margin-bottom:3px}
+.gr-mini{font-family:var(--mono); font-size:11px; color:var(--muted); margin:2px 0 8px}
+.gr-papers{overflow-x:auto; margin-top:12px}
+.gr-papers table{border-collapse:collapse; font-size:11.5px; min-width:760px; width:100%}
+.gr-papers th,.gr-papers td{border-bottom:1px solid var(--line); padding:6px 6px; text-align:center; font-family:var(--mono)}
+.gr-papers th:first-child,.gr-papers td:first-child{text-align:left; font-family:var(--sans); white-space:nowrap}
+.gr-papers td.z{color:var(--line-2)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="grammar-first.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">试卷语法 · 12 句口诀</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="sentence.html"><i>19</i>成分方法</a>
+      <a href="grammar-first.html"><i>20</i>第一性原理</a>
+      <a href="grammar-rhyme.html" class="active"><i>21</i>12 句口诀</a>
+      <a href="cloze-full.html"><i>22</i>选词全文</a>
+    </nav>
+    <a class="back-link" href="grammar-first.html">← 回到第一性原理</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="gr-hero">
+    <p class="kicker">四级试卷语法 · 12 句口诀 · 真题例句</p>
+    <h1>十二句口诀，<br /><em>把整张卷子的语法串成一条线。</em></h1>
+    <p class="lede">每一句口诀对应一种语法现象；下面用选词填空 70 套、853 句真题逐句归类，每条给真实例句和每套卷的分布。</p>
+
+    <div class="gr-rhyme" id="grRhyme"></div>
+  </section>
+
+  <section style="margin-top:22px">
+    <div class="sec-head">
+      <p class="sec-label">一、十二条，逐条拆</p>
+      <h2>口诀 → 本质 → 真题例句</h2>
+    </div>
+    <div id="grLines"></div>
+  </section>
+
+  <section style="margin-top:26px">
+    <div class="sec-head">
+      <p class="sec-label">二、每套卷的语法分布</p>
+      <h2>70 套 × 12 类</h2>
+    </div>
+    <p class="lede" style="font-size:13px; color:var(--ink-2)">数字是这套卷里归到该类的句子数（按句子的结构/从句/修饰标注归类，一句只归一类，优先从句、with、there be 等特征）。</p>
+    <div class="gr-papers" id="grPapers"></div>
+  </section>
+
+  <section class="pp-note" style="margin-top:24px">
+    <p class="sec-label">NOTICE / 说明</p>
+    <p>例句取自站内 70 套选词填空逐句拆解（短句引用）；归类由脚本按“结构/从句/修饰”字段判定，可在页面下方对照每套卷原始拆解。</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">试卷语法 · 12 句口诀 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">法</span><a href="grammar-first.html">第一性原理</a><a href="sentence.html">句子成分</a></div>
+      <div><span class="mini-label">卷</span><a href="cloze-full.html">选词全文</a><a href="cloze-all.html">逐空拆解</a></div>
+      <div><span class="mini-label">练</span><a href="quiz-struct.html">结构类型</a><a href="quiz-cook.html">煮菜答题</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="grammar-rhyme-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var GR = window.GR || { lines: [], papers: [], totals: [] };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+
+  document.getElementById("grRhyme").innerHTML = GR.lines.map(function (l) {
+    return "<div><span>" + (l.no < 10 ? "0" + l.no : l.no) + "</span>" + esc(l.rhyme) + "</div>";
+  }).join("");
+
+  document.getElementById("grLines").innerHTML = GR.lines.map(function (l) {
+    var ex = (l.examples || []).slice(0, 3).map(function (e) {
+      return '<div class="ex"><i>' + esc(e.paper) + " ｜ " + esc(e.type || "") + (e.clue ? " ｜ " + esc(e.clue) : "") + "</i>" + esc(e.en) + "</div>";
+    }).join("");
+    return '<div class="gr-card"><span class="no">LINE ' + (l.no < 10 ? "0" + l.no : l.no) + "</span>" +
+      '<p class="say">' + esc(l.rhyme) + "</p>" +
+      "<h3>" + esc(l.title) + "</h3>" +
+      "<p><b>类比</b> " + esc(l.analogy) + "</p>" +
+      '<p class="gr-mini">站内真题里归到这一类：' + l.n + " 句</p>" + ex + "</div>";
+  }).join("");
+
+  var head = "<tr><th>试卷</th>" + GR.lines.map(function (l) { return "<th>" + l.no + "</th>"; }).join("") + "<th>句数</th></tr>";
+  var rows = GR.papers.map(function (p) {
+    return "<tr><td>" + esc(p.id) + "</td>" + p.counts.map(function (c) { return "<td" + (c ? "" : ' class="z"') + ">" + (c || "·") + "</td>"; }).join("") + "<td>" + p.total + "</td></tr>";
+  }).join("");
+  var foot = "<tr><th>合计</th>" + GR.totals.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "<th>" + GR.totals.reduce(function (a, b) { return a + b; }, 0) + "</th></tr>";
+  document.getElementById("grPapers").innerHTML = "<table><thead>" + head + "</thead><tbody>" + rows + "</tbody><tfoot>" + foot + "</tfoot></table>";
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

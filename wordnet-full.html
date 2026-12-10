@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>4549 词全量词网索引 · A/B/C | 同构四六级</title>
+<meta name="description" content="4549 个四级词的词网索引：场景、关系线、A/B/C 层级、卷中频次、高频搭配；支持筛选与搜索。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='26' text-anchor='middle' fill='%23f4f0e7'%3E4549%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.wf-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.wf-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.wf-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.wf-hero .lede{max-width:74ch; color:var(--ink-2); margin:0}
+.wf-tools{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 6px; align-items:center}
+.wf-in{flex:1; min-width:200px; border:1px solid var(--line-2); border-radius:999px; padding:8px 14px; font-size:13px; background:var(--paper)}
+.wf-sel{border:1px solid var(--line-2); border-radius:999px; padding:8px 12px; font-size:12.5px; background:var(--paper); color:var(--ink)}
+.wf-bar{font-family:var(--mono); font-size:12px; color:var(--ink-2); border-bottom:1px solid var(--line); padding-bottom:8px; margin-top:6px}
+.wf-sum{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0}
+.wf-chip{font-family:var(--mono); font-size:11.5px; border:1px solid var(--line-2); border-radius:999px; padding:3px 10px; background:var(--paper); color:var(--ink-2)}
+table.wf-t{width:100%; border-collapse:collapse; margin-top:8px; font-size:12.8px}
+table.wf-t th{text-align:left; color:var(--ink); border-bottom:1px solid var(--line-2); padding:6px 4px; font-size:11.5px}
+table.wf-t td{border-bottom:1px solid var(--line); padding:5px 4px; color:var(--ink-2); vertical-align:top}
+table.wf-t td.w{font-family:var(--sans); color:var(--ink); font-weight:600}
+.tier{font-family:var(--mono); font-size:10px; padding:1px 5px; border-radius:3px}
+.tier.A{background:#eef6f2; color:var(--jade)}
+.tier.B{background:#f6f1e6; color:#8a6b1f}
+.tier.C{background:var(--paper-2); color:var(--muted)}
+.wf-more{display:block; margin:14px auto 0; border:1px solid var(--line-2); background:var(--paper); border-radius:var(--r); padding:9px 16px; font-size:13px; cursor:pointer}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="wordnet.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">4549 词全量索引</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="wordnet.html"><i>33</i>自主词网</a>
+      <a href="wordnet-full.html" class="active"><i>34</i>4549 全量</a>
+      <a href="words-essence.html"><i>28</i>全部单词</a>
+      <a href="cook.html"><i>19</i>煮菜版</a>
+    </nav>
+    <a class="back-link" href="wordnet.html">← 回到自主词网</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="wf-hero">
+    <p class="kicker">4549 词 · 10 场景 · 关系线 · A/B/C</p>
+    <h1>不挑词表，<br /><em>4549 个全在里面。</em></h1>
+    <p class="lede">每个词都带：场景、关系线、层级、卷中频次、一个真实搭配（从它出现过的真题句里截取；没有就标“待核验”）。A 层按卷中频次取前 200，B 层 201–800，其余进 C 层索引。</p>
+    <div class="wf-tools">
+      <input class="wf-in" id="wfSearch" type="search" placeholder="搜单词或中文，如 use / 使用" />
+      <select class="wf-sel" id="wfTier"><option value="all">全部层级</option><option value="A">A 层（200）</option><option value="B">B 层（600）</option><option value="C">C 层（3749）</option></select>
+      <select class="wf-sel" id="wfScene"></select>
+      <select class="wf-sel" id="wfLine"><option value="all">全部关系线</option></select>
+    </div>
+    <div class="wf-sum" id="wfSum"></div>
+    <div class="wf-bar" id="wfBar">—</div>
+  </section>
+  <section id="wfBody"></section>
+  <button class="wf-more" id="wfMore">看更多 →</button>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">4549 词全量索引 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">词</span><a href="wordnet.html">自主词网</a><a href="words-essence.html">全部单词</a></div>
+      <div><span class="mini-label">法</span><a href="svo-types.html">全题型主谓宾</a><a href="essence-types.html">全题型本质</a></div>
+      <div><span class="mini-label">写</span><a href="template.html">万能模板</a><a href="topics.html">作文主题</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="wordnet-full-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var WNF = window.WNF || [];
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var q = "", tier = "all", scene = "all", line = "all", shown = 0, PAGE = 40;
+  var body = document.getElementById("wfBody");
+
+  var scenes = [], lines = [];
+  WNF.forEach(function (r) { if (scenes.indexOf(r.scene) < 0) scenes.push(r.scene); if (lines.indexOf(r.line) < 0) lines.push(r.line); });
+  lines.sort();
+  document.getElementById("wfScene").innerHTML = '<option value="all">全部场景</option>' +
+    scenes.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
+  document.getElementById("wfLine").innerHTML += lines.map(function (l) { return '<option value="' + esc(l) + '">' + esc(l) + "</option>"; }).join("");
+
+  function match(r) {
+    if (tier !== "all" && r.tier !== tier) return false;
+    if (scene !== "all" && r.scene !== scene) return false;
+    if (line !== "all" && r.line !== line) return false;
+    if (!q) return true;
+    return r.w.indexOf(q) >= 0 || (r.zh || "").indexOf(q) >= 0;
+  }
+  function rowHTML(r) {
+    return '<tr><td class="w">' + esc(r.w) + "</td><td>" + esc(r.zh) + "</td><td>" + esc(r.scene) + "</td><td>" +
+      esc(r.line) + '</td><td><span class="tier ' + r.tier + '">' + r.tier + "</span></td><td>" + r.n +
+      "</td><td>" + esc(r.coll) + "</td></tr>";
+  }
+  function render() {
+    var arr = WNF.filter(match);
+    if (shown === 0) {
+      body.innerHTML = '<table class="wf-t"><thead><tr><th>词</th><th>中文</th><th>场景</th><th>关系线</th><th>层级</th><th>卷中</th><th>高频搭配</th></tr></thead><tbody></tbody></table>';
+    }
+    var tbody = body.querySelector("tbody");
+    var slice = arr.slice(shown, shown + PAGE);
+    tbody.insertAdjacentHTML("beforeend", slice.map(rowHTML).join(""));
+    shown += slice.length;
+    document.getElementById("wfBar").textContent = "共 " + arr.length + " 词 · 已显示 " + Math.min(shown, arr.length);
+    document.getElementById("wfMore").style.display = shown < arr.length ? "block" : "none";
+  }
+  function summary() {
+    var A = WNF.filter(function (r) { return r.tier === "A"; }).length;
+    var B = WNF.filter(function (r) { return r.tier === "B"; }).length;
+    var C = WNF.filter(function (r) { return r.tier === "C"; }).length;
+    document.getElementById("wfSum").innerHTML = '<span class="wf-chip">全量 ' + WNF.length + "</span>" +
+      '<span class="wf-chip">A ' + A + "</span><span class=\"wf-chip\">B " + B + "</span><span class=\"wf-chip\">C " + C + "</span>" +
+      '<span class="wf-chip">待核验搭配 ' + WNF.filter(function (r) { return r.coll === "待核验"; }).length + "</span>";
+  }
+  document.getElementById("wfSearch").addEventListener("input", function (e) { q = e.target.value.trim().toLowerCase(); shown = 0; render(); });
+  document.getElementById("wfTier").addEventListener("change", function (e) { tier = e.target.value; shown = 0; render(); });
+  document.getElementById("wfScene").addEventListener("change", function (e) { scene = e.target.value; shown = 0; render(); });
+  document.getElementById("wfLine").addEventListener("change", function (e) { line = e.target.value; shown = 0; render(); });
+  document.getElementById("wfMore").addEventListener("click", render);
+  summary(); render();
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>四级高频词自主词网 · 中心词 use | 同构四六级</title>
+<meta name="description" content="自主选定中心词 use，10 个四级场景 × 12 条扩展线 × 二跳，生成候选词网并分层 A/B/C。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='26' text-anchor='middle' fill='%23f4f0e7'%3E%E7%BD%91%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.wn-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.wn-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.wn-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.wn-hero .lede{max-width:74ch; color:var(--ink-2); margin:0}
+.wn-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 18px; margin-top:12px}
+.wn-card h3{margin:0 0 6px; font-size:17px}
+.wn-card h3 small{font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:400; margin-left:8px}
+.wn-line{display:flex; gap:6px; flex-wrap:wrap; margin:8px 0}
+.wn-chip{font-family:var(--mono); font-size:11px; border:1px solid var(--line-2); border-radius:999px; padding:3px 9px; background:var(--paper); color:var(--ink-2)}
+.wn-row{display:flex; gap:10px; padding:5px 0; border-top:1px dotted var(--line); font-size:13.5px; line-height:1.8}
+.wn-row .k{flex:0 0 78px; font-family:var(--mono); font-size:10.5px; color:var(--accent); padding-top:3px}
+.wn-row .v{color:var(--ink-2)}
+.wn-row .v b{color:var(--ink)}
+table.wn-t{width:100%; border-collapse:collapse; margin-top:8px; font-size:12.8px}
+table.wn-t th{text-align:left; font-weight:600; color:var(--ink); border-bottom:1px solid var(--line-2); padding:5px 4px; font-size:11.5px}
+table.wn-t td{border-bottom:1px solid var(--line); padding:5px 4px; color:var(--ink-2); vertical-align:top}
+table.wn-t td.w{font-family:var(--sans); color:var(--ink); font-weight:600}
+.tier{font-family:var(--mono); font-size:10px; padding:1px 5px; border-radius:3px}
+.tier.A{background:#eef6f2; color:var(--jade)}
+.tier.B{background:#f6f1e6; color:#8a6b1f}
+.tier.C{background:var(--paper-2); color:var(--muted)}
+.wn-sum{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="words-essence.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">自主词网 · use</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="words-essence.html"><i>28</i>全部单词</a>
+      <a href="wordnet.html" class="active"><i>33</i>自主词网</a>
+      <a href="wordnet-full.html"><i>34</i>4549 全量</a>
+      <a href="topics.html"><i>29</i>作文主题</a>
+      <a href="svo-types.html"><i>32</i>全题型</a>
+    </nav>
+    <a class="back-link" href="words-essence.html">← 回到全部单词</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="wn-hero">
+    <p class="kicker">阶段 0–2 · 中心词 use · 10 场景 × 12 线</p>
+    <h1>不问你背什么，<br /><em>我自己选词、自己织网。</em></h1>
+    <p class="lede" id="wnLede">—</p>
+  </section>
+  <section id="wnBody"></section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">自主词网 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">词</span><a href="words-essence.html">全部单词</a><a href="cook.html">煮菜版</a></div>
+      <div><span class="mini-label">法</span><a href="svo-types.html">全题型主谓宾</a><a href="essence-types.html">全题型本质</a></div>
+      <div><span class="mini-label">写</span><a href="template.html">万能模板</a><a href="topics.html">作文主题</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="wordnet-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var WN = window.WN || { center: {}, lines: [], scenes: [], rows: [] };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var rows = WN.rows || [];
+  var allRows = rows.concat(WN.hops || []).concat(WN.supp || []);
+  var wmap = {};
+  allRows.forEach(function (r) { if (!wmap[r.w]) wmap[r.w] = r; });
+  var pool = Object.keys(wmap).map(function (k) { return wmap[k]; });
+  var poolA = pool.filter(function (r) { return r.tier === "A" && r.cet; });
+  var poolB = pool.filter(function (r) { return r.tier === "B"; });
+  var poolC = pool.filter(function (r) { return r.tier === "C"; });
+  var uniq = new Set(rows.map(function (r) { return r.w; }));
+
+  document.getElementById("wnLede").textContent =
+    "中心词：" + WN.center.w + "（" + (WN.center.pos || "") + " " + (WN.center.zh || "") + "）。" + (WN.center.why || "") + " " + (WN.center.scale || "");
+
+  var stat = '<div class="wn-sum">' +
+    '<span class="wn-chip">直接节点 ' + rows.length + "</span>" +
+    '<span class="wn-chip">去重后 ' + uniq.size + "</span>" +
+    '<span class="wn-chip">A ' + rows.filter(function (r) { return r.tier === "A"; }).length +
+    " ／ B " + rows.filter(function (r) { return r.tier === "B"; }).length +
+    " ／ C " + rows.filter(function (r) { return r.tier === "C"; }).length + "</span>" +
+    '<span class="wn-chip">四级内 ' + rows.filter(function (r) { return r.cet; }).length + "</span></div>";
+
+  var scenHTML = (WN.scenes || []).map(function (sc) {
+    var rs = rows.filter(function (r) { return r.scene === sc.name; });
+    var trs = rs.map(function (r) {
+      return "<tr><td class=\"w\">" + esc(r.w) + "</td><td>" + esc(r.coll) + "</td><td>" + esc(r.line) +
+        '</td><td><span class="tier ' + r.tier + '">' + r.tier + "</span></td><td>" + r.hop +
+        "</td><td>" + (r.cet ? "✓" : "拓展") + "</td></tr>";
+    }).join("");
+    return '<div class="wn-card"><h3>' + esc(sc.name) + ' <small>' + rs.length + " 节点</small></h3>" +
+      '<div class="wn-row" style="border:0"><span class="k">核心问题</span><span class="v">' + esc(sc.q) + "</span></div>" +
+      '<div class="wn-row"><span class="k">输出任务</span><span class="v">' + esc(sc.task) + "</span></div>" +
+      '<table class="wn-t"><thead><tr><th>节点词/词块</th><th>高频搭配</th><th>关系线</th><th>层级</th><th>跳数</th><th>四级内</th></tr></thead><tbody>' +
+      trs + "</tbody></table></div>";
+  }).join("");
+
+  document.getElementById("wnBody").innerHTML =
+    '<div class="wn-card"><h3>阶段 0 · 自主选定中心词</h3>' +
+    '<div class="wn-row" style="border:0"><span class="k">中心词</span><span class="v"><b>' + esc(WN.center.w) + "</b>（" + esc(WN.center.pos) + " " + esc(WN.center.zh) + "）</span></div>" +
+    '<div class="wn-row"><span class="k">选词理由</span><span class="v">' + esc(WN.center.why) + "</span></div>" +
+    '<div class="wn-row"><span class="k">规模预估</span><span class="v">' + esc(WN.center.scale) + "</span></div>" +
+    '<div class="wn-row"><span class="k">12 条线</span><span class="v">' + (WN.lines || []).map(function (l, i) { return (i + 1) + " " + esc(l); }).join(" ｜ ") + "</span></div>" +
+    '<div class="wn-row"><span class="k">覆盖策略</span><span class="v">所有 A 层只收四级 4500 内；超纲词标“拓展”，不进 A 层主体。</span></div>' + stat + "</div>" +
+    '<div class="wn-card"><h3>阶段 1 · 10 个四级场景</h3>' +
+    (WN.scenes || []).map(function (s, i) { return '<div class="wn-row"><span class="k">' + (i + 1) + " " + esc(s.name) + '</span><span class="v">' + esc(s.q) + "　→ " + esc(s.task) + "</span></div>"; }).join("") + "</div>" +
+    '<div class="wn-card"><h3>阶段 2 · 每个场景的直接节点 <small>约 20 个/场景</small></h3>' +
+    '<p style="font-size:13px;color:var(--ink-2)">表列：节点词/词块、高频搭配、关系线、建议层级、跳数、是否四级 4500 内。</p></div>' +
+    scenHTML +
+    '<div class="wn-card"><h3>阶段 3 · 二级跳 <small>' + (WN.hops || []).length + " 条</small></h3>" +
+    '<p style="font-size:13px;color:var(--ink-2)">一级节点 → 二跳词 / 词块。表列：一级节点、二跳词、关系线、高频搭配、层级、跳数、四级内。</p>' +
+    '<table class="wn-t"><thead><tr><th>一级节点</th><th>二跳词/词块</th><th>关系线</th><th>高频搭配</th><th>层级</th><th>跳数</th><th>四级内</th></tr></thead><tbody>' +
+    (WN.hops || []).map(function (h) {
+      return "<tr><td class=\"w\">" + esc(h.from) + "</td><td class=\"w\">" + esc(h.w) + "</td><td>" + esc(h.line) +
+        "</td><td>" + esc(h.coll) + '</td><td><span class="tier ' + h.tier + '">' + h.tier + "</span></td><td>2</td><td>" +
+        (h.cet ? "✓" : "拓展") + "</td></tr>";
+    }).join("") + "</tbody></table></div>" +
+    '<div class="wn-card"><h3>阶段 4 · 补网候选 <small>' + (WN.supp || []).length + " 条</small></h3>" +
+    '<p style="font-size:13px;color:var(--ink-2)">语料共现 / 同反义 / 易混 / 输出话题补进来的候选，标注“补网候选”。</p>' +
+    '<table class="wn-t"><thead><tr><th>场景</th><th>补网词</th><th>关系线</th><th>高频搭配</th><th>层级</th><th>四级内</th></tr></thead><tbody>' +
+    (WN.supp || []).map(function (s) {
+      return "<tr><td>" + esc(s.scene) + "</td><td class=\"w\">" + esc(s.w) + "</td><td>" + esc(s.line) +
+        "</td><td>" + esc(s.coll) + '</td><td><span class="tier ' + s.tier + '">' + s.tier + "</span></td><td>" +
+        (s.cet ? "✓" : "拓展") + "</td></tr>";
+    }).join("") + "</tbody></table></div>" +
+    '<div class="wn-card"><h3>阶段 5 · 分层（A/B/C） <small>候选池 ' + (WN.poolSize || 0) + " 词</small></h3>" +
+    '<p style="font-size:13px;color:var(--ink-2)">目标 A≈200 / B≈600 / C≈1200；本批候选池不足 2000，缺口如实标注，不硬凑。A 层只收四级 4500 内且能输出。</p>' +
+    '<div class="wn-sum"><span class="wn-chip">A ' + poolA.length + "</span><span class=\"wn-chip\">B " + poolB.length +
+    '</span><span class="wn-chip">C ' + poolC.length + "</span></div>" +
+    '<h3 style="margin-top:10px">A 层深度卡索引 <small>' + poolA.length + "</small></h3>" +
+    '<table class="wn-t"><thead><tr><th>词</th><th>核心义</th><th>高频搭配</th><th>关系线</th><th>四级内</th></tr></thead><tbody>' +
+    poolA.slice(0, 120).map(function (r) {
+      return "<tr><td class=\"w\">" + esc(r.w) + "</td><td>" + esc(r.zh || "") + "</td><td>" + esc(r.coll) +
+        "</td><td>" + esc(r.line) + "</td><td>" + (r.cet ? "✓" : "拓展") + "</td></tr>";
+    }).join("") + "</tbody></table>" +
+    '<h3 style="margin-top:10px">B 层认读索引 <small>' + poolB.length + "</small></h3><p style=\"font-size:13px;color:var(--ink-2)\">" +
+    poolB.slice(0, 80).map(function (r) { return esc(r.w) + "（" + esc(r.coll) + "）"; }).join(" · ") + " …</p>" +
+    '<h3 style="margin-top:10px">C 层索引 <small>' + poolC.length + "</small></h3><p style=\"font-size:13px;color:var(--ink-2)\">" +
+    poolC.slice(0, 80).map(function (r) { return esc(r.w) + "（" + esc(r.line) + "）"; }).join(" · ") + " …</p></div>" +
+    '<div class="wn-card"><h3>阶段 6 · 7 天执行计划</h3>' +
+    '<table class="wn-t"><thead><tr><th>天</th><th>新词</th><th>复习</th><th>A/B/C 处理</th><th>输出任务</th></tr></thead><tbody>' +
+    [["D1", "A 20 + B 30", "—", "A 建卡、B 认读、C 只过眼", "写 3 句主谓宾"],
+     ["D2", "A 20 + B 30", "D1（1 天）", "A 默写搭配、B 选义、C 扫读", "口语 1 分钟"],
+     ["D3", "A 20 + B 30", "D1+D2", "A 造句、B 搭配填空、C 归类", "100 词短文"],
+     ["D4", "A 20 + B 30", "D1（3 天）", "A 易混对比、B 快速认读", "翻译 1 段"],
+     ["D5", "A 20 + B 30", "D2（3 天）+D3", "A 复习卡、B 再认读、C 只扫", "对比填空卡"],
+     ["D6", "A 20 + B 30", "D1（7 天）", "A 主动输出、B 混合测", "录音 1 分钟"],
+     ["D7", "—", "全周回滚", "A 抽查 50、B 抽查 100、C 抽查 200", "周测 + 补漏"]] .map(function (d) {
+      return "<tr><td>" + d[0] + "</td><td>" + d[1] + "</td><td>" + d[2] + "</td><td>" + d[3] + "</td><td>" + d[4] + "</td></tr>";
+    }).join("") + "</tbody></table>" +
+    '<p style="font-size:12.5px;color:var(--ink-2);margin-top:6px">复习间隔 1/3/7/15/30/60 天；次日回忆率 &lt;85% 则次日新词减半；复习完成率 &lt;90% 先清积压不加新词。</p></div>' +
+    '<div class="wn-card"><h3>阶段 7 · 每周模板</h3>' +
+    '<table class="wn-t"><thead><tr><th>词</th><th>搭配</th><th>同/反义</th><th>我的句</th></tr></thead><tbody>' +
+    ["use a method", "apply knowledge", "useful / useless", "I use a method to review."] .map(function () { return ""; }).join("") +
+    [["use", "use a method", "useful / useless", "______"],
+     ["apply", "apply knowledge", "use / misuse", "______"],
+     ["efficient", "efficient use", "effective / wasteful", "______"],
+     ["waste", "waste time", "save / spend", "______"]].map(function (r) {
+      return "<tr><td class=\"w\">" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>";
+    }).join("") + "</tbody></table>" +
+    '<p style="font-size:12.5px;color:var(--ink-2);margin-top:6px">三种输出：100 词短文（用 10 个 A 层词）、1 分钟录音（用 8 个搭配）、对比填空卡（易混对 5 组）。</p></div>';
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

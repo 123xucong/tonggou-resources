@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>全部 76 套 · 小朋友版精读 | 同构四六级</title>
+<meta name="description" content="2015–2026 全部 76 套四级真题的小朋友版精读：写作题目与范文、四篇阅读的段落地图、翻译逐句对照。一套一套读给你听。" />
+<meta name="theme-color" content="#f4f0e7" />
+<meta property="og:title" content="全部 76 套 · 小朋友版精读" />
+<meta property="og:description" content="76 套卷子，一套一套读给你听。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://tonggou-resources.surge.sh/jingdu.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f4f0e7'%3E%E8%AF%BB%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.jd-layout{display:grid; grid-template-columns:248px 1fr; gap:clamp(18px,3vw,34px); align-items:start; margin-top:clamp(24px,4vw,44px)}
+@media (max-width:860px){ .jd-layout{grid-template-columns:1fr} .jd-side{position:static; max-height:none} }
+.jd-side{position:sticky; top:78px; max-height:calc(100vh - 96px); overflow:auto; border:1px solid var(--line); border-radius:var(--r); background:var(--card); padding:14px}
+.jd-year-row{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px}
+.jd-year-chip{font-family:var(--mono); font-size:10.5px; letter-spacing:.03em; padding:3px 9px; border:1px solid var(--line-2); border-radius:999px; color:var(--ink-2); background:var(--paper)}
+.jd-year-chip.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.jd-sess{margin-top:10px}
+.jd-sess-t{font-family:var(--mono); font-size:9px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; margin-bottom:5px}
+.jd-set-row{display:flex; flex-wrap:wrap; gap:5px}
+.jd-set{font-family:var(--mono); font-size:10.5px; padding:3px 9px; border:1px solid var(--line-2); border-radius:999px; color:var(--ink-2); background:var(--paper)}
+.jd-set.on{background:var(--accent); color:#fff; border-color:var(--accent)}
+.jd-paper-head{border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:6px}
+.jd-paper-head h2{font-size:clamp(26px,4vw,40px); margin:4px 0 2px}
+.jd-paper-head .jd-sub{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--muted)}
+.jd-sec{margin-top:clamp(26px,3.6vw,40px)}
+.jd-sec h3{font-size:clamp(20px,2.6vw,26px); display:flex; align-items:baseline; gap:10px}
+.jd-sec h3 .n{font-family:var(--serif); color:var(--accent)}
+.jd-empty{font-size:13px; color:var(--muted); line-height:1.8; padding:10px 12px; border:1px dashed var(--line-2); border-radius:var(--r)}
+</style>
+</head>
+<body class="jdlib-page kid-mode">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html#today">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">全部 76 套 · 精读</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="index.html#vocab"><i>04</i>词汇</a>
+      <a href="index.html#confuse"><i>05</i>辨词</a>
+      <a href="index.html#analogy"><i>06</i>类比</a>
+      <a href="quiz.html"><i>09</i>刷题</a>
+      <a href="coach.html"><i>10</i>带练</a>
+      <a href="map.html"><i>11</i>图谱</a>
+      <a href="grammar.html"><i>12</i>语法</a>
+      <a href="drill.html"><i>13</i>陪练</a>
+      <a href="reading.html"><i>14</i>阅读</a>
+      <a href="resources.html"><i>15</i>资源</a>
+      <a href="skills.html"><i>16</i>技巧</a>
+    </nav>
+    <button class="mode-switch voice-switch" id="voiceSwitch" type="button" aria-pressed="true" title="讲解视角：小朋友 / 考试">
+      <span class="mode-label">讲解</span>
+      <span class="mode-state" id="voiceState">小朋友</span>
+      <span class="dot" aria-hidden="true"></span>
+    </button>
+    <a class="back-link" href="papers.html">← 回到结构分析</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="pp-hero">
+    <p class="kicker">CET-4 · 2015–2026 · 全部 76 套 · 小朋友版精读</p>
+    <h1>76 套卷子，<br /><em>一套一套读给你听。</em></h1>
+    <p class="lede">
+      左边选一套，右边就读这一套：<b>写作题目与范文</b>、<b>四篇阅读的段落地图</b>、<b>翻译逐句对照</b>。
+      全部用情景和类比讲成小朋友能懂的话。
+    </p>
+    <div class="pp-stats">
+      <div><b id="jdCount">76</b><span>套可读</span></div>
+      <div><b>4</b><span>个房间</span></div>
+      <div><b>1</b><span>种读法</span></div>
+      <div><b>0</b><span>要背的口诀</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn" href="#coach">打开「试卷分析教练」<span class="arr">↓</span></a>
+      <a class="btn ghost" href="coach-q.html">直接看 675 题题库 <span class="arr">→</span></a>
+    </div>
+  </section>
+
+  <section class="coach-panel" id="coach">
+    <div class="coach-head">
+      <p class="sec-label">COACH / 四级试卷分析教练</p>
+      <h2>把题目丢进来，教练一题一题讲</h2>
+      <p class="coach-lede"><b>六种用法：</b>① 我给材料；② AI 自搜；③ 精读教练；④ 语法拆解；⑤ 阅读教练；⑥ 整篇精讲——凡是文章里的句子，一句不漏，按“单词→句子→句型转换→句子结构”讲。</p>
+      <div class="coach-tabs" role="tablist">
+        <button type="button" class="coach-tab on" data-mode="material">① 我给材料</button>
+        <button type="button" class="coach-tab" data-mode="search">② AI 自搜真题</button>
+        <button type="button" class="coach-tab" data-mode="reader">③ 精读教练</button>
+        <button type="button" class="coach-tab" data-mode="grammar">④ 语法拆解</button>
+        <button type="button" class="coach-tab" data-mode="reading">⑤ 阅读教练</button>
+        <button type="button" class="coach-tab" data-mode="article">⑥ 整篇精讲</button>
+      </div>
+      <p class="coach-lede"><a href="coach-demo.html" style="color:var(--accent); border-bottom:1px dotted var(--accent)">先看一个完整示范（2026.06 第1套 · 阅读 46–50）→</a></p>
+      <p class="coach-lede"><a href="jingjiang-2026-06-1.html" style="color:var(--accent); border-bottom:1px dotted var(--accent)">看「整篇精讲」示例（2026.06 第1套 P1–P2，逐句 10 步）→</a></p>
+      <p class="coach-lede"><a href="jingjiang.html" style="color:var(--accent); border-bottom:1px dotted var(--accent)">全部 76 套 Passage One / Two 整篇精讲（逐句 10 步）→</a></p>
+      <p class="coach-lede"><a href="types.html" style="color:var(--accent); border-bottom:1px dotted var(--accent)">四级六种题型地图（小朋友视角：像什么 / 考什么 / 先看哪一步）→</a></p>
+      <p class="coach-lede"><a href="kids.html" style="color:var(--accent); border-bottom:1px dotted var(--accent)">76 套卷子 · 一套一句小朋友话（写作/阅读/翻译/记住）→</a></p>
+      <p class="coach-lede"><a href="sentence.html" style="color:var(--accent); border-bottom:1px dotted var(--accent)">句子成分与结构 · 小朋友版（费曼 + 类比 + 五种句型）→</a></p>
+      <p class="coach-lede"><a href="plan.html" style="color:var(--accent); border-bottom:1px dotted var(--accent)">整卷方案 · 125 分钟怎么打（时间盒 + 止损线 + 复盘表）→</a></p>
+      <p class="coach-lede"><a href="juzi-kids.html" style="color:var(--accent); border-bottom:1px dotted var(--accent)">76 套 · Passage One/Two 句子成分小朋友版（主干 + 贴纸 + 类比）→</a></p>
+      <p class="coach-lede"><a href="juzi-types.html" style="color:var(--accent); border-bottom:1px dotted var(--accent)">76 套 · 翻译/写作 句子成分小朋友版（参考译文 + 范文逐句）→</a></p>
+      <p class="coach-lede"><a href="cloze.html" style="color:var(--accent); border-bottom:1px dotted var(--accent)">选词填空教练 · 成分 + 类比（词库分类 → 逐空拆 → 冲突检查）→</a></p>
+      <p class="coach-lede"><a href="coach-q.html" style="color:var(--accent); border-bottom:1px dotted var(--accent)">不想自己填？直接去「教练题库」：76 套阅读题逐题分析 →</a></p>
+    </div>
+    <div class="coach-grid">
+      <div class="coach-form" id="coachMaterial">
+        <label for="cType">题型</label>
+        <select id="cType">
+          <option>阅读理解（仔细阅读）</option>
+          <option>阅读理解（选词填空）</option>
+          <option>阅读理解（长篇匹配）</option>
+          <option>听力</option>
+          <option>写作</option>
+          <option>翻译</option>
+          <option>整套真题</option>
+        </select>
+        <label for="cQ">题目原文</label>
+        <textarea id="cQ" rows="4" placeholder="把题干/题目粘进来"></textarea>
+        <label for="cOpt">选项</label>
+        <textarea id="cOpt" rows="4" placeholder="A) … B) … C) … D) …"></textarea>
+        <label for="cAns">正确答案</label>
+        <input id="cAns" placeholder="没有就空着" />
+        <label for="cMine">我的答案</label>
+        <input id="cMine" placeholder="没有就空着（教练就不会猜你的错因）" />
+        <label for="cText">听力 / 阅读原文，或翻译参考译文</label>
+        <textarea id="cText" rows="4" placeholder="有就粘，没有就空着"></textarea>
+        <div class="coach-actions">
+          <button type="button" class="btn" id="cBuild">生成教练提示词 <span class="arr">→</span></button>
+          <button type="button" class="btn ghost" id="cClear">清空</button>
+          <button type="button" class="btn ghost" id="cExample">填个示例</button>
+        </div>
+      </div>
+      <div class="coach-form" id="coachSearch" hidden>
+        <p class="coach-note">不用你提供试卷：AI 会自己搜 2023–2026 四级真题，先出「素材准入检查表」给你确认，确认后再按 6 步精讲（总览 → 逐题 → 句子成分 → 仿写 → 学以致用 → 复习清单）。</p>
+        <label for="cYear">年份范围</label>
+        <select id="cYear">
+          <option>2023–2026（默认）</option>
+          <option>2025–2026（最新）</option>
+          <option>2023–2024</option>
+        </select>
+        <label for="cType2">优先题型</label>
+        <select id="cType2">
+          <option>仔细阅读</option>
+          <option>听力</option>
+          <option>翻译</option>
+          <option>写作</option>
+          <option>整套真题</option>
+        </select>
+        <label for="cFocus">想重点练（可选）</label>
+        <input id="cFocus" placeholder="如：同义替换 / 长难句 / 推断题" />
+        <div class="coach-actions">
+          <button type="button" class="btn" id="cBuildSearch">生成「AI 自搜」提示词 <span class="arr">→</span></button>
+          <button type="button" class="btn ghost" id="cExample2">填个示例</button>
+        </div>
+      </div>
+      <div class="coach-form" id="coachReader" hidden>
+        <p class="coach-note">只发 1 句 / 1 题 / 1 段：AI 会先判断材料类型，再按「断句 → 成分表 → 主干 → 翻译 → 词汇 → 语法考点 → 怎么用 → 仿写 → 易错」10 段讲，先不给答案，等你仿写/重译后再批改。</p>
+        <label for="cMType">材料类型</label>
+        <select id="cMType">
+          <option>长难句</option>
+          <option>阅读错题</option>
+          <option>翻译（原文 + 我的译文）</option>
+          <option>写作范文</option>
+          <option>听力原文</option>
+        </select>
+        <label for="cMaterial">材料原文（1 句 / 1 题 / 1 段）</label>
+        <textarea id="cMaterial" rows="6" placeholder="把这一句/这一题/这一段粘进来"></textarea>
+        <label for="cMine2">我的译文 / 我的答案（可选，用于批改）</label>
+        <textarea id="cMine2" rows="3" placeholder="没有就空着；有的话教练会对比批改"></textarea>
+        <div class="coach-actions">
+          <button type="button" class="btn" id="cBuildReader">生成「精读教练」提示词 <span class="arr">→</span></button>
+          <button type="button" class="btn ghost" id="cExample3">填个示例</button>
+        </div>
+      </div>
+      <div class="coach-form" id="coachGrammar" hidden>
+        <p class="coach-note">语法/阅读拆解：先找谓语 → 定主干 → 标修饰 → 讲变化 → 再翻译；题目按「题干考点 → 证据句 → 主干 → 变化 → 正确项 → 错项 → 错因 → 下一步」。</p>
+        <label for="gTask">任务类型</label>
+        <select id="gTask">
+          <option value="sentence">句子成分拆解（8 项）</option>
+          <option value="question">四级题目解析（表格）</option>
+          <option value="only">只分析成分变化（7 项）</option>
+          <option value="scene">答案解析改写成生活情境版</option>
+          <option value="follow">按追问清单继续</option>
+        </select>
+        <label for="gText">材料原文（1 句 / 1 题）</label>
+        <textarea id="gText" rows="6" placeholder="粘一句英文，或粘题目+选项+答案+解析"></textarea>
+        <label for="gMine">我的答案 / 我的成分标注（可选）</label>
+        <textarea id="gMine" rows="3" placeholder="没有就空着；有的话教练会批改"></textarea>
+        <label for="gAsk">追问（可选）</label>
+        <input id="gAsk" placeholder="如：请把括号树画出来 / 请批改我的标注" />
+        <div class="coach-actions">
+          <button type="button" class="btn" id="cBuildGrammar">生成「语法拆解」提示词 <span class="arr">→</span></button>
+          <button type="button" class="btn ghost" id="cExample4">填个示例</button>
+        </div>
+      </div>
+      <div class="coach-form" id="coachReading" hidden>
+        <p class="coach-note">阅读教练：先让你自己找主干，再按「谓语 → 主干 → 修饰 → 翻译 → 同义替换 → 类比 → 阅读情景」讲，最后问你一个检查问题。</p>
+        <label for="rText">阅读句子（或 句子 + 题目 + 选项）</label>
+        <textarea id="rText" rows="6" placeholder="粘 1–2 句英文；也可以连题目和选项一起粘"></textarea>
+        <label for="rMine">我的主干尝试（可选，用于先批改再讲解）</label>
+        <textarea id="rMine" rows="3" placeholder="我觉得主干是……"></textarea>
+        <div class="coach-actions">
+          <button type="button" class="btn" id="cBuildReading">生成「阅读教练」提示词 <span class="arr">→</span></button>
+          <button type="button" class="btn ghost" id="cExample5">填个示例</button>
+        </div>
+      </div>
+      <div class="coach-form" id="coachArticle" hidden>
+        <p class="coach-note">整篇精讲：先总览，再逐句（每句 10 步：单词→谓语→主干→修饰→句型转换→翻译→同义替换→类比→阅读情境），最后逐题解析 + 错因归因；太长会按段讲，每段停一次。</p>
+        <label for="aText">文章 + 题目 + 选项 + 答案（有就一起发）</label>
+        <textarea id="aText" rows="10" placeholder="粘一篇四级阅读：文章、题目、选项；有答案就一起粘，没有写“无答案”"></textarea>
+        <label for="aMine">我的选项 / 我的答案（可选，用于错因归因）</label>
+        <textarea id="aMine" rows="3" placeholder="如：46 B, 47 C…"></textarea>
+        <div class="coach-actions">
+          <button type="button" class="btn" id="cBuildArticle">生成「整篇精讲」提示词 <span class="arr">→</span></button>
+          <button type="button" class="btn ghost" id="cExample6">填个示例</button>
+        </div>
+      </div>
+      <div class="coach-out">
+        <label for="cOut">生成结果（可复制）</label>
+        <textarea id="cOut" rows="18" readonly placeholder="点「生成教练提示词」后，这里会出现完整提示词。"></textarea>
+        <div class="coach-actions">
+          <button type="button" class="btn" id="cCopy">复制提示词</button>
+          <span class="coach-hint" id="cHint">复制后粘到任意 AI 对话框即可。</span>
+        </div>
+      </div>
+    </div>
+    <div class="coach-steps">
+      <div><b>① 选模式</b><span>有题目选①；什么都没有选②；只想拆一句/一题选③。</span></div>
+      <div><b>② 生成</b><span>点生成，得到一段完整提示词。</span></div>
+      <div><b>③ 粘</b><span>粘到 AI 里，它会按 5/6 步讲，每 5 题停一次。</span></div>
+    </div>
+  </section>
+
+  <div class="jd-layout">
+    <aside class="jd-side" aria-label="选卷">
+      <div class="jd-year-row" id="jdYears"></div>
+      <div id="jdSets"></div>
+    </aside>
+    <div id="jdMain"></div>
+  </div>
+
+  <section class="pp-note" id="notice">
+    <p class="sec-label">NOTICE / 说明</p>
+    <p>本页为<b>原创精读</b>：阅读部分只给段落地图与结构，不转载原文；范文、参考译文与“小朋友说”均为原创；题目与短句仅作极短引用。完整原文、答案与解析请回<a href="resources.html" style="color:var(--accent)">真题试卷库</a>跳转原站。</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p class="brand-line">同构四六级</p>
+      <p class="foot-note">全部 76 套 · 小朋友版精读 · 原创整理。</p>
+    </div>
+    <div class="foot-cols">
+      <div><span class="mini-label">看卷</span><a href="papers.html">结构分析</a><a href="resources.html#papers">76 套真题</a></div>
+      <div><span class="mini-label">示范</span><a href="jingdu-2026-06-1.html">2026.06 第1套</a><a href="skills.html">答题技巧</a></div>
+      <div><span class="mini-label">入口</span><a href="resources.html">资源</a><a href="index.html">主站</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="papers.js"></script>
+<script src="coach4.js"></script>
+<script src="jingdu-data.js"></script>
+<script src="jingdu.js"></script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

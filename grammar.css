@@ -1,0 +1,116 @@
+/* ===========================================================
+   同构四六级 · 句子构成搭建课程包
+   Editorial ink-on-paper system; sentence-building blocks.
+   =========================================================== */
+
+.gr-hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,30px)}
+.gr-hero h1{font-size:clamp(34px,5.4vw,64px); margin:8px 0 14px}
+.gr-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.gr-hero .lede{max-width:64ch; color:var(--ink-2); margin:0}
+.gr-hero .lede b{font-weight:700}
+
+.gr-nav{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+.gr-nav a{font-family:var(--mono); font-size:11px; letter-spacing:.06em; padding:8px 14px; border:1px solid var(--line-2); border-radius:999px; color:var(--ink-2); transition:border-color .15s,color .15s}
+.gr-nav a:hover{border-color:var(--accent); color:var(--accent)}
+.gr-nav a .k{color:var(--accent); margin-right:6px}
+
+/* map flow */
+.gr-map{margin-top:18px}
+.map-flow{display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:16px 0}
+.map-cell{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:12px 10px; text-align:center}
+.map-cell .k{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--accent); display:block}
+.map-cell b{font-family:var(--serif); font-size:15px; display:block; margin:4px 0 2px}
+.map-cell span{font-family:var(--mono); font-size:9px; color:var(--muted); letter-spacing:.03em; line-height:1.5}
+.map-cell .arrow{color:var(--line-2); font-size:18px; line-height:1}
+@media (max-width:720px){ .map-flow{grid-template-columns:repeat(3,1fr)} }
+.map-note{font-size:14px; line-height:1.95; color:var(--ink-2); margin:0}
+.map-note b{color:var(--ink)}
+
+/* module */
+.mod{max-width:var(--max); margin:clamp(36px,5vw,60px) auto 0; scroll-margin-top:70px}
+.mod-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:6px}
+.mod-key{font-family:var(--serif); font-size:clamp(32px,4.4vw,48px); line-height:1; color:var(--accent); font-weight:700}
+.mod-title{font-family:var(--serif); font-size:clamp(24px,3.4vw,34px); font-weight:700; margin:0}
+.mod-sub{font-size:13px; color:var(--muted); max-width:60ch; margin:4px 0 0}
+
+.block{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:clamp(16px,3vw,24px); margin-top:16px}
+.block h3{font-family:var(--serif); font-size:19px; margin:0 0 8px}
+.block h3 .tag{font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; color:var(--accent); border:1px solid var(--line-2); padding:1px 7px; border-radius:999px; margin-right:8px; vertical-align:middle}
+.block p{margin:0 0 10px; line-height:1.85; font-size:14px}
+.block p b{color:var(--accent); font-weight:700}
+.block ul, .block ol{margin:0 0 10px; padding-left:20px}
+.block li{margin-bottom:6px; line-height:1.8; font-size:14px}
+.block li b{color:var(--ink)}
+
+/* one-line definition */
+.def{border-left:3px solid var(--jade); background:rgba(47,93,80,.06); padding:10px 14px; border-radius:0 var(--r) var(--r) 0; font-size:14.5px; margin:8px 0 12px}
+.def b{color:var(--jade)}
+
+/* example sentence with annotation */
+.ex-wrap{margin:10px 0}
+.ex-en{font-family:var(--en-serif); font-size:clamp(16px,2.2vw,19px); line-height:1.9; color:var(--ink); padding:12px 14px; background:var(--paper); border:1px solid var(--line); border-radius:var(--r); margin-bottom:6px}
+.ex-zh{font-size:13px; color:var(--muted); margin:0 0 8px}
+.ex-note{font-size:12.5px; color:var(--ink-2); line-height:1.75}
+
+/* token colors */
+.tk{white-space:nowrap; font-weight:600}
+.tk-subj{color:var(--jade)}
+.tk-pred{color:var(--accent)}
+.tk-obj{color:#3f5a9c}
+.tk-predc{color:#7a4f8f}
+.tk-attr{color:#8f6b2a; font-weight:400}
+.tk-adv{color:#2f7a6b; font-weight:400}
+.tk-comp{color:#b0433f}
+.tk-app{color:#555; text-decoration:underline dotted}
+.tk-clause{color:var(--muted); font-style:italic}
+.tk-nonf{color:#6b7a2a; font-weight:400}
+.tk-mark{color:var(--muted); font-weight:400}
+
+.legend{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px}
+.legend .lg{font-family:var(--mono); font-size:9px; letter-spacing:.04em; padding:2px 7px; border-radius:999px; border:1px solid var(--line-2); color:var(--muted)}
+
+/* table */
+.gr-table{width:100%; border-collapse:collapse; margin:10px 0 12px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+.gr-table th{text-align:left; font-family:var(--mono); font-size:9px; letter-spacing:.08em; color:var(--muted); font-weight:400; padding:9px 11px; border-bottom:1px solid var(--line); background:var(--paper-2); text-transform:uppercase}
+.gr-table td{padding:9px 11px; border-bottom:1px solid var(--line); font-size:12.5px; line-height:1.6; vertical-align:top}
+.gr-table tr:last-child td{border-bottom:none}
+.gr-table td.w{font-family:var(--en-serif); font-size:13px; font-weight:600; color:var(--ink); white-space:nowrap}
+.gr-table td .mono{font-size:10.5px}
+
+/* signal card (考场识别卡) */
+.signal{margin-top:14px; border:1px solid var(--accent); border-radius:var(--r); background:rgba(168,41,29,.04)}
+.signal .sig-head{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--accent); text-transform:uppercase; padding:10px 14px 0}
+.signal .sig-body{padding:8px 14px 14px}
+.signal .sig-item{display:flex; gap:10px; align-items:baseline; padding:6px 0; border-top:1px dashed var(--line-2); font-size:13px; line-height:1.7}
+.signal .sig-item:first-child{border-top:none}
+.signal .sig-s{font-family:var(--mono); font-size:10.5px; color:var(--accent); white-space:nowrap; flex:0 0 auto}
+.signal .sig-t{color:var(--ink-2)}
+
+/* practice */
+.prac{margin-top:12px; border:1px dashed var(--line-2); border-radius:var(--r); padding:14px 16px}
+.prac .pq{font-size:14px; color:var(--ink); margin:0 0 6px}
+.prac .pq i{font-family:var(--en-serif)}
+.prac .popt{font-family:var(--mono); font-size:12px; color:var(--ink-2); margin:0 0 8px}
+.prac .pans{margin-top:8px; font-size:12.5px; line-height:1.75; color:var(--ink-2); border-top:1px dashed var(--line-2); padding-top:8px}
+.prac .pans b{color:var(--jade)}
+.prac .pans .why{color:var(--muted)}
+
+/* parse training */
+.parse-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:clamp(16px,3vw,22px); margin-top:16px}
+.parse-card .pc-no{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--accent)}
+.parse-card .pc-src{font-family:var(--en-serif); font-size:clamp(17px,2.4vw,20px); line-height:1.7; color:var(--ink); margin:8px 0 12px}
+.parse-card .pc-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.parse-card .pc-row{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:10px 13px}
+.parse-card .pc-row b{font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; color:var(--accent); display:block; text-transform:uppercase; margin-bottom:3px}
+.parse-card .pc-row p{font-size:12.5px; line-height:1.7; margin:0; color:var(--ink-2)}
+.parse-card .pc-core{border-left:3px solid var(--accent); background:rgba(168,41,29,.05); padding:8px 12px; margin-top:10px; font-size:13px; color:var(--ink)}
+@media (max-width:720px){ .parse-card .pc-grid{grid-template-columns:1fr} }
+
+/* plan */
+.plan-steps{display:grid; gap:10px; margin-top:14px}
+.plan-step{display:flex; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px 16px}
+.plan-step .ps-day{font-family:var(--serif); font-size:22px; font-weight:700; color:var(--accent); flex:0 0 auto; min-width:64px}
+.plan-step .ps-body h4{font-family:var(--serif); font-size:16px; margin:0 0 4px}
+.plan-step .ps-body p{font-size:13px; line-height:1.75; color:var(--ink-2); margin:0}
+.plan-step .ps-body p b{color:var(--ink)}
+.gr-plan{margin-bottom:20px}

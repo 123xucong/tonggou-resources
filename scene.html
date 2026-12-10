@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>情景词汇 · 边看边答（4–5 词一组） | 同构四六级</title>
+<meta name="description" content="四级词按情景切成 4–5 词一组：看情景句，顺手答 5 道题，判分立刻给拆解。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='34' text-anchor='middle' fill='%23f4f0e7'%3E%E6%99%AF%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.sc-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.sc-hero h1{font-size:clamp(26px,4vw,44px); margin:6px 0 10px}
+.sc-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.sc-tabs{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 6px}
+.sc-t{border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; color:var(--ink-2)}
+.sc-t.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.sc-bar{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:12px; color:var(--ink-2); border-bottom:1px solid var(--line); padding-bottom:8px; margin-top:8px}
+.unit{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px 16px; margin-top:12px}
+.unit h3{margin:0 0 6px; font-size:16px}
+.unit h3 small{font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:400; margin-left:8px}
+.unit .w{font-family:var(--serif); font-size:14.5px; line-height:1.8; margin:4px 0}
+.unit .w b{color:var(--accent); font-family:var(--sans); font-size:14px}
+.scene{font-family:var(--serif); font-size:14px; line-height:1.9; background:var(--paper-2); border-left:3px solid var(--jade); border-radius:4px; padding:8px 10px; margin:6px 0 10px; color:var(--ink)}
+.scene b{color:var(--accent); font-family:var(--sans); font-size:13px}
+.unit .w span{color:var(--ink-2); font-size:13px}
+.qb{margin-top:10px; border-top:1px dashed var(--line); padding-top:8px}
+.qb .qh{font-family:var(--mono); font-size:10.5px; color:var(--accent); margin-bottom:6px}
+.q{margin:8px 0}
+.q .qq{font-family:var(--serif); font-size:14px; line-height:1.7; margin:0 0 5px}
+.q .qq b{color:var(--ink)}
+.q .opts{display:grid; gap:6px}
+.q .o{text-align:left; border:1px solid var(--line-2); background:var(--paper); border-radius:8px; padding:7px 10px; font-size:13px; cursor:pointer; color:var(--ink)}
+.q .o b{font-family:var(--mono); font-size:9.5px; color:var(--accent); margin-right:6px}
+.q .o.right{border-color:var(--jade); background:#eef6f2}
+.q .o.wrong{border-color:var(--accent); background:#fbeeec}
+.q .fb{display:none; font-size:12.5px; line-height:1.75; color:var(--ink-2); margin-top:4px}
+.q .fb.show{display:block}
+.qscore{font-family:var(--mono); font-size:11px; color:var(--jade); margin-left:8px}
+.sc-more{display:block; margin:14px auto 0; border:1px solid var(--line-2); background:var(--paper); border-radius:var(--r); padding:9px 16px; font-size:13px; cursor:pointer}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="cook.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">情景词汇 · 边看边答</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="quiz-affix.html"><i>21</i>构词答题</a>
+      <a href="scene.html" class="active"><i>22</i>情景词汇</a>
+      <a href="engine.html"><i>23</i>拆解引擎</a>
+      <a href="apply.html"><i>24</i>作文/题型应用</a>
+      <a href="coach-vocab.html"><i>20</i>类比教练</a>
+      <a href="story-campus.html"><i>28</i>词汇故事</a>
+    </nav>
+    <a class="back-link" href="cook.html">← 回到煮菜版</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="sc-hero">
+    <p class="kicker">912 组 · 每组 4–5 词 · 组内直接答题</p>
+    <h1>看完就答，<br /><em>不用跳页。</em></h1>
+    <p class="lede">每组 4–5 个四级高频词 + 生活情景句，下面紧跟着 5 道题；点选项立刻判，答完显示这组得分。</p>
+
+    <div class="sc-tabs" id="scTabs"></div>
+    <div class="sc-tabs" id="scType">
+      <button class="sc-t on" data-t="all">全部类型</button>
+      <button class="sc-t" data-t="前缀">前缀家族</button>
+      <button class="sc-t" data-t="词根">词根家族</button>
+      <button class="sc-t" data-t="后缀">后缀家族</button>
+      <button class="sc-t" data-t="混编">情景混编</button>
+    </div>
+    <div class="sc-bar"><span id="scCount">—</span><span id="scScore">—</span></div>
+    <div id="scBody"></div>
+    <button class="sc-more" id="scMore">看更多 →</button>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">情景词汇 · 边看边答 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">词</span><a href="cook.html">煮菜版</a><a href="quiz-affix.html">构词答题</a></div>
+      <div><span class="mini-label">练</span><a href="coach-vocab.html">类比教练</a><a href="quiz-cook.html">煮菜答题</a></div>
+      <div><span class="mini-label">卷</span><a href="quiz-papers.html">试卷答题</a><a href="story-campus.html">词汇故事</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="scene-units.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SU = window.SU || [];
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var scenes = [];
+  SU.forEach(function (u) { if (scenes.indexOf(u.sceneName) < 0) scenes.push(u.sceneName); });
+  var scene = "全部", typeFilter = "all", shown = 0, PAGE = 6;
+  var body = document.getElementById("scBody");
+  var store = {}; // index -> {u, qs, right, done}
+
+  function list() {
+    return SU.filter(function (u) {
+      if (scene !== "全部" && u.sceneName !== scene) return false;
+      if (typeFilter === "all") return true;
+      if (typeFilter === "混编") return u.family === "情景混编";
+      return u.family.indexOf(typeFilter) === 0;
+    });
+  }
+  function shuffle(a, seed) {
+    var arr = a.slice(), x = seed || 7;
+    for (var i = arr.length - 1; i > 0; i--) {
+      x = (x * 9301 + 49297) % 233280;
+      var j = Math.floor((x / 233280) * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  function makeQs(u, seed) {
+    var words = u.words.slice();
+    return words.map(function (x, i) {
+      if (i % 2 === 0) {
+        var opts = shuffle([x.w].concat(shuffle(words.filter(function (y) { return y.w !== x.w; }), seed + i).map(function (y) { return y.w; }).slice(0, 3)), seed + i);
+        return { head: x.story || x.zh, hint: "这句情景说的是哪个词？", opts: opts, ans: opts.indexOf(x.w), x: x };
+      }
+      var opts2 = shuffle([x.zh].concat(shuffle(words.filter(function (y) { return y.zh !== x.zh; }), seed + i).map(function (y) { return y.zh; }).slice(0, 3)), seed + i);
+      return { head: x.w, hint: "选出它的中文意思", opts: opts2, ans: opts2.indexOf(x.zh), x: x };
+    });
+  }
+
+  function unitHTML(u, index) {
+    var qs = makeQs(u, index + 3);
+    store[index] = { u: u, qs: qs, right: 0, done: 0 };
+    var qHTML = qs.map(function (q, qi) {
+      return '<div class="q" data-q="' + index + "-" + qi + '">' +
+        '<p class="qq"><b>' + (qi + 1) + ".</b> " + esc(q.head) + ' <small style="color:var(--muted)">' + esc(q.hint) + "</small></p>" +
+        '<div class="opts">' + q.opts.map(function (o, k) {
+          return '<button class="o" data-u="' + index + '" data-qi="' + qi + '" data-k="' + k + '"><b>' + "ABCD"[k] + "</b>" + esc(o) + "</button>";
+        }).join("") + "</div><div class=\"fb\" id=\"fb-" + index + "-" + qi + '"></div></div>';
+    }).join("");
+    var sceneP = (u.sceneText || "").replace(/^[^：]*：/, "");
+    var parts = u.words.map(function (x) {
+      return esc((x.story || "").replace(/。$/, "")) + '（<b>' + esc(x.w) + "</b>）";
+    }).join("；");
+    return '<div class="unit"><h3>' + esc(u.sceneName) + " · " + esc(u.family) + ' <small>' + u.words.length + " 词</small>" +
+      '<span class="qscore" id="qs-' + index + '"></span></h3>' +
+      '<p class="scene"><b>情景小段：</b>' + parts + "。</p>" +
+      u.words.map(function (x) {
+        return '<p class="w"><b>' + esc(x.w) + "</b> <span>" + esc(x.pos || "") + " ｜ " + esc(x.zh) + (x.story ? " ｜ " + esc(x.story) : "") + "</span></p>";
+      }).join("") +
+      '<div class="qb"><div class="qh">组内小测 · 5 题</div>' + qHTML + "</div></div>";
+  }
+
+  function wall() {
+    var arr = list();
+    var slice = arr.slice(shown, shown + PAGE);
+    if (shown === 0) body.innerHTML = "";
+    body.insertAdjacentHTML("beforeend", slice.map(function (u, i) { return unitHTML(u, shown + i); }).join(""));
+    shown += slice.length;
+    document.getElementById("scCount").textContent = scene + " · 共 " + arr.length + " 组 · 已显示 " + Math.min(shown, arr.length);
+    document.getElementById("scScore").textContent = "每组 4–5 词 · 5 题";
+    document.getElementById("scMore").style.display = shown < arr.length ? "block" : "none";
+  }
+
+  body.addEventListener("click", function (e) {
+    var b = e.target.closest(".o");
+    if (!b) return;
+    var uIdx = Number(b.getAttribute("data-u")), qi = Number(b.getAttribute("data-qi")), k = Number(b.getAttribute("data-k"));
+    var st = store[uIdx];
+    if (!st) return;
+    var q = st.qs[qi];
+    var card = b.closest(".q");
+    if (card.getAttribute("data-done")) return;
+    card.setAttribute("data-done", "1");
+    var ok = k === q.ans;
+    if (ok) st.right++;
+    st.done++;
+    card.querySelectorAll(".o").forEach(function (x, n) {
+      if (n === q.ans) x.classList.add("right");
+      else if (n === k) x.classList.add("wrong");
+    });
+    var fb = document.getElementById("fb-" + uIdx + "-" + qi);
+    fb.classList.add("show");
+    fb.innerHTML = (ok ? "✓ 对了" : "× 再看看") + "　<b>" + esc(q.x.w) + "</b>：" + esc(q.x.zh) +
+      (q.x.split ? "<br>拆解：" + esc(q.x.split) : "");
+    document.getElementById("qs-" + uIdx).textContent = "已答 " + st.done + "/" + st.qs.length + " · 对 " + st.right;
+    if (st.done === st.qs.length) {
+      document.getElementById("qs-" + uIdx).textContent = "本组完成 · 答对 " + st.right + "/" + st.qs.length;
+    }
+  });
+
+  document.getElementById("scTabs").innerHTML = ["全部"].concat(scenes).map(function (n, i) {
+    var c = n === "全部" ? SU.length : SU.filter(function (u) { return u.sceneName === n; }).length;
+    return '<button class="sc-t' + (i === 0 ? " on" : "") + '" data-n="' + esc(n) + '">' + esc(n) + "（" + c + " 组）</button>";
+  }).join("");
+
+  document.getElementById("scTabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".sc-t");
+    if (!b || !b.getAttribute("data-n")) return;
+    scene = b.getAttribute("data-n");
+    document.querySelectorAll("#scTabs .sc-t").forEach(function (x) { x.classList.toggle("on", x === b); });
+    shown = 0; store = {}; wall();
+  });
+  document.getElementById("scType").addEventListener("click", function (e) {
+    var b = e.target.closest(".sc-t");
+    if (!b || !b.getAttribute("data-t")) return;
+    typeFilter = b.getAttribute("data-t");
+    document.querySelectorAll("#scType .sc-t").forEach(function (x) { x.classList.toggle("on", x === b); });
+    shown = 0; store = {}; wall();
+  });
+  document.getElementById("scMore").addEventListener("click", wall);
+
+  wall();
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

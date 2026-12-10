@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>选词填空 · 全文逐句拆解（小朋友版） | 同构四六级</title>
+<meta name="description" content="四级选词填空全文逐句拆解：每句都拆主语/谓语/宾语/从句/修饰，标结构类型与题号，配故事、类比和口诀。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f4f0e7'%3E%E5%89%A7%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.cf-hero{padding:clamp(28px,5vw,56px) 0 clamp(14px,3vw,22px)}
+.cf-hero h1{font-size:clamp(28px,4.4vw,50px); margin:8px 0 12px}
+.cf-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.cf-hero .lede{max-width:72ch; color:var(--ink-2); margin:0}
+.cf-year{margin-top:clamp(20px,3vw,30px)}
+.cf-year h2{font-size:clamp(20px,2.6vw,26px); margin:0 0 4px}
+.cf-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px 16px; margin-top:12px}
+.cf-card h3{font-size:16px; margin:0 0 6px; font-family:var(--mono)}
+.cf-title{font-size:13px; color:var(--accent); font-family:var(--mono); margin:2px 0 4px}
+.cf-story{font-size:13px; line-height:1.8; color:var(--ink-2); background:var(--paper-2); border-left:3px solid var(--jade); padding:8px 10px; border-radius:2px; margin:6px 0 10px}
+.cf-sent{border-top:1px dashed var(--line-2); padding:10px 0}
+.cf-sent:first-of-type{border-top:0}
+.cf-sent .en{font-family:var(--serif); font-size:14px; line-height:1.7; margin:2px 0 4px}
+.cf-sent .en b{color:var(--accent)}
+.cf-sent .role{font-family:var(--mono); font-size:10px; color:var(--accent); letter-spacing:.06em}
+.cf-sent p{margin:3px 0; font-size:12.5px; line-height:1.75; color:var(--ink-2)}
+.cf-sent p b{color:var(--accent); font-family:var(--mono); font-size:10px}
+.cf-sent .ana b{color:var(--jade)}
+.cf-pending{font-size:12px; color:var(--muted)}
+.cf-sent .layer b{color:var(--jade)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="jingdu.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">选词填空 · 全文逐句</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="quiz.html"><i>09</i>刷题</a>
+      <a href="cloze.html"><i>19</i>选词教练</a>
+      <a href="cloze-all.html"><i>20</i>逐空版</a>
+      <a href="sentence.html"><i>21</i>成分方法</a>
+    </nav>
+    <a class="back-link" href="jingdu.html#coach">← 回到教练</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+
+  <section class="cf-hero">
+    <p class="kicker">选词填空 · 全文逐句 · 故事 + 成分 + 类比</p>
+    <h1>不只拆带空的句子，<br /><em>每一句都拆。</em></h1>
+    <p class="lede">
+      每套先给动画片名和剧情，再从第一句到最后一句逐句拆：主语、谓语、宾语、从句、修饰、结构类型、题号，配类比和口诀。
+    </p>
+  </section>
+
+  <div id="cfList"></div>
+
+  <section class="pp-note" style="margin-top:26px">
+    <p class="sec-label">NOTICE / 说明</p>
+    <p>本页为<b>原创全文拆解</b>，只引用原句；完整原文与官方解析请回 <a href="resources.html" style="color:var(--accent)">真题库</a>。</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">选词填空 · 全文逐句 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">练</span><a href="cloze.html">选词教练</a><a href="cloze-all.html">逐空版</a></div>
+      <div><span class="mini-label">拆</span><a href="juzi-kids.html">P1/P2</a><a href="juzi-types.html">翻译/写作</a></div>
+      <div><span class="mini-label">入口</span><a href="kids.html">76 套</a><a href="plan.html">整卷方案</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="cloze-full-data.js"></script>
+<script src="rhyme.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DATA = window.CLF || [];
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var el = document.getElementById("cfList");
+  if (!DATA.length) { el.innerHTML = '<p class="cf-pending">数据还没生成。</p>'; return; }
+  function layerOf(text) {
+    var t = String(text || "");
+    if (/with/i.test(t)) return [5, "with 复合", "背包"];
+    if (/there\s*be/i.test(t)) return [10, "there be", "手指一指"];
+    if (/从句/.test(t)) return [3, "从句", "套娃"];
+    if (/被动|被[\s的]/.test(t)) return [8, "被动", "“被”字旗"];
+    if (/不定式|动词原形|to\s*\+/.test(t)) return [6, "不定式", "箭头"];
+    if (/副词/.test(t)) return [7, "副词", "音量旋钮"];
+    if (/分词|定语/.test(t)) return [4, "后置定语", "尾巴"];
+    if (/系动词|表语/.test(t)) return [2, "系动词+表语", "等号"];
+    if (/并列/.test(t)) return [9, "并列", "车厢挂钩"];
+    if (/名词|冠词/.test(t)) return [11, "冠词+形容词+名词", "穿衣服"];
+    if (/谓语|及物|不及物/.test(t)) return [1, "及物/不及物", "投篮要篮筐"];
+    return null;
+  }
+  function sentHTML(s) {
+    var en = esc(s.en).replace(/\((\d+)\)/g, "<b>($1)</b>");
+    var L = layerOf((s.slot || "") + " " + (s.type || "") + " " + (s.mods || ""));
+    var rn = (window.RHYME ? RHYME.classify([s.slot, s.type, s.clause, s.mods, s.pred].filter(Boolean).join(" ")) : 0);
+    return '<div class="cf-sent"><span class="role">句 ' + s.i + " · " + esc(s.role) + "</span>" +
+      (rn ? RHYME.chip(rn) : "") +
+      '<div class="en">' + en + "</div>" +
+      "<p><b>结构</b> " + esc(s.type) + "</p>" +
+      (L ? '<p class="layer"><b>演化层</b> 第' + L[0] + "层 · " + L[1] + "（" + L[2] + "）</p>" : "") +
+      "<p><b>成分</b> 主：" + esc(s.subj) + " ｜ 谓：" + esc(s.pred) + " ｜ 宾/表：" + esc(s.obj) + "</p>" +
+      "<p><b>从句</b> " + esc(s.clause) + " ｜ <b>修饰</b> " + esc(s.mods) + "</p>" +
+      (s.slot && s.slot !== "—" ? "<p><b>空</b> " + esc(s.slot) + "</p>" : "") +
+      (s.analogy && s.analogy !== "—" ? '<p class="ana"><b>类比</b> ' + esc(s.analogy) + "</p>" : "") +
+      (s.answer && s.answer !== "—" ? "<p><b>答案</b> " + esc(s.answer) + " ｜ <b>口诀</b> " + esc(s.mantra) + "</p>" : "") +
+      "</div>";
+  }
+  var years = [];
+  DATA.forEach(function (p) { if (years.indexOf(p.y) < 0) years.push(p.y); });
+  years.sort(function (a, b) { return b - a; });
+  el.innerHTML = years.map(function (y) {
+    return '<section class="cf-year"><h2>' + y + ' 年</h2>' + DATA.filter(function (p) { return p.y === y; }).map(function (p) {
+      return '<article class="cf-card"><h3>' + p.y + "." + p.m + " · 第 " + p.s + " 套</h3>" +
+        (p.title ? '<p class="cf-title">🎬 《' + esc(p.title) + "》</p>" : "") +
+        (p.story ? '<p class="cf-story">' + esc(p.story) + "</p>" : "") +
+        p.sentences.map(sentHTML).join("") + "</article>";
+    }).join("") + "</section>";
+  }).join("");
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

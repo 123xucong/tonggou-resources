@@ -1,0 +1,62 @@
+/* ===========================================================
+   同构四六级 · 四级真题试卷库
+   Editorial ink-on-paper system; year × session × set directory.
+   =========================================================== */
+
+.rs-hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,30px)}
+.rs-hero h1{font-size:clamp(34px,5.4vw,64px); margin:8px 0 14px}
+.rs-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.rs-hero .lede{max-width:66ch; color:var(--ink-2); margin:0}
+.rs-hero .lede b{font-weight:700}
+
+/* stats strip */
+.rs-stats{display:flex; flex-wrap:wrap; gap:0; margin-top:26px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); overflow:hidden}
+.rs-stats > div{flex:1 1 0; min-width:120px; padding:16px 20px; border-right:1px solid var(--line); display:flex; flex-direction:column; gap:2px}
+.rs-stats > div:last-child{border-right:none}
+.rs-stats b{font-family:var(--serif); font-size:clamp(26px,3.4vw,36px); line-height:1; color:var(--ink)}
+.rs-stats span{font-family:var(--mono); font-size:10px; letter-spacing:.12em; color:var(--muted); text-transform:uppercase}
+
+/* sections */
+.rs-section{margin-top:clamp(36px,5vw,60px)}
+.rs-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px}
+@media (max-width:900px){ .rs-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .rs-grid{grid-template-columns:1fr} }
+
+/* papers: year grid */
+.year-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px}
+@media (max-width:900px){ .year-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:620px){ .year-grid{grid-template-columns:1fr} }
+
+.year-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 16px 12px; display:flex; flex-direction:column; gap:10px; transition:border-color .15s, transform .15s}
+.year-card:hover{border-color:var(--line-2)}
+.year-card.latest{border-color:var(--accent)}
+.year-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; border-bottom:1px solid var(--line); padding-bottom:8px}
+.year-num{font-family:var(--serif); font-size:30px; font-weight:700; line-height:1; letter-spacing:-.01em; color:var(--ink)}
+.year-card.latest .year-num{color:var(--accent)}
+.year-meta{font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; color:var(--muted); text-transform:uppercase}
+
+.sess-list{display:flex; flex-direction:column; gap:10px}
+.sess{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.sess-label{font-family:var(--mono); font-size:10px; letter-spacing:.04em; color:var(--ink-2); background:var(--paper-2); border:1px solid var(--line); padding:2px 8px; border-radius:999px; white-space:nowrap}
+.set-row{display:flex; gap:6px; flex-wrap:wrap}
+.set-chip{font-family:var(--mono); font-size:10.5px; letter-spacing:.02em; padding:3px 10px; border:1px solid var(--line-2); border-radius:999px; color:var(--ink-2); transition:border-color .15s, color .15s, background .15s}
+.set-chip:hover{border-color:var(--accent); color:var(--accent); background:rgba(168,41,29,.04)}
+.year-all{align-self:flex-start; margin-top:2px; font-family:var(--mono); font-size:10px; letter-spacing:.05em; color:var(--muted); border-bottom:1px dotted var(--line-2); padding-bottom:1px}
+.year-all:hover{color:var(--accent); border-color:var(--accent)}
+
+.rs-hint{font-family:var(--mono); font-size:10.5px; letter-spacing:.02em; color:var(--muted); margin:14px 0 0; line-height:1.7}
+
+/* source + tool cards (kept from original directory look) */
+.rs-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:18px; display:flex; flex-direction:column; gap:8px; transition:border-color .15s, transform .15s}
+.rs-card:hover{border-color:var(--accent); transform:translateY(-2px)}
+.rs-card .k{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--accent); text-transform:uppercase}
+.rs-card h3{font-family:var(--serif); font-size:18px; margin:0; line-height:1.35}
+.rs-card p{font-size:12.5px; line-height:1.7; color:var(--muted); margin:0; flex:1}
+.rs-card .meta{font-family:var(--mono); font-size:10px; letter-spacing:.04em; color:var(--muted)}
+.rs-card .go{margin-top:6px; font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--jade); font-weight:700}
+.rs-card.external .go{color:var(--accent)}
+.rs-card .badge{display:inline-block; font-family:var(--mono); font-size:8.5px; letter-spacing:.05em; padding:1px 7px; border-radius:999px; border:1px solid var(--line-2); color:var(--muted); margin-right:4px}
+
+.rs-notice{border:1px solid var(--line-2); border-radius:var(--r); background:var(--paper); padding:18px 20px}
+.rs-notice p{font-size:13px; line-height:1.9; color:var(--ink-2); margin:8px 0 0}
+.rs-notice p b{color:var(--accent)}

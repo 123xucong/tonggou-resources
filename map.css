@@ -1,0 +1,152 @@
+/* ===========================================================
+   同构四六级 · 词汇知识点模式分类图谱
+   Editorial ink-on-paper system, six-dimension knowledge map.
+   =========================================================== */
+
+.map-hero{padding:clamp(28px,5vw,56px) 0 clamp(18px,3vw,30px)}
+.map-hero h1{font-size:clamp(34px,5.4vw,64px); margin:8px 0 14px}
+.map-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.map-hero .lede{max-width:62ch; color:var(--ink-2); margin:0}
+.map-hero .lede b{font-weight:700}
+
+/* dimension nav */
+.dim-nav{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+.dim-nav a{
+  font-family:var(--mono); font-size:11px; letter-spacing:.06em;
+  padding:8px 14px; border:1px solid var(--line-2); border-radius:999px; color:var(--ink-2);
+  transition:border-color .15s, background .15s, color .15s;
+}
+.dim-nav a:hover{border-color:var(--accent); color:var(--accent)}
+.dim-nav a .k{color:var(--accent); margin-right:6px}
+
+/* priority */
+.priority{margin-top:18px}
+.prio-strip{display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:14px 0}
+.prio-cell{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:12px; text-align:center}
+.prio-cell b{display:block; font-family:var(--serif); font-size:22px; line-height:1.1}
+.prio-cell .k{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--accent); text-transform:uppercase}
+.prio-cell span{font-family:var(--mono); font-size:9px; letter-spacing:.05em; color:var(--muted)}
+.prio-cell.first{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.prio-cell.first .k{color:var(--accent-soft)}
+.prio-cell.first span{color:rgba(244,240,231,.6)}
+.prio-note{font-size:14px; line-height:1.9; color:var(--ink-2); margin:6px 0 0}
+.prio-note b{color:var(--ink)}
+@media (max-width:720px){ .prio-strip{grid-template-columns:repeat(3,1fr)} }
+
+/* dimension section */
+.dim{max-width:var(--max); margin:clamp(36px,5vw,60px) auto 0; scroll-margin-top:70px}
+.dim-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:8px}
+.dim-key{font-family:var(--serif); font-size:clamp(34px,4.6vw,52px); line-height:1; color:var(--accent); font-weight:700}
+.dim-title{font-family:var(--serif); font-size:clamp(24px,3.4vw,34px); font-weight:700; margin:0}
+.dim-sub{font-size:13px; color:var(--muted); max-width:58ch; margin:4px 0 0}
+
+/* word table */
+.word-table{width:100%; border-collapse:collapse; margin-top:16px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow)}
+.word-table th{text-align:left; font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--muted); font-weight:400; padding:10px 14px; border-bottom:1px solid var(--line); background:var(--paper-2); text-transform:uppercase}
+.word-table td{padding:10px 14px; border-bottom:1px solid var(--line); font-size:13.5px; line-height:1.6; vertical-align:top}
+.word-table tr:last-child td{border-bottom:none}
+.word-table .w{font-family:var(--en-serif); font-size:15px; font-weight:600; color:var(--ink); white-space:nowrap}
+.word-table .w small{font-family:var(--mono); font-size:9px; color:var(--muted); font-weight:400; margin-left:6px; letter-spacing:.02em}
+.word-table .meaning{color:var(--ink-2)}
+.word-table .meaning b{color:var(--accent); font-weight:700}
+
+/* test tag */
+.ttag{display:inline-block; font-family:var(--mono); font-size:9px; letter-spacing:.04em; padding:2px 7px; border-radius:999px; border:1px solid var(--line-2); color:var(--muted); white-space:nowrap}
+.ttag.cloze{border-color:rgba(47,93,80,.4); color:var(--jade)}
+.ttag.read{border-color:rgba(168,41,29,.4); color:var(--accent)}
+.ttag.listen{border-color:rgba(127,79,143,.4); color:#7f4f8f}
+.ttag.write{border-color:rgba(63,90,156,.4); color:#3f5a9c}
+
+/* tool cards */
+.tool-block{margin-top:22px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); box-shadow:var(--shadow)}
+.tool-block > summary{cursor:pointer; list-style:none; padding:14px 18px; font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--accent); display:flex; align-items:center; gap:10px}
+.tool-block > summary::-webkit-details-marker{display:none}
+.tool-block > summary:before{content:"▸ "; color:var(--accent)}
+.tool-block[open] > summary:before{content:"▾ "}
+.tool-block .tool-body{padding:0 18px 18px}
+
+/* 熟词生义 anatomy */
+.anatomy{border:1px solid var(--line); border-radius:var(--r); background:var(--paper); padding:14px 16px; margin-bottom:12px}
+.anatomy .an-word{font-family:var(--en-serif); font-size:22px; font-weight:700; color:var(--ink); display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.anatomy .an-word .pos{font-family:var(--mono); font-size:9px; color:var(--muted); border:1px solid var(--line-2); padding:1px 6px; border-radius:999px}
+.anatomy .an-row{margin:9px 0 0; font-size:13px; line-height:1.75}
+.anatomy .an-row b{font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; color:var(--accent); display:block; text-transform:uppercase; margin-bottom:1px}
+.anatomy .an-row .en{font-family:var(--en-serif); font-size:14px; color:var(--ink)}
+.anatomy .an-row .zh{color:var(--muted); font-size:12px}
+.anatomy .an-absurd{color:var(--accent); background:rgba(168,41,29,.05); border-left:2px solid var(--accent); padding:6px 10px; border-radius:0 var(--r) var(--r) 0}
+
+/* 形近词三辨 card */
+.triple{border:1px solid var(--line); border-radius:var(--r); background:var(--paper); padding:14px 16px; margin-bottom:12px}
+.triple .tri-words{font-family:var(--en-serif); font-size:19px; font-weight:700; color:var(--ink); margin:0 0 8px}
+.triple .tri-words .slash{color:var(--accent); font-weight:400; margin:0 4px}
+.triple .tri-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
+.triple .tri-cell{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:9px 11px; font-size:12.5px; line-height:1.6}
+.triple .tri-cell b{font-family:var(--mono); font-size:9px; letter-spacing:.08em; color:var(--accent); display:block; text-transform:uppercase; margin-bottom:2px}
+.triple .tri-cell .en{font-family:var(--en-serif); color:var(--jade)}
+.triple .tri-quiz{margin-top:10px; border-top:1px dashed var(--line-2); padding-top:10px}
+.triple .tri-quiz .q{font-size:13.5px; color:var(--ink)}
+.triple .tri-quiz .q i{font-family:var(--en-serif)}
+.triple .tri-ans{margin-top:6px; font-size:12.5px; line-height:1.7; color:var(--ink-2)}
+.triple .tri-ans b{color:var(--jade)}
+.triple .tri-ans .exclude{color:var(--muted)}
+@media (max-width:720px){ .triple .tri-grid{grid-template-columns:1fr} }
+
+/* 近义词 table */
+.syn-table{width:100%; border-collapse:collapse; margin:10px 0 12px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+.syn-table th{text-align:left; font-family:var(--mono); font-size:9px; letter-spacing:.08em; color:var(--muted); font-weight:400; padding:8px 11px; border-bottom:1px solid var(--line); background:var(--paper-2); text-transform:uppercase}
+.syn-table td{padding:8px 11px; border-bottom:1px solid var(--line); font-size:12.5px; line-height:1.55; vertical-align:top}
+.syn-table tr:last-child td{border-bottom:none}
+.syn-table td.w{font-family:var(--en-serif); font-size:13.5px; font-weight:600; color:var(--ink); white-space:nowrap}
+.syn-table td .sig{color:var(--jade)}
+.syn-group{margin-bottom:18px}
+.syn-quiz{margin-top:8px; font-size:13px; line-height:1.7; color:var(--ink-2)}
+.syn-quiz i{font-family:var(--en-serif); color:var(--ink)}
+.syn-quiz b{color:var(--jade)}
+.syn-quiz .ex{color:var(--muted)}
+
+/* 派生词族 */
+.family{border:1px solid var(--line); border-radius:var(--r); background:var(--paper); padding:14px 16px; margin-bottom:12px}
+.family .fam-root{font-family:var(--en-serif); font-size:20px; font-weight:700; color:var(--accent); margin:0 0 10px}
+.family .fam-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+.family .fam-cell{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:9px 11px; font-size:12px; line-height:1.5}
+.family .fam-cell b{font-family:var(--mono); font-size:9px; letter-spacing:.08em; color:var(--muted); display:block; text-transform:uppercase; margin-bottom:3px}
+.family .fam-cell .en{font-family:var(--en-serif); color:var(--ink); font-weight:600}
+.family .fam-cell .sfx{font-family:var(--mono); font-size:10px; color:var(--jade); margin-left:4px}
+.family .fam-quiz{margin-top:10px; border-top:1px dashed var(--line-2); padding-top:10px; font-size:13px; line-height:1.8; color:var(--ink-2)}
+.family .fam-quiz .blanks{font-family:var(--en-serif); font-size:14.5px; color:var(--ink)}
+.family .fam-quiz .gap{color:var(--accent); font-weight:700}
+.family .fam-quiz li{margin-bottom:5px}
+.family .fam-quiz b{color:var(--jade)}
+.family .fam-up{margin-top:8px; font-size:12.5px; color:var(--ink-2)}
+.family .fam-up b{color:var(--accent)}
+@media (max-width:720px){ .family .fam-grid{grid-template-columns:1fr 1fr} }
+
+/* 听力场景 */
+.scene{border:1px solid var(--line); border-radius:var(--r); background:var(--card); box-shadow:var(--shadow); padding:16px 18px; margin-bottom:14px}
+.scene .sc-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:10px}
+.scene .sc-head h4{font-family:var(--serif); font-size:19px; margin:0}
+.scene .sc-head .sc-type{font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; color:var(--muted); border:1px solid var(--line-2); padding:2px 8px; border-radius:999px}
+.scene .scene-grid{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+.scene .scene-item{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:8px 11px; font-size:12.5px; line-height:1.5}
+.scene .scene-item .w{font-family:var(--en-serif); font-weight:600; color:var(--ink)}
+.scene .scene-item .ipa{font-family:var(--mono); font-size:10px; color:var(--muted); margin-left:6px}
+.scene .scene-item .rep{color:var(--jade); font-size:11.5px}
+.scene .scene-pairs{margin-top:10px; font-size:12.5px; line-height:1.7; color:var(--ink-2)}
+.scene .scene-pairs b{font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; color:var(--accent); text-transform:uppercase}
+.scene .scene-note{margin-top:8px; font-size:12.5px; line-height:1.7; color:var(--muted); border-top:1px dashed var(--line-2); padding-top:8px}
+.scene .scene-note b{color:var(--ink)}
+@media (max-width:720px){ .scene .scene-grid{grid-template-columns:1fr} }
+
+/* 写译话题包 */
+.topic{border:1px solid var(--line); border-radius:var(--r); background:var(--card); box-shadow:var(--shadow); padding:16px 18px; margin-bottom:14px}
+.topic .tp-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:10px}
+.topic .tp-head h4{font-family:var(--serif); font-size:19px; margin:0}
+.topic .tp-cols{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.topic h5{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--accent); text-transform:uppercase; margin:0 0 6px}
+.topic ul{margin:0; padding-left:18px; font-size:13px; line-height:1.8}
+.topic ul .en{font-family:var(--en-serif); color:var(--jade)}
+.topic .tp-chinglish .bad{color:var(--accent); text-decoration:line-through}
+.topic .tp-chinglish .good{color:var(--jade); font-weight:600}
+.topic .tp-essay{margin-top:12px; background:var(--paper); border-left:3px solid var(--jade); border-radius:0 var(--r) var(--r) 0; padding:12px 14px; font-family:var(--en-serif); font-size:13.5px; line-height:1.85; color:var(--ink-2)}
+.topic .tp-essay b{color:var(--jade); font-weight:600}
+@media (max-width:720px){ .topic .tp-cols{grid-template-columns:1fr} }

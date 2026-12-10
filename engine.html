@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>全自动四级单词拆解引擎 · 三明治 + 小学生情境 | 同构四六级</title>
+<meta name="description" content="自动扫描四级词库，按前缀家族选题，用三明治积木拆解：车头前缀 + 车身词根 + 车尾后缀，配小学生情境、考场雷达、家族连坐，并可在同一页答题。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='32' text-anchor='middle' fill='%23f4f0e7'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.en-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.en-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.en-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.en-hero .lede{max-width:74ch; color:var(--ink-2); margin:0}
+.en-tools{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 6px; align-items:center}
+.en-btn{border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:7px 14px; font-size:12.5px; cursor:pointer; color:var(--ink)}
+.en-btn.primary{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.en-in{border:1px solid var(--line-2); border-radius:999px; padding:7px 12px; font-size:13px; background:var(--paper); width:170px}
+.en-line{font-family:var(--mono); font-size:12px; color:var(--accent); margin:8px 0}
+.en-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 18px; margin-top:12px}
+.en-card h3{margin:0 0 8px; font-size:19px}
+.en-card h3 small{font-family:var(--mono); font-size:11px; color:var(--muted); font-weight:400; margin-left:8px}
+.en-sec{margin:8px 0; font-size:13.8px; line-height:1.95; color:var(--ink-2)}
+.en-sec .k{font-family:var(--mono); font-size:10.5px; color:var(--accent); display:block; margin-bottom:2px}
+.en-sec b{color:var(--ink)}
+.en-code{font-family:var(--mono); font-size:12.5px; background:var(--paper-2); border-left:3px solid var(--jade); padding:8px 10px; border-radius:2px; line-height:1.8; color:var(--ink)}
+.en-q{margin-top:10px; border-top:1px dashed var(--line); padding-top:8px}
+.en-q .qq{font-family:var(--serif); font-size:14.5px; line-height:1.8; margin:6px 0}
+.en-q .o{display:block; width:100%; text-align:left; margin:5px 0; border:1px solid var(--line-2); background:var(--paper); border-radius:8px; padding:8px 10px; font-size:13.5px; cursor:pointer; color:var(--ink)}
+.en-q .o b{font-family:var(--mono); font-size:10px; color:var(--accent); margin-right:6px}
+.en-q .o.right{border-color:var(--jade); background:#eef6f2}
+.en-q .o.wrong{border-color:var(--accent); background:#fbeeec}
+.en-fb{display:none; font-size:13px; line-height:1.8; color:var(--ink-2); margin-top:4px}
+.en-fb.show{display:block}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="scene.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">拆解引擎 · 三明治</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="scene.html"><i>22</i>情景词汇</a>
+      <a href="engine.html" class="active"><i>23</i>拆解引擎</a>
+      <a href="apply.html"><i>24</i>作文/题型应用</a>
+      <a href="essence.html"><i>25</i>本质结构</a>
+      <a href="quiz-affix.html"><i>21</i>构词答题</a>
+      <a href="cook.html"><i>19</i>煮菜版</a>
+    </nav>
+    <a class="back-link" href="scene.html">← 回到情景词汇</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="en-hero">
+    <p class="kicker">自动选题 · 前缀家族 · 三明治拆解 · 小学生情境</p>
+    <h1>🤖 全自动四级词汇拆解引擎<br /><em>自动选题，拆完就答。</em></h1>
+    <p class="lede">不用你报单词：引擎自己从 4549 词里按前缀/词根家族选题，每个词拆成「车头 + 车身 + 车尾」，配小学生情境、考场雷达、家族连坐，最后在同一页做 5 道题。</p>
+
+    <div class="en-tools">
+      <button class="en-btn primary" id="enNext">继续（下一个家族）</button>
+      <button class="en-btn" id="enQuiz">答题模式：关</button>
+      <input class="en-in" id="enGo" placeholder="指定字母或词根，如 ad / port" />
+      <button class="en-btn" id="enGoBtn">定向爆破</button>
+    </div>
+    <p class="en-line" id="enLine">—</p>
+  </section>
+
+  <section id="enBody"></section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">拆解引擎 · 三明治 + 小学生情境 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">词</span><a href="scene.html">情景词汇</a><a href="quiz-affix.html">构词答题</a></div>
+      <div><span class="mini-label">法</span><a href="cook.html">煮菜版</a><a href="story-campus.html">词汇故事</a></div>
+      <div><span class="mini-label">卷</span><a href="quiz-papers.html">试卷答题</a><a href="components.html">逐句成分</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="scene-units.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SU = window.SU || [];
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var body = document.getElementById("enBody");
+  var idx = 0, quizOn = false, filterList = null;
+
+  var rootRe = /词根\s*[:：]?\s*([a-zA-Z]{2,})\s*[（(]([^）)]*)[）)]/;
+  var preRe = /前缀\s*[:：]?\s*([a-zA-Z-]+)\s*[（(]([^）)]*)[）)]/;
+  var sufRe = /后缀\s*[:：]?\s*([a-zA-Z-]+)\s*[（(]([^）)]*)[）)]/;
+  function grab(re, s) { var m = re.exec(s || ""); return m ? { form: m[1], mean: m[2] } : null; }
+
+  function units() { return filterList && filterList.length ? filterList : SU; }
+
+  function buildUnit(u) {
+    return u.words.map(function (x) {
+      var p = grab(preRe, x.split), r = grab(rootRe, x.split), sf = grab(sufRe, x.split);
+      var parts = [];
+      parts.push((p ? p.form + "(" + p.mean + ")" : "无前缀") + " + " + (r ? r.form + "(" + r.mean + ")" : x.w) + " + " + (sf ? sf.form + "(" + sf.mean + ")" : "无后缀"));
+      var logic = "车头" + (p ? "“" + p.mean + "”" : "无") + " + 车身“" + (r ? r.mean : "整体") + "” → " + x.zh;
+      return { x: x, p: p, r: r, sf: sf, code: parts.join(" → "), logic: logic };
+    });
+  }
+
+  function familySiblings(u, x) {
+    return (u.words || []).filter(function (y) { return y.w !== x.w; }).slice(0, 2).map(function (y) { return y.w; });
+  }
+
+  function cardHTML(u, item, i) {
+    var x = item.x;
+    return '<div class="en-card"><h3>' + esc(x.w) + ' <small>' + esc(x.pos || "") + " ｜ " + esc(x.zh) + "</small></h3>" +
+      '<div class="en-sec"><span class="k">1. 结构解剖</span><div class="en-code">' + esc(item.code) + "</div><b>拼装逻辑：</b>" + esc(item.logic) + "</div>" +
+      '<div class="en-sec"><span class="k">2. 🎬 小学生情境</span>' + esc(x.story || "（暂无情境句）") + "</div>" +
+      '<div class="en-sec"><span class="k">3. 💡 考场实战雷达</span><b>核心考点：</b>' + esc(x.zh) + "<br><b>同义替换：</b>暂无同义词数据，先记本义与搭配<br><b>情感色彩：</b>中性（看语境）</div>" +
+      '<div class="en-sec"><span class="k">4. 🧩 家族连坐</span>' + esc(u.family) + " 同族：" + esc(familySiblings(u, x).join(" / ") || "—") + "</div>" +
+      (quizOn ? quizHTML(u, item, i) : "") + "</div>";
+  }
+
+  function makeOpts(words, x, i, kind) {
+    var pool = words.filter(function (y) { return y.w !== x.w; });
+    var opts;
+    if (kind === "w") opts = [x.w].concat(pool.map(function (y) { return y.w; }));
+    else opts = [x.zh].concat(pool.map(function (y) { return y.zh; }));
+    for (var k = opts.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = opts[k]; opts[k] = opts[j]; opts[j] = t; }
+    return opts.slice(0, 4);
+  }
+
+  function quizHTML(u, item, i) {
+    var x = item.x;
+    var kind = i % 2 === 0 ? "w" : "zh";
+    var opts = makeOpts(u.words, x, i, kind);
+    var ans = kind === "w" ? x.w : x.zh;
+    var head = kind === "w" ? "“" + (x.story || x.zh) + "” 说的是哪个词？" : "「" + x.w + "」的中文意思是？";
+    return '<div class="en-q" data-u="' + idx + "-" + i + '">' +
+      '<p class="qq"><b>自测 ' + (i + 1) + ".</b> " + esc(head) + "</p>" +
+      opts.map(function (o, k) {
+        return '<button class="o" data-a="' + (o === ans ? 1 : 0) + '"><b>' + "ABCD"[k] + "</b>" + esc(o) + "</button>";
+      }).join("") +
+      '<div class="en-fb">' + (kind === "w" ? "答案：" + esc(x.w) : "答案：" + esc(x.zh)) + "　拆解：" + esc(x.split || "") + "</div></div>";
+  }
+
+  function sceneParagraph(u) {
+    var parts = (u.words || []).map(function (x) {
+      return esc((x.story || "").replace(/。$/, "")) + '（<b>' + esc(x.w) + "</b>）";
+    }).join("；");
+    return '<div class="en-card" style="background:var(--paper-2)"><h3 style="font-size:15px">🎬 本组情景小段 <small>' +
+      esc(u.sceneName) + " · " + u.words.length + " 词串成一段</small></h3>" +
+      '<div class="en-sec" style="font-family:var(--serif);font-size:14.5px">' + parts + "。</div>" +
+      '<div class="en-sec" style="font-size:12px;color:var(--muted)">先读这段，再往下看每个词的三明治拆解；打开答题模式即可当场测。</div></div>';
+  }
+
+  function render() {
+    var arr = units();
+    if (!arr.length) { body.innerHTML = '<p class="en-line">没有匹配的家族，换个字母或词根试试。</p>'; return; }
+    idx = idx % arr.length;
+    var u = arr[idx];
+    var items = buildUnit(u);
+    document.getElementById("enLine").textContent = "🤖 本次自动扫描的词汇家族是：" + u.sceneName + " · " + u.family +
+      "，共 " + u.words.length + " 个核心词（全库第 " + (idx + 1) + " / " + arr.length + " 组 · 合计覆盖 4549 词）。";
+    body.innerHTML = '<p class="en-line">🥪 三明治拆解 ｜ 前缀=车头、词根=车身、后缀=车尾；拆完可直接答题。</p>' +
+      sceneParagraph(u) +
+      items.map(function (it, i) { return cardHTML(u, it, i); }).join("") +
+      '<p class="en-line">🤖 本轮【' + esc(u.family) + '】词汇已拆解完毕，请回复【继续】解锁下一组；也可以在上方输入字母/词根定向爆破。</p>';
+  }
+
+  body.addEventListener("click", function (e) {
+    var b = e.target.closest(".en-q .o");
+    if (!b) return;
+    var q = b.closest(".en-q");
+    if (q.getAttribute("data-done")) return;
+    q.setAttribute("data-done", "1");
+    var ok = b.getAttribute("data-a") === "1";
+    q.querySelectorAll(".o").forEach(function (x) {
+      if (x.getAttribute("data-a") === "1") x.classList.add("right");
+      else if (x === b) x.classList.add("wrong");
+    });
+    var fb = q.querySelector(".en-fb");
+    fb.classList.add("show");
+    fb.innerHTML = (ok ? "✓ 对了" : "× 再看看") + "　" + fb.innerHTML;
+  });
+
+  document.getElementById("enNext").addEventListener("click", function () { idx++; filterList = null; render(); });
+  document.getElementById("enQuiz").addEventListener("click", function () {
+    quizOn = !quizOn;
+    this.textContent = "答题模式：" + (quizOn ? "开" : "关");
+    this.classList.toggle("primary", quizOn);
+    render();
+  });
+  document.getElementById("enGoBtn").addEventListener("click", function () {
+    var v = (document.getElementById("enGo").value || "").trim().toLowerCase();
+    if (!v) { filterList = null; render(); return; }
+    var hit = SU.filter(function (u) {
+      if (u.family.toLowerCase().indexOf(v) >= 0) return true;
+      return u.words.some(function (x) { return x.w.toLowerCase().indexOf(v) === 0; });
+    });
+    filterList = hit.length ? hit : null;
+    idx = 0;
+    render();
+  });
+
+  if (location.hash === "#quiz") {
+    quizOn = true;
+    var qb = document.getElementById("enQuiz");
+    qb.textContent = "答题模式：开";
+    qb.classList.add("primary");
+  }
+  render();
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

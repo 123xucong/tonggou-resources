@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>试卷里的所有四级词 · 最本质结构 | 同构四六级</title>
+<meta name="description" content="试卷里出现的 2400+ 四级词，每个词给骨架（前缀/词根/后缀）、小朋友记忆、真题例句和再用提示。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='30' text-anchor='middle' fill='%23f4f0e7'%3E%E8%AF%8D%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.we-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.we-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.we-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.we-hero .lede{max-width:74ch; color:var(--ink-2); margin:0}
+.we-tools{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 6px; align-items:center}
+.we-in{flex:1; min-width:220px; border:1px solid var(--line-2); border-radius:999px; padding:8px 14px; font-size:13px; background:var(--paper)}
+.we-bar{font-family:var(--mono); font-size:12px; color:var(--ink-2); border-bottom:1px solid var(--line); padding-bottom:8px; margin-top:6px}
+.we-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:12px 14px; margin-top:10px}
+.we-head{display:flex; justify-content:space-between; gap:10px; cursor:pointer; align-items:baseline}
+.we-head b{font-family:var(--sans); font-size:16px; color:var(--ink)}
+.we-head small{font-family:var(--mono); font-size:11px; color:var(--muted)}
+.we-panel{margin-top:8px; display:none}
+.we-panel.open{display:block}
+.we-row{font-size:13.5px; line-height:1.85; padding:5px 0; border-top:1px dotted var(--line); color:var(--ink-2)}
+.we-row b{color:var(--ink)}
+.we-kid{background:var(--paper-2); border-left:3px solid var(--jade); border-radius:2px; padding:6px 9px; font-size:13px; line-height:1.8; margin:5px 0; color:var(--ink)}
+.we-ex{font-family:var(--serif); font-size:13.5px; line-height:1.8; margin:4px 0; color:var(--ink)}
+.we-ex i{font-style:normal; font-family:var(--mono); font-size:10px; color:var(--accent); margin-right:6px}
+.we-fr{font-family:var(--mono); font-size:11px; color:var(--muted); line-height:1.7; margin-top:2px}
+.we-more{display:block; margin:14px auto 0; border:1px solid var(--line-2); background:var(--paper); border-radius:var(--r); padding:9px 16px; font-size:13px; cursor:pointer}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="papers-essence.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">试卷里的所有词</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="papers-essence.html"><i>27</i>逐套内容</a>
+      <a href="words-essence.html" class="active"><i>28</i>全部单词</a>
+      <a href="wordnet.html"><i>33</i>自主词网</a>
+      <a href="topics.html"><i>29</i>作文主题</a>
+      <a href="essence-types.html"><i>26</i>全题型本质</a>
+      <a href="cook.html"><i>19</i>煮菜版</a>
+    </nav>
+    <a class="back-link" href="papers-essence.html">← 回到逐套内容</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="we-hero">
+    <p class="kicker">试卷里出现的每个四级词 · 骨架 + 类比 + 例句 + 运用</p>
+    <h1>词都在卷子里，<br /><em>一个个拆给你看。</em></h1>
+    <p class="lede">扫描 4584 句试卷语料，得到 2402 个四级词；每个词给骨架、小朋友记忆、它出现过的真题句、以及怎么自己用。</p>
+    <div class="we-tools">
+      <input class="we-in" id="weSearch" type="search" placeholder="搜单词或中文，如 industrial / 工业" />
+    </div>
+    <div class="we-bar" id="weBar">—</div>
+  </section>
+  <section id="weBody"></section>
+  <button class="we-more" id="weMore">看更多 →</button>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">试卷里的所有词 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">词</span><a href="cook.html">煮菜版</a><a href="quiz-affix.html">构词答题</a></div>
+      <div><span class="mini-label">卷</span><a href="papers-essence.html">逐套内容</a><a href="essence-types.html">全题型本质</a></div>
+      <div><span class="mini-label">练</span><a href="quiz-papers.html">试卷答题</a><a href="scene.html">情景词汇</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="words-essence-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var WE = window.WE || [];
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var q = "", shown = 0, PAGE = 30;
+  var body = document.getElementById("weBody");
+
+  function match(x) {
+    if (!q) return true;
+    return x.w.indexOf(q) >= 0 || (x.zh || "").indexOf(q) >= 0;
+  }
+  function card(x, i) {
+    var id = "wc-" + shown + "-" + i;
+    return '<div class="we-card"><div class="we-head" data-t="' + id + '"><b>' + esc(x.w) + "</b>" +
+      '<small>' + esc(x.pos || "") + " ｜ " + esc(x.zh) + " ｜ 卷中 " + x.n + " 次</small></div>" +
+      '<div class="we-panel" id="' + id + '">' +
+      '<div class="we-row"><b>单词骨架：</b>' + esc(x.split || "（无拆解数据）") + "</div>" +
+      (x.story ? '<div class="we-kid"><b>小朋友记忆：</b>' + esc(x.story) + "</div>" : "") +
+      (x.ex && x.ex.length ? x.ex.map(function (e) {
+        return '<div class="we-ex"><i>' + esc(e.k) + " " + esc(e.id) + "</i>" + esc(e.en) +
+          (e.fr ? '<div class="we-fr">语法骨架：' + esc(e.fr) + "</div>" : "") + "</div>";
+      }).join("") : '<div class="we-row">这套语料里暂无整句（只有词形统计）。</div>') +
+      '<div class="we-row"><b>再运用：</b>遮住中文，看 ' + esc(x.w) + " 说一遍它的骨架，再用它造一句和校园生活有关的话。</div>" +
+      "</div></div>";
+  }
+  function render() {
+    var arr = WE.filter(match);
+    if (shown === 0) body.innerHTML = "";
+    var slice = arr.slice(shown, shown + PAGE);
+    body.insertAdjacentHTML("beforeend", slice.map(card).join(""));
+    shown += slice.length;
+    document.getElementById("weBar").textContent = "共 " + arr.length + " 词 · 已显示 " + Math.min(shown, arr.length);
+    document.getElementById("weMore").style.display = shown < arr.length ? "block" : "none";
+  }
+  body.addEventListener("click", function (e) {
+    var h = e.target.closest(".we-head");
+    if (!h) return;
+    var p = document.getElementById(h.getAttribute("data-t"));
+    if (p) p.classList.toggle("open");
+  });
+  document.getElementById("weSearch").addEventListener("input", function (e) {
+    q = e.target.value.trim().toLowerCase(); shown = 0; render();
+  });
+  document.getElementById("weMore").addEventListener("click", render);
+  render();
+  if (/demo/.test(location.search)) {
+    var h = document.querySelector(".we-head");
+    if (h) h.click();
+  }
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>全部四级词汇 · 拆词 + 拆句（小朋友版） | 同构四六级</title>
+<meta name="description" content="4500+ 四级词汇的小朋友版拆解：词根词缀当主干和贴纸，有例句的再拆主干/修饰，每张卡配生活类比。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f4f0e7'%3E%E8%AF%8D%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.ci-hero{padding:clamp(28px,5vw,56px) 0 clamp(14px,3vw,22px)}
+.ci-hero h1{font-size:clamp(28px,4.4vw,50px); margin:8px 0 12px}
+.ci-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.ci-hero .lede{max-width:72ch; color:var(--ink-2); margin:0}
+.ci-tools{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:16px 0 4px}
+.ci-tools input{flex:1 1 240px; border:1px solid var(--line-2); background:var(--card); border-radius:999px; padding:9px 14px; font-size:14px; color:var(--ink)}
+.ci-tools span{font-family:var(--mono); font-size:11px; color:var(--muted)}
+.ci-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:12px; margin-top:10px}
+.ci-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px 16px}
+.ci-card h3{font-size:20px; margin:0; font-family:var(--serif)}
+.ci-card .meta{font-family:var(--mono); font-size:10px; color:var(--accent); letter-spacing:.06em; margin:2px 0 8px}
+.ci-card p{margin:5px 0; font-size:13px; line-height:1.8; color:var(--ink-2)}
+.ci-card b{color:var(--accent); font-family:var(--mono); font-size:10px}
+.ci-card .ana b{color:var(--jade)}
+.ci-card .ex{font-family:var(--serif); font-size:13.5px; line-height:1.7; color:var(--ink); border-top:1px dashed var(--line-2); padding-top:8px; margin-top:8px}
+.ci-pending{font-size:12px; color:var(--muted)}
+.ci-more{display:block; margin:18px auto 0; padding:10px 18px; border:1px solid var(--line-2); background:var(--card); border-radius:999px; cursor:pointer; font-family:var(--mono); font-size:12px; color:var(--ink)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="quiz.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">全部词汇 · 小朋友版</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="quiz.html"><i>09</i>词汇刷题</a>
+      <a href="quiz-juzi.html"><i>17</i>句子结构</a>
+      <a href="juzi-kids.html"><i>18</i>P1/P2 拆句</a>
+      <a href="juzi-types.html"><i>19</i>翻译/写作</a>
+    </nav>
+    <a class="back-link" href="quiz.html">← 回到刷题</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+
+  <section class="ci-hero">
+    <p class="kicker">全部四级词汇 · 拆词 + 拆句 · 费曼</p>
+    <h1>每个词，<br /><em>都是一个“主干 + 贴纸”。</em></h1>
+    <p class="lede">
+      词根是主干，前缀后缀是贴纸；有例句的，再把例句拆成“谁 + 做了什么 + 什么”。搜一个词，或者往下翻。
+    </p>
+    <p class="lede" style="font-size:13px"><a href="cook.html" style="color:var(--accent); border-bottom:1px dotted var(--accent)">先看「词汇 · 煮菜版」：词根食材 + 词缀调料 →</a></p>
+    <div class="ci-tools">
+      <input id="ciSearch" type="search" placeholder="搜单词或中文，如 abandon / 抛弃" autocomplete="off" />
+      <span id="ciCount">—</span>
+    </div>
+  </section>
+
+  <div class="ci-grid" id="ciList"></div>
+  <button type="button" class="ci-more" id="ciMore" style="display:none">加载更多</button>
+
+  <section class="pp-note" style="margin-top:26px">
+    <p class="sec-label">NOTICE / 说明</p>
+    <p>词义与例句来自站内词库，拆词/拆句为原创；系统刷词见 <a href="quiz.html" style="color:var(--accent)">词汇刷题</a>。</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">全部词汇 · 小朋友版 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">刷</span><a href="quiz.html">词汇刷题</a><a href="quiz-juzi.html">句子结构</a></div>
+      <div><span class="mini-label">拆</span><a href="juzi-kids.html">P1/P2</a><a href="juzi-types.html">翻译/写作</a></div>
+      <div><span class="mini-label">方法</span><a href="sentence.html">句子成分</a><a href="plan.html">整卷方案</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="ci-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DATA = window.CI || [];
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var list = document.getElementById("ciList");
+  var more = document.getElementById("ciMore");
+  var input = document.getElementById("ciSearch");
+  var count = document.getElementById("ciCount");
+  var PAGE = 120, shown = PAGE, filtered = DATA;
+  function card(x) {
+    return '<article class="ci-card"><h3>' + esc(x.w) + '</h3><div class="meta">' + esc(x.pos) + " · " + esc(x.zh) + "</div>" +
+      (x.split ? "<p><b>拆词</b> " + esc(x.split) + "</p>" : '<p class="ci-pending">拆词待生成</p>') +
+      (x.analogy ? '<p class="ana"><b>类比</b> ' + esc(x.analogy) + "</p>" : "") +
+      (x.story ? '<p><b>故事</b> ' + esc(x.story) + "</p>" : "") +
+      (x.exEn ? '<div class="ex">' + esc(x.exEn) + "</div>" : "") +
+      (x.exMain ? "<p><b>主干</b> " + esc(x.exMain) + "</p>" : "") +
+      (x.exMods ? "<p><b>贴纸</b> " + esc(x.exMods) + "</p>" : "") +
+      (x.exAna ? '<p class="ana"><b>类比</b> ' + esc(x.exAna) + "</p>" : "") +
+      (x.line ? '<p class="ana"><b>镜头</b> ' + esc(x.line) + "</p>" : "") +
+      "</article>";
+  }
+  function draw() {
+    var part = filtered.slice(0, shown);
+    list.innerHTML = part.length ? part.map(card).join("") : '<p class="ci-pending">没有匹配的词。</p>';
+    count.textContent = "显示 " + part.length + " / " + filtered.length + " 词";
+    more.style.display = shown < filtered.length ? "block" : "none";
+  }
+  input.addEventListener("input", function () {
+    var q = input.value.trim().toLowerCase();
+    filtered = q ? DATA.filter(function (x) { return x.w.toLowerCase().indexOf(q) >= 0 || String(x.zh).indexOf(q) >= 0; }) : DATA;
+    shown = PAGE;
+    draw();
+  });
+  more.addEventListener("click", function () { shown += PAGE; draw(); });
+  draw();
+})();
+</script>
+
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>四级词汇 · 选择题 | 同构四六级</title>
+<meta name="description" content="把《中国文化概况》站内 4500+ 个四级词做成四选一：看词选义、看义选词、例句填空、四维深挖，答错进错题本。" />
+<meta name="theme-color" content="#f4f0e7" />
+<meta property="og:title" content="四级词汇 · 选择题" />
+<meta property="og:description" content="4500+ 个四级词，四选一，答完讲词性、拆解、例句与四维深挖。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://tonggou-culture.surge.sh/quiz.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f4f0e7'%3E%E9%80%89%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="quiz.css" />
+</head>
+<body class="quiz-page">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html#vocab">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">四级词 · 选择题</span>
+    </a>
+
+    <nav class="tabs" aria-label="主导航">
+      <a href="index.html#vocab"><i>04</i>词汇</a>
+      <a href="index.html#confuse"><i>05</i>辨词</a>
+      <a href="index.html#analogy"><i>06</i>类比</a>
+      <a href="quiz.html" class="active" aria-current="page"><i>09</i>刷题</a>
+      <a href="quiz-juzi.html"><i>17</i>句子结构</a>
+      <a href="quiz-struct.html"><i>18</i>结构类型</a>
+      <a href="quiz-cook.html"><i>20</i>煮菜答题</a>
+      <a href="quiz-papers.html"><i>24</i>试卷答题</a>
+      <a href="coach.html"><i>10</i>带练</a>
+      <a href="map.html"><i>11</i>图谱</a>
+      <a href="grammar.html"><i>12</i>语法</a>
+      <a href="drill.html"><i>13</i>陪练</a>
+      <a href="reading.html"><i>14</i>阅读</a>
+      <a href="resources.html"><i>15</i>资源</a>
+      <a href="skills.html"><i>16</i>技巧</a>
+    </nav>
+
+    <a class="back-link" href="index.html#vocab">← 回到词表</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="quiz-hero">
+    <p class="kicker">CET-4 · <span id="poolTotal">4549</span> WORDS · 4 OPTIONS</p>
+    <h1>词表变成选项，<br /><em>选错才算真学会。</em></h1>
+    <p class="lede">
+      从站内 <b>4500+</b> 个四级词里抽题：看词选义、看义选词、例句填空，外加<b>四维深挖</b>——
+      <b>变形</b>（significant → more significant）、<b>搭配</b>（contribute <i>to</i>）、
+      <b>语体</b>（manifest 比 clear 正式）、<b>僻义</b>（address = 处理解决）。
+      答完立刻给词性、拆解、例句与四维卡片；错词自动进错题本，<b>连续答对两次</b>才算掌握。进度只存本机。
+    </p>
+
+    <p class="lede" style="margin-top:12px">
+      <a class="btn" href="quiz-juzi.html">句子结构刷题（主干四选一）→</a>
+      <a class="btn ghost" href="quiz-struct.html">结构类型刷题（四选一）→</a>
+      <a class="btn ghost" href="quiz-cook.html">煮菜版词汇答题（三种题型）→</a>
+      <a class="btn ghost" href="quiz-papers.html">试卷题型答题（真题）→</a>
+      <a class="btn ghost" href="ci-kids.html">词汇小朋友版（拆词 + 拆句）→</a>
+      <span style="font-size:12.5px;color:var(--muted);margin-left:8px">小朋友视角：先找主干，再看贴纸和类比。</span>
+    </p>
+
+    <div class="stat-strip" aria-label="学习统计">
+      <div><b id="statToday">0</b><span>今日已练</span></div>
+      <div><b id="statAcc">—</b><span>累计正确率</span></div>
+      <div><b id="statMastered">0</b><span>已掌握</span></div>
+      <div><b id="statWrong">0</b><span>错题本</span></div>
+    </div>
+  </section>
+
+  <!-- 设置 -->
+  <section class="panel setup" id="setupPanel" aria-labelledby="setupTitle">
+    <div class="panel-head">
+      <p class="sec-label">SETUP / 定一轮</p>
+      <h2 id="setupTitle">今天只做十题</h2>
+      <p>题型决定怎么问，范围决定抽哪些词。做完一轮再换，别一次刷完。</p>
+    </div>
+
+    <div class="setup-grid">
+      <div class="setup-row">
+        <span class="setup-k">题型</span>
+        <div class="seg" id="modeSeg" role="group" aria-label="题型">
+          <button type="button" data-v="mixed" class="on">混合<small>四型轮换</small></button>
+          <button type="button" data-v="en2zh">看词选义<small>英 → 中</small></button>
+          <button type="button" data-v="zh2en">看义选词<small>中 → 英</small></button>
+          <button type="button" data-v="cloze">例句填空<small>语境</small></button>
+          <button type="button" data-v="deep">深挖<small>四维</small></button>
+        </div>
+      </div>
+
+      <div class="setup-row">
+        <span class="setup-k">题量</span>
+        <div class="seg seg-sm" id="countSeg" role="group" aria-label="题量">
+          <button type="button" data-v="10" class="on">10 题<small>约 3 分钟</small></button>
+          <button type="button" data-v="20">20 题<small>约 6 分钟</small></button>
+          <button type="button" data-v="30">30 题<small>约 9 分钟</small></button>
+        </div>
+      </div>
+
+      <div class="setup-row">
+        <span class="setup-k">范围</span>
+        <div class="seg seg-scope" id="scopeSeg" role="group" aria-label="范围">
+          <button type="button" data-v="all" class="on">全部词<small id="scopeAllN">4549</small></button>
+          <button type="button" data-v="unseen">没做过<small id="scopeNewN">4549</small></button>
+          <button type="button" data-v="wrong">错题本<small id="scopeWrongN">0</small></button>
+          <button type="button" data-v="struct">可拆词<small id="scopeStructN">1236</small></button>
+          <button type="button" data-v="deep">深挖词<small id="scopeDeepN">0</small></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="start-row">
+      <button class="btn start-btn" id="startBtn" type="button" disabled>词库加载中…</button>
+      <label class="auto-toggle"><input type="checkbox" id="autoNext" checked /> 答对后自动下一题</label>
+    </div>
+    <p class="setup-note" id="setupNote" hidden></p>
+  </section>
+
+  <!-- 答题 -->
+  <section class="stage" id="stage" hidden aria-live="polite">
+    <div class="q-top">
+      <div class="q-count"><b id="qNo">1</b><span>/ <span id="qOf">10</span></span></div>
+      <div class="q-progress" role="progressbar" aria-label="本轮进度"><i id="qBar"></i></div>
+      <div class="q-tools">
+        <span class="mono" id="qTimer">00:00</span>
+        <button class="linkbtn" id="quitBtn" type="button">退出</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-tagrow">
+        <span class="q-tag" id="qType">看词选义</span>
+        <span class="q-hint" id="qHint">选出正确的中文释义</span>
+      </div>
+      <div class="q-prompt" id="qPrompt"></div>
+      <div class="q-options" id="qOptions" role="group" aria-label="选项"></div>
+    </div>
+
+    <div class="q-feedback" id="qFeedback" hidden></div>
+
+    <div class="q-actions">
+      <button class="btn" id="nextBtn" type="button" disabled>下一题 <span class="arr">→</span></button>
+      <p class="kbd-hint">键盘：1–4 选答案 · Enter 下一题</p>
+    </div>
+  </section>
+
+  <!-- 本轮结果 -->
+  <section class="result" id="result" hidden>
+    <div class="result-card">
+      <p class="sec-label">ROUND DONE / 本轮结束</p>
+      <div class="score-line"><b id="rScore">0</b><span>/<span id="rTotal">10</span></span></div>
+      <p class="result-verdict" id="rVerdict"></p>
+
+      <div class="result-meta">
+        <div><b id="rAcc">0%</b><span>正确率</span></div>
+        <div><b id="rTime">00:00</b><span>用时</span></div>
+        <div><b id="rMastered">0</b><span>本轮新掌握</span></div>
+      </div>
+
+      <div class="result-wrong" id="rWrong"></div>
+
+      <div class="result-actions">
+        <button class="btn" id="againBtn" type="button">再来一轮 <span class="arr">→</span></button>
+        <button class="btn ghost" id="drillWrongBtn" type="button">只练本轮错题</button>
+        <button class="btn ghost" id="exportBtn" type="button">导出错题</button>
+        <button class="linkbtn" id="backSetupBtn" type="button">改题型 / 题量</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 错题本 -->
+  <section class="wrongbook" id="wrongbook">
+    <div class="sec-head wb-head">
+      <h2>错题本</h2>
+      <p>答错自动收进来；连续答对两次移出。先练错题，再刷新词。</p>
+      <div class="wb-tools">
+        <button class="btn ghost" id="wrongStartBtn" type="button">练错题</button>
+        <button class="linkbtn danger" id="clearWrongBtn" type="button">清空</button>
+      </div>
+    </div>
+    <div class="wrong-list" id="wrongList"></div>
+  </section>
+
+  <!-- 全科教练 · 速查 -->
+  <section class="coach-bank" id="coachBank" aria-labelledby="coachBankTitle">
+    <div class="sec-head wb-head">
+      <h2 id="coachBankTitle">全科教练 · 教练台 + 速查</h2>
+      <p>敲一个四级词看完整七步链；点开任意题型看「考什么、怎么考」；薄弱项看备考诊断；听力阅读看信号词。想练<b>句子成分 / 从句 / 非谓语 / 语态</b>的「六步带练」，去 <a href="coach.html" style="text-decoration:underline;color:var(--accent)">语法带练台 →</a></p>
+    </div>
+
+    <div class="coach-console">
+      <p class="sec-label">COACH / 教练台 · 输入任意词跑七步</p>
+      <div class="coach-console-row">
+        <input id="coachInput" type="text" placeholder="输入单词，如 address / solve / culture" autocomplete="off" spellcheck="false" />
+        <button class="btn" id="coachGo" type="button">查这个词</button>
+        <button class="btn ghost" id="coachRandom" type="button">随机考点</button>
+      </div>
+      <div class="coach-console-out" id="coachOut" hidden></div>
+    </div>
+
+    <div class="coach-bank-grid">
+      <details open>
+        <summary>词汇 · 800–1000 高频优先</summary>
+        <p>优先背<b>核心高频词 800–1000</b>，再覆盖 4500 大纲词，按考频分高频 / 基础 / 低频。</p>
+        <p>记词必须带<b>搭配 + 真题例句</b>，拒绝孤立中文义。</p>
+      </details>
+      <details>
+        <summary>听力 · 35%（248.5 分）</summary>
+        <p><b>短篇新闻</b>：抓首句 / 倒金字塔导语（时间、地点、人物、核心事件）。</p>
+        <p><b>长对话</b>：抓回答句、转折词（but / however / actually）、人物观点与建议。</p>
+        <p><b>听力篇章</b>：分值最高，抓首尾主旨与信号词。</p>
+        <p>训练：泛听打底 + 真题精听；精听标记连读、弱读、失去爆破。</p>
+      </details>
+      <details>
+        <summary>阅读 · 做题顺序</summary>
+        <p>顺序：<b>仔细阅读 → 长篇匹配 → 选词填空</b>（选词填空最后做）。</p>
+        <p><b>仔细阅读</b>：题干定位 + 同义替换；照搬原文的选项多为干扰。</p>
+        <p><b>长篇匹配</b>：圈专有名词、数字、独特名词，扫读匹配，不必通读全文。</p>
+        <p><b>选词填空</b>：先标 15 个选项词性，按空格所需词性筛除，优先固定搭配。</p>
+      </details>
+      <details>
+        <summary>写作 · 议论文为主</summary>
+        <p>议论文占比最高，分<b>观点对比型</b>和<b>问题解决型</b>。</p>
+        <p>问题解决型骨架：<b>现象 → 原因 → 措施 → 结论 / 呼吁</b>。</p>
+        <p>书信注意称呼、正文、结束语、签名；建议信 / 投诉信 / 感谢信各有套语。</p>
+        <p>图表作文：首段总趋势，主体分类描述（升 / 降 / 平稳 / 占比），结尾析因或预测。</p>
+      </details>
+      <details>
+        <summary>翻译 · 15%</summary>
+        <p>四大高频话题：<b>传统文化、社会发展、校园生活、科普常识</b>。</p>
+        <p>长句先按意群拆成短句，梳理主谓宾，再组织译文。</p>
+        <p>底线是<b>信息完整 + 语法正确</b>，优先简单准确，不冒险用不熟悉的复杂表达。</p>
+      </details>
+      <details>
+        <summary>语法 · 四大重点</summary>
+        <p>聚焦<b>非谓语动词、定语从句、状语从句、时态语态</b>，不深挖复杂语法。</p>
+        <p>语法点必须落到真题长难句拆解中练，不孤立背规则。</p>
+      </details>
+      <details>
+        <summary>计划 · 基础 / 冲刺</summary>
+        <p><b>基础阶段</b>：高频词 40–50 / 天 + 语法 1 点 / 天 + 听力 15–20 分钟 + 阅读 2–3 篇 / 周。</p>
+        <p><b>冲刺阶段</b>：限时真题 + 错题复盘 + 同类错误复测。</p>
+      </details>
+    </div>
+
+    <div class="coach-bank-diag">
+      <h3>备考诊断 · 薄弱项对号入座</h3>
+      <div class="coach-bank-grid">
+        <details><summary>听力薄弱</summary>
+          <p><b>诊断</b>：辨音弱、连读 / 弱读没抓到，或抓不到转折后的答案。</p>
+          <p><b>处方</b>：泛听打底（每日 15–20 分钟）+ 真题精听标连读、弱读、失去爆破；新闻抓首句、长对话抓 but / however / actually 后面的回答。</p>
+        </details>
+        <details><summary>仔细阅读总错</summary>
+          <p><b>诊断</b>：定位不到，或掉进「照搬原文」的干扰项。</p>
+          <p><b>处方</b>：题干关键词定位；正确项多为同义替换，照搬原文的多为干扰；按「仔细阅读 → 长篇匹配 → 选词填空」顺序做。</p>
+        </details>
+        <details><summary>长篇匹配慢</summary>
+          <p><b>处方</b>：先读题干，圈专有名词、数字、独特名词，再扫读匹配，不必通读全文。</p>
+        </details>
+        <details><summary>选词填空弱</summary>
+          <p><b>处方</b>：先标 15 个选项词性，按空格所需词性筛除，优先固定搭配；放在最后做。</p>
+        </details>
+        <details><summary>写作没思路</summary>
+          <p><b>处方</b>：背「现象 → 原因 → 措施 → 结论」骨架；每段首句套句型卡（It is important to … / … plays a role in …）。</p>
+        </details>
+        <details><summary>翻译下不了笔</summary>
+          <p><b>处方</b>：按意群拆成短句 → 梳理主谓宾 → 组织译文；信息完整 + 语法正确优先，简单准确。</p>
+        </details>
+        <details><summary>30 天计划</summary>
+          <p><b>基础（前 20 天）</b>：高频词 40–50 / 天 + 语法 1 点 / 天 + 听力 15–20 分钟 + 阅读 2–3 篇 / 周。</p>
+          <p><b>冲刺（后 10 天）</b>：限时真题 + 错题复盘 + 同类错误复测。</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="coach-bank-diag">
+      <h3>真题 · 信号词</h3>
+      <div class="coach-signal">
+        <div><b>听力信号</b>：转折（but / however / actually / though）、因果（because / so / therefore）、建议（should / why not / I suggest）、强调（especially / the point is）——答案多在这些词后面。</div>
+        <div><b>阅读定位 + 同义替换</b>：定位词 = 专名 / 数字 / 大写 / 独特名词；正确项多为原文同义替换（important → play a key role）；照搬原文的多为干扰。</div>
+        <div class="coach-demo"><b>阅读长难句</b>：<i>Students who take part in club activities often perform better at school because they learn to manage their time.</i><br />主干：Students perform better；修饰：who … activities（定语从句）、because … time（状语从句）；信号：because 表原因。</div>
+        <div class="coach-demo"><b>听力对话</b>：<i>M: Why didn't you come to class yesterday?　W: Actually, I was helping my roommate move to a new apartment.</i><br />信号：actually 后面是真实原因；考点 = 转折 / 补充。</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="quiz-foot">
+    <p><b>同构四六级</b> · 四级词汇选择题 · 题目由站内词库即时生成，选项取自同词性词条，不是官方真题。</p>
+    <p><a href="index.html">← 返回主站</a>　<span>进度只存本机 · 不上传</span></p>
+  </div>
+</footer>
+
+<script src="quiz/data/index.js"></script>
+<script src="quiz-deep.js"></script>
+<script src="quiz-coach.js"></script>
+<script src="quiz.js"></script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

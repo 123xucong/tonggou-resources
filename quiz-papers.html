@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>全部题型答题 · 选词/阅读/翻译/写作 | 同构四六级</title>
+<meta name="description" content="四级全部题型答题：选词填空、阅读 P1/P2 结构、翻译主干、写作主干；四选一、即时判分、解析可回看。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='34' text-anchor='middle' fill='%23f4f0e7'%3E%E5%8D%B7%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.qp-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.qp-hero h1{font-size:clamp(26px,4vw,44px); margin:6px 0 10px}
+.qp-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.qp-filters{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 6px}
+.qp-f{border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; color:var(--ink-2)}
+.qp-f.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.qp-bar{display:flex; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:12px; color:var(--ink-2); border-bottom:1px solid var(--line); padding-bottom:8px; margin-top:8px}
+.qp-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:18px 20px; margin-top:14px}
+.qp-q{font-family:var(--serif); font-size:clamp(16px,2vw,19px); line-height:1.85; margin:0 0 8px}
+.qp-hint{font-family:var(--mono); font-size:11.5px; color:var(--muted); margin:0 0 12px}
+.qp-opts{display:grid; gap:8px}
+.qp-opt{text-align:left; border:1px solid var(--line-2); background:var(--paper); border-radius:var(--r); padding:10px 12px; font-size:14px; cursor:pointer; color:var(--ink)}
+.qp-opt b{font-family:var(--mono); font-size:10px; color:var(--accent); margin-right:8px}
+.qp-opt.right{border-color:var(--jade); background:#eef6f2}
+.qp-opt.wrong{border-color:var(--accent); background:#fbeeec}
+.qp-fb{display:none; margin-top:12px}
+.qp-fb.show{display:block}
+.qp-fb p{margin:6px 0; font-size:13.5px; line-height:1.85}
+.qp-fb .tag{font-family:var(--mono); font-size:10px; color:var(--accent)}
+.qp-actions{margin-top:12px}
+.qp-done{text-align:center; padding:24px 0}
+.qp-bh{margin-top:10px; border-top:1px dashed var(--line); padding-top:8px}
+.qp-bh-row{display:flex; gap:10px; padding:5px 0; font-size:13px; line-height:1.8}
+.qp-bh-row .k{flex:0 0 76px; font-family:var(--mono); font-size:10.5px; color:var(--accent); padding-top:3px}
+.qp-bh-row .v{color:var(--ink-2)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="quiz-papers.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">全部题型答题</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="quiz.html"><i>09</i>词汇刷题</a>
+      <a href="method-3lens.html"><i>25</i>三看解题</a>
+      <a href="butcher.html"><i>26</i>庖丁解牛</a>
+      <a href="quiz-papers.html" class="active"><i>24</i>试卷答题</a>
+      <a href="grammar-papers.html"><i>22</i>全题型分布</a>
+    </nav>
+    <a class="back-link" href="grammar-papers.html">← 回到全题型</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="qp-hero">
+    <p class="kicker">五种题型 · 四选一 · 即时判分</p>
+    <h1>一套题库，<br /><em>把五种题型都练到。</em></h1>
+    <p class="lede">选词填空（真实空）、阅读 P1/P2（判结构类型）、翻译与写作（判主干中文）。每次 10 道，答完给答案和解析。</p>
+
+    <div class="qp-filters" id="qpFilters">
+      <button class="qp-f on" data-k="all">全部</button>
+      <button class="qp-f" data-k="cloze">选词填空</button>
+      <button class="qp-f" data-k="p1">阅读 P1</button>
+      <button class="qp-f" data-k="p2">阅读 P2</button>
+      <button class="qp-f" data-k="trans">翻译</button>
+      <button class="qp-f" data-k="write">写作</button>
+      <button class="qp-f" data-k="match">长篇匹配</button>
+    </div>
+
+    <div class="qp-bar"><span id="qpCount">—</span><span id="qpScore">正确 0</span></div>
+    <div id="qpBody"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">全部题型答题 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">卷</span><a href="grammar-papers.html">全题型分布</a><a href="cloze-full.html">选词全文</a></div>
+      <div><span class="mini-label">法</span><a href="method-3lens.html">三看解题</a><a href="grammar-rhyme.html">12 句口诀</a></div>
+      <div><span class="mini-label">刷</span><a href="quiz-cook.html">煮菜答题</a><a href="quiz-struct.html">结构类型</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="quiz-papers-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var QP = window.QP || {};
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var NAMES = { cloze: "选词填空", p1: "阅读 P1", p2: "阅读 P2", trans: "翻译", write: "写作", match: "长篇匹配" };
+  var HINTS = {
+    cloze: "选出空格里该填的单词（词性 → 搭配 → 上下文）",
+    p1: "这句属于哪种结构？", p2: "这句属于哪种结构？",
+    trans: "选出这句的中文主干", write: "选出这句的中文主干",
+    match: "这句信息出自哪一段？（比对首句关键词）"
+  };
+  var filter = "all", queue = [], idx = 0, right = 0, locked = false;
+  var body = document.getElementById("qpBody");
+
+  function pool() {
+    if (filter === "all") {
+      return [].concat(QP.cloze || [], QP.p1 || [], QP.p2 || [], QP.trans || [], QP.write || [], QP.match || []);
+    }
+    return (QP[filter] || []).slice();
+  }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function start() {
+    var p = pool();
+    if (!p.length) {
+      body.innerHTML = '<div class="qp-card">这一类暂时没有题库（长篇匹配正文还没接入）。<br><a href="grammar-papers.html">先看全题型分布 →</a></div>';
+      document.getElementById("qpCount").textContent = "0 题";
+      return;
+    }
+    queue = shuffle(p).slice(0, 10);
+    idx = 0; right = 0;
+    draw();
+  }
+  function bhBlock(q) {
+    var e = q.exp || {};
+    var rows = [];
+    if (q.k === "cloze") {
+      if (e.subj || e.pred || e.obj) {
+        rows.push(["主谓宾", "S（谁）：" + (e.subj || "—") + " ｜ V（做什么）：" + (e.pred || "—") + " ｜ O（什么）：" + (e.obj || "—")]);
+      }
+      rows.push(["骨节", e.slot || "空位在句子中段：先问这里缺的是主语、谓语、宾语，还是修饰语。"]);
+      rows.push(["定形", e.type || "定词性：主语/宾语位置→名词；be 后→形容词；修饰动词→副词；缺谓语→动词。"]);
+      rows.push(["找扣", e.mods || "找接口：介词、不定式、take a + n、动宾固定。"]);
+      if (e.analogy) rows.push(["水果", e.analogy]);
+      rows.push(["错项是骨", "另外三个：词性、搭配、上下文至少有一条对不上——这就是它的“骨头”。"]);
+      rows.push(["老师一句", "先问缺的是“刀”（谓语）还是“盘子”（名词/形容词），再问它跟谁绑。"]);
+    } else if (q.k === "p1" || q.k === "p2") {
+      if (e.main) rows.push(["主谓宾", "主干（谁 + 做什么 + 什么）：" + e.main]);
+      if (e.main) rows.push(["骨节", e.main]);
+      rows.push(["定形", "这句归「" + q.opts[q.ans] + "」，按主句谓语判断。"]);
+      if (e.mods) rows.push(["找扣", e.mods]);
+      rows.push(["老师一句", "先找主句谓语，再看后面有没有篮筐（宾语）、等号（表语）、套盒（从句）。"]);
+    } else if (q.k === "trans" || q.k === "write") {
+      if (q.main) rows.push(["主干", q.main]);
+      if (e.mods) rows.push(["贴纸", e.mods]);
+      if (e.analogy) rows.push(["水果", e.analogy]);
+      rows.push(["错项是骨", "另外三个是别的句子的主干，跟这句的“谁 + 做什么”对不上。"]);
+      rows.push(["老师一句", "翻译/写作先切主干，再挂修饰；别把从句当主干。"]);
+    } else if (q.k === "match") {
+      if (e.letter) rows.push(["骨节", "答案段落：" + e.letter]);
+      if (e.para) rows.push(["找扣", e.para]);
+      rows.push(["老师一句", "先抓题干里的名次/地名/数字这些硬词，再回段落找同义替换。"]);
+    }
+    if (!rows.length) return "";
+    return '<div class="qp-bh">' + rows.map(function (r) {
+      return '<div class="qp-bh-row"><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + "</span></div>";
+    }).join("") + "</div>";
+  }
+
+  function draw() {
+    if (idx >= queue.length) {
+      body.innerHTML = '<div class="qp-card qp-done"><h3>这 10 道做完了</h3><p>答对 ' + right + " 题。</p>" +
+        '<button class="btn" id="qpAgain" style="margin-top:10px">再来 10 道 →</button></div>';
+      document.getElementById("qpAgain").addEventListener("click", start);
+      document.getElementById("qpCount").textContent = "完成";
+      return;
+    }
+    var q = queue[idx];
+    locked = false;
+    document.getElementById("qpCount").textContent = "第 " + (idx + 1) + " / " + queue.length + " 题 · " + (NAMES[q.k] || q.k);
+    document.getElementById("qpScore").textContent = "正确 " + right;
+    var qText = q.en.replace(/__\((\d+)\)__/g, "____($1)____");
+    body.innerHTML = '<div class="qp-card"><p class="qp-q">' + esc(qText) + "</p>" +
+      '<p class="qp-hint">' + esc(HINTS[q.k] || "") + "</p>" +
+      '<div class="qp-opts">' + q.opts.map(function (o, i) {
+        return '<button class="qp-opt" data-i="' + i + '"><b>' + "ABCD"[i] + "</b>" + esc(o) + "</button>";
+      }).join("") + "</div>" +
+      '<div class="qp-fb" id="qpFb"><span class="tag" id="qpTag"></span>' +
+      "<p><b>答案</b> " + esc(q.opts[q.ans]) + "</p>" +
+      (q.word ? "<p><b>补全原句</b> " + esc(q.en.replace(/__\((\d+)\)__/g, "(" + q.word + ")")) + "</p>" : "") +
+      bhBlock(q) +
+      "</div></div>";
+
+    body.querySelectorAll(".qp-opt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (locked) return;
+        locked = true;
+        var i = Number(b.getAttribute("data-i"));
+        if (i === q.ans) right++;
+        body.querySelectorAll(".qp-opt").forEach(function (x, n) {
+          if (n === q.ans) x.classList.add("right");
+          else if (n === i) x.classList.add("wrong");
+        });
+        document.getElementById("qpFb").classList.add("show");
+        document.getElementById("qpFb").insertAdjacentHTML("beforeend", '<div class="qp-actions"><button class="btn" id="qpNext">下一题 →</button></div>');
+        document.getElementById("qpNext").addEventListener("click", function () { idx++; draw(); });
+        document.getElementById("qpTag").textContent = i === q.ans ? "对了 ✓" : "再看看 ×";
+        document.getElementById("qpScore").textContent = "正确 " + right;
+      });
+    });
+    if (/demo/.test(location.search) && idx === 0) {
+      setTimeout(function () { var b = body.querySelector(".qp-opt"); if (b) b.click(); }, 200);
+    }
+  }
+
+  document.getElementById("qpFilters").addEventListener("click", function (e) {
+    var b = e.target.closest(".qp-f");
+    if (!b) return;
+    filter = b.getAttribute("data-k");
+    document.querySelectorAll(".qp-f").forEach(function (x) { x.classList.toggle("on", x === b); });
+    start();
+  });
+
+  var M = /#(\w+)/.exec(location.hash || "");
+  if (M && (QP[M[1]] || M[1] === "all")) filter = M[1];
+  document.querySelectorAll(".qp-f").forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-k") === filter); });
+  start();
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

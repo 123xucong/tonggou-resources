@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>全部 76 套试卷 × 每题型一句 | 同构四六级</title>
+<meta name="description" content="76 套四级试卷逐套列出各题型的一句真题与骨架：选词填空、阅读 P1/P2、翻译、写作，可按年份筛选。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='32' text-anchor='middle' fill='%23f4f0e7'%3E%E5%8D%B7%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.pe-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.pe-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.pe-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.pe-hero .lede{max-width:74ch; color:var(--ink-2); margin:0}
+.pe-tabs{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 6px}
+.pe-t{border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; color:var(--ink-2)}
+.pe-t.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.pe-bar{font-family:var(--mono); font-size:12px; color:var(--ink-2); border-bottom:1px solid var(--line); padding-bottom:8px; margin-top:8px}
+.pe-paper{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px 16px; margin-top:12px}
+.pe-paper h3{margin:0 0 6px; font-size:16px}
+.pe-paper h3 small{font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:400; margin-left:8px}
+.pe-row{padding:7px 0; border-top:1px dotted var(--line); font-size:13.5px; line-height:1.8}
+.pe-row .tag{font-family:var(--mono); font-size:10px; color:var(--accent); margin-right:6px}
+.pe-row .en{font-family:var(--serif); color:var(--ink)}
+.pe-row .fr{font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:3px}
+.pe-more{margin-top:5px; border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:3px 10px; font-size:11.5px; cursor:pointer; color:var(--accent)}
+.pe-panel{margin-top:8px}
+.pe-kid{background:var(--paper-2); border-left:3px solid var(--jade); border-radius:2px; padding:6px 9px; font-size:12.8px; line-height:1.8; color:var(--ink); margin:4px 0}
+.pe-q{margin-top:6px; border-top:1px dashed var(--line); padding-top:6px}
+.pe-q .qq{font-size:13px; margin:2px 0 4px; color:var(--ink-2)}
+.pe-q .o{display:block; width:100%; text-align:left; margin:4px 0; border:1px solid var(--line-2); background:var(--paper); border-radius:8px; padding:6px 9px; font-size:12.5px; cursor:pointer; color:var(--ink)}
+.pe-q .o b{font-family:var(--mono); font-size:9.5px; color:var(--accent); margin-right:5px}
+.pe-q .o.right{border-color:var(--jade); background:#eef6f2}
+.pe-q .o.wrong{border-color:var(--accent); background:#fbeeec}
+.pe-fb{display:none; font-size:12px; line-height:1.7; color:var(--ink-2); margin-top:3px}
+.pe-fb.show{display:block}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="essence-types.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">76 套 × 每题型一句</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="essence-types.html"><i>26</i>全题型本质</a>
+      <a href="papers-essence.html" class="active"><i>27</i>逐套内容</a>
+      <a href="words-essence.html"><i>28</i>全部单词</a>
+      <a href="grammar-papers.html"><i>22</i>全题型分布</a>
+      <a href="quiz-papers.html"><i>24</i>试卷答题</a>
+    </nav>
+    <a class="back-link" href="essence-types.html">← 回到全题型本质</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="pe-hero">
+    <p class="kicker">76 套试卷 · 每种题型一句真题 · 骨架标注</p>
+    <h1>不用挑卷，<br /><em>每套都有一句给你看。</em></h1>
+    <p class="lede">按年份筛，逐套列出选词填空、阅读 P1/P2、翻译、写作各一句真题，并标出它的骨架；点开对应页面能看到全套。</p>
+    <div class="pe-tabs" id="peTabs"></div>
+    <div class="pe-bar" id="peBar">—</div>
+  </section>
+  <section id="peBody"></section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">76 套 × 每题型一句 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">法</span><a href="essence-types.html">全题型本质</a><a href="essence.html">本质结构</a></div>
+      <div><span class="mini-label">卷</span><a href="grammar-papers.html">全题型分布</a><a href="cloze-full.html">选词全文</a></div>
+      <div><span class="mini-label">练</span><a href="quiz-papers.html">试卷答题</a><a href="quiz-struct.html">结构类型</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="papers-essence-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PE = window.PE || [];
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var NAMES = { cloze: "选词填空", p1: "阅读 P1", p2: "阅读 P2", trans: "翻译", write: "写作" };
+  var years = [];
+  PE.forEach(function (p) { if (years.indexOf(p.y) < 0) years.push(p.y); });
+  years.sort(function (a, b) { return b - a; });
+  var cur = "all";
+
+  document.getElementById("peTabs").innerHTML = ["all"].concat(years).map(function (y, i) {
+    return '<button class="pe-t' + (i === 0 ? " on" : "") + '" data-y="' + y + '">' + (y === "all" ? "全部年份" : y + " 年") + "</button>";
+  }).join("");
+
+  var ESS = {
+    cloze: { e: "空里缺什么：先定词性，再看固定搭配，最后看上下句逻辑。", kid: "🧩 拼图缺一块：先看缺口形状，再看图案接不接得上。" },
+    p1: { e: "先找主干，再用同义替换对上选项。", kid: "📦 找快递：先看大路名，再看门牌号。" },
+    p2: { e: "套盒：外层主句，里面从句才是真正被讨论的内容。", kid: "🪆 俄罗斯套娃：外面一层，里面还有一层。" },
+    trans: { e: "先翻主干（谁 + 做什么），再挂时间、地点、修饰。", kid: "🧍 先搭骨架，再穿衣服。" },
+    write: { e: "一段 = 观点 + 理由 + 例子；句子 = 谁 + 做什么 + 什么。", kid: "🍔 汉堡三片：观点、理由、例子。" }
+  };
+
+  function frameOf(r) {
+    return [r.tag, r.subj ? "主语/主干：" + r.subj : "", r.pred ? "谓语/说明：" + r.pred : ""].filter(Boolean).join(" ｜ ");
+  }
+  var FRAMES = [];
+  PE.forEach(function (p) { p.rows.forEach(function (r) { var f = frameOf(r); if (f) FRAMES.push(f); }); });
+
+  function quizFor(fid, frame) {
+    var pool = FRAMES.filter(function (f) { return f !== frame; });
+    var opts = [frame];
+    var seed = fid.length * 7 + 3;
+    while (opts.length < 4) {
+      seed = (seed * 37 + 11) % pool.length;
+      var c = pool[seed];
+      if (c && opts.indexOf(c) < 0) opts.push(c);
+    }
+    for (var k = opts.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = opts[k]; opts[k] = opts[j]; opts[j] = t; }
+    return '<div class="pe-q" data-done="0"><p class="qq">这句的骨架是哪一条？</p>' +
+      opts.map(function (o, n) { return '<button class="o" data-a="' + (o === frame ? 1 : 0) + '"><b>' + "ABCD"[n] + "</b>" + esc(o) + "</button>"; }).join("") +
+      '<div class="pe-fb">答：' + esc(frame) + "</div></div>";
+  }
+
+  function render() {
+    var arr = PE.filter(function (p) { return cur === "all" || String(p.y) === cur; });
+    document.getElementById("peBar").textContent = "共 " + arr.length + " 套 · 每套最多 5 种题型";
+    document.getElementById("peBody").innerHTML = arr.map(function (p) {
+      return '<div class="pe-paper"><h3>' + esc(p.id) + ' <small>' + esc(p.y) + " 年 " + esc(p.m) + " 月 · 第 " + p.s + " 套" +
+        (p.missing ? " · 源站缺正文" : "") + "</small></h3>" +
+        p.rows.map(function (r, i) {
+          var frame = frameOf(r);
+          var fid = p.id + "-" + i;
+          var info = ESS[r.k] || ESS.p1;
+          return '<div class="pe-row"><span class="tag">' + (NAMES[r.k] || r.k) + " · " + r.n + " 句</span>" +
+            '<div class="en">' + esc(r.en) + "</div>" +
+            '<div class="fr">' + esc(frame) + "</div>" +
+            '<button class="pe-more" data-fid="' + esc(fid) + '">拆解 + 练 →</button>' +
+            '<div class="pe-panel" id="pp-' + esc(fid) + '" style="display:none">' +
+            '<div class="pe-kid"><b>本质：</b>' + esc(info.e) + "</div>" +
+            '<div class="pe-kid"><b>类比：</b>' + esc(info.kid) + "</div>" +
+            (r.key ? '<div class="pe-kid"><b>单词骨架：</b>' + esc(r.key.split || r.key.w) + "（" + esc(r.key.zh) + "）</div>" +
+              (r.key.story ? '<div class="pe-kid"><b>小朋友记忆：</b>' + esc(r.key.story) + "</div>" : "") +
+              '<div class="pe-kid"><b>再运用：</b>遮住中文，看 ' + esc(r.key.w) + " 说一遍它的拆解，再用它造一句自己的话。</div>" : "") +
+            quizFor(fid, frame) + "</div></div>";
+        }).join("") + "</div>";
+    }).join("");
+  }
+
+  document.getElementById("peBody").addEventListener("click", function (e) {
+    var m = e.target.closest(".pe-more");
+    if (m) {
+      var panel = document.getElementById("pp-" + m.getAttribute("data-fid"));
+      if (panel) panel.style.display = panel.style.display === "none" ? "block" : "none";
+      return;
+    }
+    var b = e.target.closest(".pe-q .o");
+    if (!b) return;
+    var q = b.closest(".pe-q");
+    if (q.getAttribute("data-done") === "1") return;
+    q.setAttribute("data-done", "1");
+    var ok = b.getAttribute("data-a") === "1";
+    q.querySelectorAll(".o").forEach(function (x) {
+      if (x.getAttribute("data-a") === "1") x.classList.add("right");
+      else if (x === b) x.classList.add("wrong");
+    });
+    var fb = q.querySelector(".pe-fb");
+    fb.classList.add("show");
+    fb.innerHTML = (ok ? "✓ 对了" : "× 再看看") + "　" + fb.innerHTML;
+  });
+
+  document.getElementById("peTabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".pe-t");
+    if (!b) return;
+    cur = b.getAttribute("data-y");
+    document.querySelectorAll(".pe-t").forEach(function (x) { x.classList.toggle("on", x === b); });
+    render();
+  });
+
+  render();
+  if (/demo/.test(location.search)) {
+    var mb = document.querySelector(".pe-more");
+    if (mb) mb.click();
+  }
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>同构四六级 · 中国文化概况 | 词拆开，题迁过去</title>
+<meta name="description" content="以《中国文化概况（英汉对照版）》为语料，用同构（类比）方法生成四级/六级词汇、翻译与题模训练。" />
+<meta name="theme-color" content="#f4f0e7" />
+<meta property="og:title" content="同构四六级 · 中国文化概况" />
+<meta property="og:description" content="把《中国文化概况（英汉对照版）》拆成词族与题模：11 章语料、10 种题模、28 张词卡、17 道类比。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://tonggou-culture.surge.sh/" />
+<meta property="og:image" content="https://tonggou-culture.surge.sh/preview/today.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f4f0e7'%3E%E5%90%8C%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#today">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">四六级 · 中国文化概况</span>
+    </a>
+
+    <nav class="tabs" id="nav" aria-label="主导航">
+      <a href="#today"    data-tab="today"><i>01</i>今日</a>
+      <a href="#models"   data-tab="models"><i>02</i>题模</a>
+      <a href="#mock"     data-tab="mock"><i>03</i>模考</a>
+      <a href="#vocab"    data-tab="vocab"><i>04</i>词汇</a>
+      <a href="#confuse"  data-tab="confuse"><i>05</i>辨词</a>
+      <a href="#analogy"  data-tab="analogy"><i>06</i>类比</a>
+      <a href="#chapters" data-tab="chapters"><i>07</i>章节</a>
+      <a href="#coach"    data-tab="coach"><i>08</i>教练</a>
+      <a href="quiz.html"><i>09</i>刷题</a>
+      <a href="coach.html"><i>10</i>带练</a>
+      <a href="map.html"><i>11</i>图谱</a>
+      <a href="grammar.html"><i>12</i>语法</a>
+      <a href="drill.html"><i>13</i>陪练</a>
+      <a href="reading.html"><i>14</i>阅读</a>
+      <a href="resources.html"><i>15</i>资源</a>
+      <a href="skills.html"><i>16</i>技巧</a>
+    </nav>
+
+    <button class="mode-switch voice-switch" id="voiceSwitch" type="button" aria-pressed="true" title="讲解视角：小朋友 / 考试">
+      <span class="mode-label">讲解</span>
+      <span class="mode-state" id="voiceState">小朋友</span>
+      <span class="dot" aria-hidden="true"></span>
+    </button>
+
+    <button class="mode-switch" id="modeSwitch" type="button" aria-pressed="true" title="类比模式：显示结构映射注释">
+      <span class="mode-label">类比模式</span>
+      <span class="mode-state" id="modeState">ON</span>
+      <span class="dot" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ 01 今日 ============ -->
+  <section class="view" id="view-today">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="kicker">CET-4 / CET-6 · <span id="examDateText">2026.12.12</span> · <span id="daysLeft">—</span> DAYS</p>
+        <h1>词，拆开才记住；<br /><em>题，同构才会做。</em></h1>
+        <p class="lede">
+          一本《中国文化概况（英汉对照版）》，312 页，11 章——不是一堆要背的文化常识，
+          而是<b>一批高频词族</b>和<b>一组可迁移的翻译题模</b>。先把结构拆出来，再把它迁到下一道题。
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#vocab">拆一个词 <span class="arr">→</span></a>
+          <a class="btn ghost" href="#analogy">看类比怎么用 <span class="arr">↗</span></a>
+        </div>
+        <p class="ratio-line">
+          <b>词</b> : 词族 <span class="ratio-sep">::</span> <b>题</b> : 题模 <span class="ratio-sep">::</span> <b>错题</b> : 下一次模考
+        </p>
+      </div>
+
+      <aside class="hero-side">
+        <div class="card count-card">
+          <p class="mini-label">CET-4 / CET-6 · ADMISSION NO. 20261212</p>
+          <p class="big-num" id="daysLeftBig">—</p>
+          <p class="count-cap">天<br />距离 <b>2026.12.12</b><br />大学英语四/六级考试</p>
+          <div class="count-grid">
+            <div><b id="statMastered">0</b><span>已掌握词</span></div>
+            <div><b id="statReview">0</b><span>待复习</span></div>
+            <div><b id="statMock">0</b><span>模考次数</span></div>
+            <div><b id="statAcc">—</b><span>类比正确率</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="method-band">
+      <article>
+        <p class="num">01 / 拆</p>
+        <p class="m-title">administrative <span class="colon">:</span> <em>ad- + ministr + -ative</em></p>
+        <p class="m-body">先把词拆成能复现的块，而不是记字母顺序。</p>
+      </article>
+      <article>
+        <p class="num">02 / 找</p>
+        <p class="m-title">administer <span class="colon">:</span> administrative <span class="ratio-sep">::</span> <em>conserve : conservation</em></p>
+        <p class="m-body">找同构，不找同义词；结构相同，才能迁移。</p>
+      </article>
+      <article>
+        <p class="num">03 / 迁</p>
+        <p class="m-title">the <span class="blank">____</span> of Mount Tai <span class="ratio-sep">::</span> <em>the <span class="blank">____</span> of the Grand Canal</em></p>
+        <p class="m-body">同一道题模，换一个语境，答案才真正属于你。</p>
+      </article>
+      <article>
+        <p class="num">04 / 验</p>
+        <p class="m-title">错题 <span class="colon">:</span> 题模 <span class="ratio-sep">::</span> <em>下一次模考 : 分数</em></p>
+        <p class="m-body">模考不是判分，是检查哪一条结构还没迁过去。</p>
+      </article>
+    </div>
+
+    <p class="sec-label">TODAY'S STRUCTURE</p>
+    <div class="sec-head">
+      <h2>今日四件事</h2>
+      <span class="rule"></span>
+      <p>不必刷完。每天只推进一个结构。<br />进度只存本机 · 每周备份 <button class="reset-today" id="resetToday" type="button">重置今日</button></p>
+    </div>
+
+    <div class="card steps-card">
+      <ul class="steps" id="todaySteps"></ul>
+    </div>
+
+    <div class="today-grid">
+      <div class="card today-word" id="todayWord"></div>
+      <div class="card today-analogy" id="todayAnalogy"></div>
+    </div>
+
+    <div class="card traces">
+      <div class="traces-head">
+        <p class="mini-label">RECENT TRACES</p>
+        <h3>最近</h3>
+        <a class="link" href="#mock">全部记录 ↗</a>
+      </div>
+      <ul class="trace-list" id="traceList"></ul>
+    </div>
+  </section>
+
+  <!-- ============ 02 题模 ============ -->
+  <section class="view" id="view-models" hidden>
+    <div class="sec-head page-head">
+      <p class="sec-label">02 / QUESTION MODELS</p>
+      <h2>十种题模</h2>
+      <p class="sec-desc">
+        《中国文化概况》全书 11 章的双语对照，归纳下来只有十种句法结构在反复出现。
+        认结构，不背译文：同一个题模换一个章节，就是新的一题。
+      </p>
+      <p class="sec-desc">
+        下面这张<b>句模表</b>是词与句的接口：后缀决定词性，词性决定它在句子里坐哪个槽。
+        背词时先认槽，翻译时先认题模——两步走的是同一条结构。
+      </p>
+    </div>
+    <div class="card frames-card" id="framesCard"></div>
+    <div class="model-grid" id="modelGrid"></div>
+    <div class="card model-detail" id="modelDetail" hidden></div>
+  </section>
+
+  <!-- ============ 03 模考 ============ -->
+  <section class="view" id="view-mock" hidden>
+    <div class="sec-head page-head">
+      <p class="sec-label">03 / MOCK</p>
+      <h2>组卷模考</h2>
+      <p class="sec-desc">
+        每次从题模池里抽一套：翻译 1 题 + 词汇 5 题 + 辨词 4 题 + 类比 4 题，满分 30。
+        交卷后不做「分数诊断」，只做<b>题模诊断</b>——错在哪条结构。
+      </p>
+    </div>
+    <div class="mock-bar">
+      <button class="btn" id="startMock" type="button">生成一套卷 <span class="arr">→</span></button>
+      <span class="mock-hint" id="mockHint">每次随机抽题 · 换一套就是换一个语境</span>
+    </div>
+    <div id="mockArea"></div>
+    <div class="card mock-history" id="mockHistory"></div>
+  </section>
+
+  <!-- ============ 04 词汇 ============ -->
+  <section class="view" id="view-vocab" hidden>
+    <div class="sec-head page-head">
+        <p class="sec-label">04 / VOCABULARY</p>
+      <h2>5974 词，拆成块，再放进句子</h2>
+      <p class="sec-desc">
+        全库 <b>5974</b> 词：28 张《中国文化概况》精讲卡 + 5946 个考试词，四级覆盖 <b>4549</b> 词
+        （随浪四级词书 3719 + jinronga 四级顺序词库 4537，去重合并）、398 词带背单词365 的免费例句。
+        每张卡走同一条链：<b>拆词缀 → 定词性 → 给句模 → 放回例句</b>。可拆 2069 词，有例句 426 词，其余老实标整词，不编词源。
+      </p>
+
+      <p class="sec-desc kid-only">
+        小朋友视角：每个词都是一块积木。<b>小尾巴</b>（后缀）告诉你是哪一类，<b>它是什么</b>决定它站在句子哪一格；
+        把它放回句子里，就像把小积木放进小房子，位置对了才站得稳。
+      </p>
+    </div>
+
+    <a class="quiz-cta" href="quiz.html">
+      <span class="qc-k">NEW · 选择题</span>
+      <span class="qc-t">4549 个四级词，四个选项：看词选义 / 看义选词 / 例句填空</span>
+      <span class="qc-a">去刷题 <i>→</i></span>
+    </a>
+
+    <div class="vocab-bar">
+      <input id="vocabSearch" class="vocab-search" type="search" placeholder="搜词 / 搜中文释义，例如 construct、迁移、控制…" autocomplete="off" />
+      <div class="letter-row" id="vocabLetters"></div>
+    </div>
+    <div class="filter-row" id="vocabChips"></div>
+    <p class="vocab-count" id="vocabCount"></p>
+    <div class="vocab-grid" id="vocabGrid"></div>
+    <button class="btn ghost more-btn" id="vocabMore" type="button" hidden>加载更多</button>
+  </section>
+
+  <!-- ============ 05 辨词 ============ -->
+  <section class="view" id="view-confuse" hidden>
+    <div class="sec-head page-head">
+      <p class="sec-label">05 / CONFUSABLES</p>
+      <h2>辨词，辨的是结构</h2>
+      <p class="sec-desc">
+        形近词不是靠语感分，是靠<b>后缀指向</b>分：<span class="mono">-ic</span> 指属性，<span class="mono">-ical</span> 指关系，<span class="mono">-ous</span> 指性质。看清后缀，选项自动少一半。
+      </p>
+    </div>
+    <div class="confuse-list" id="confuseList"></div>
+  </section>
+
+  <!-- ============ 06 类比 ============ -->
+  <section class="view" id="view-analogy" hidden>
+    <div class="sec-head page-head">
+      <p class="sec-label">06 / ANALOGY</p>
+      <h2>类比训练</h2>
+      <p class="sec-desc">
+        A : B :: C : ? 只考一件事——你能不能把 <b>A→B 的结构关系</b> 搬到 C 上。
+        类比只生成假设，不提供证明；答案要回到真题与模考验证。
+      </p>
+    </div>
+    <div class="analogy-wrap">
+      <div class="card analogy-card" id="analogyCard"></div>
+      <aside class="analogy-side" id="analogySide"></aside>
+    </div>
+  </section>
+
+  <!-- ============ 07 章节 ============ -->
+  <section class="view" id="view-chapters" hidden>
+    <div class="sec-head page-head">
+      <p class="sec-label">07 / SOURCE</p>
+      <h2>十一章，就是十一个题库</h2>
+      <p class="sec-desc">
+        语料来自中国人民大学出版社《中国文化概况（英汉对照版）》（符存、王倩、张玲编著，2020）。
+        每章给出「文化内容 → 考试内容」的映射：一段可当翻译题的原文、一组必背专名、一条对应题模。
+      </p>
+    </div>
+    <div class="chapter-list" id="chapterList"></div>
+  </section>
+
+  <!-- ============ 08 教练 ============ -->
+  <section class="view" id="view-coach" hidden>
+    <div class="sec-head page-head">
+      <p class="sec-label">08 / COACH</p>
+      <h2>情境类比构词法教练</h2>
+      <p class="sec-desc">
+        按 <b>拆 → 联 → 演 → 测 → 复</b> 五步，给你生成一张记忆表：拆（旧词锚点 + 前缀/词根/后缀）、联（词族）、演（情境句）、
+        测（词根反推）、复（第 1 / 3 / 7 天复述）。只用词库里能验证的构词关系，不编词源；多义词只取四级常考义。
+      </p>
+    </div>
+
+    <div class="card coach-controls">
+      <div class="coach-row">
+        <span class="coach-label">情境主题</span>
+        <div class="chip-row" id="coachScenes"></div>
+      </div>
+      <div class="coach-row">
+        <span class="coach-label">上次的易忘词</span>
+        <input id="coachForgot" class="coach-input" type="text" placeholder="可选，逗号分隔，如 abandon, adapt, account" />
+      </div>
+      <div class="coach-row">
+        <span class="coach-label">我已会的旧词</span>
+        <input id="coachKnown" class="coach-input" type="text" placeholder="可选，用来当锚点，如 count, port, spect" />
+      </div>
+      <div class="coach-row">
+        <span class="coach-label">展开单词</span>
+        <input id="coachWord" class="coach-input" type="text" placeholder="输入任意一个词，单独按 拆-联-演-测-复 展开，如 review" />
+        <button class="btn ghost" id="coachWordGo" type="button">展开</button>
+      </div>
+      <div class="coach-row">
+        <span class="coach-label">合成方式</span>
+        <select id="coachMode" class="coach-select">
+          <option value="story" selected>故事链 · 记忆宫殿（按房间路线）</option>
+          <option value="scene">生活情景组合（动作/东西/评价）</option>
+          <option value="match">匹配度排序</option>
+        </select>
+        <span class="coach-hint">故事链把词钉在房间的固定位置，沿路线走一遍就复述一遍</span>
+      </div>
+      <div class="coach-row">
+        <span class="coach-label">词池</span>
+        <select id="coachPool" class="coach-select">
+          <option value="cet4" selected>四级词库 4549（约 4500）</option>
+          <option value="all">全库 5974</option>
+          <option value="struct">只挑可拆 2069</option>
+        </select>
+        <span class="coach-hint">按匹配度合成：易忘词 &gt; 同根 &gt; 生词本 &gt; 情境</span>
+      </div>
+      <div class="coach-row">
+        <span class="coach-label">本轮词数</span>
+        <select id="coachCount" class="coach-select">
+          <option value="5">5 个</option>
+          <option value="8" selected>8 个</option>
+          <option value="10">10 个</option>
+        </select>
+        <button class="btn" id="coachRun" type="button">生成记忆表 <span class="arr">→</span></button>
+        <span class="coach-hint" id="coachHint">默认校园 + 考试情境，10 词以内</span>
+      </div>
+    </div>
+
+    <p class="coach-coverage" id="coachCoverage"></p>
+    <div id="coachOut"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p class="brand-line">同构四六级</p>
+      <p class="foot-note">
+        把「中国文化概况」的双语语料，接成一条类比备考链。
+      </p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <p class="mini-label">SOURCE</p>
+        <a href="http://e.crup.cn/preview.html?bsno=51889" target="_blank" rel="noopener">中国文化概况（英汉对照版）↗</a>
+        <a href="https://tonggou-cet4.surge.sh/#confuse" target="_blank" rel="noopener">结构参照 · 同构四级 ↗</a>
+      </div>
+      <div>
+        <p class="mini-label">METHOD</p>
+        <span>结构映射（Gentner, 1983）</span>
+        <span>迁移失败（Gick &amp; Holyoak, 1980）</span>
+        <span>检索练习（Roediger &amp; Karpicke, 2006）</span>
+      </div>
+      <div>
+        <p class="mini-label">DATA</p>
+        <button class="linkbtn" id="exportData" type="button">备份导出</button>
+        <button class="linkbtn" id="importData" type="button">恢复导入</button>
+        <button class="linkbtn danger" id="clearData" type="button">清空本机进度</button>
+      </div>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 · 个人学习实验 · v1.0</span>
+    <span>题目为基于本书语料原创改编，非官方真题</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>

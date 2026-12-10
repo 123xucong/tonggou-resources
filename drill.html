@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>语法陪练台 · 四级 | 同构四六级</title>
+<meta name="description" content="四级语法陪练：一次一题，先答后反馈。三大从句、非谓语、虚拟语气、时态语态主谓一致、倒装强调，五模块循环。" />
+<meta name="theme-color" content="#f4f0e7" />
+<meta property="og:title" content="四级语法陪练台" />
+<meta property="og:description" content="一次只出 1 题，先出题不给答案，答后按判断依据→错在哪→同类句反馈。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://tonggou-map.surge.sh/drill.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f4f0e7'%3E%E7%BB%83%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="grammar.css" />
+<link rel="stylesheet" href="drill.css" />
+</head>
+<body class="drill-page">
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html#coach">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">语法陪练台 · 一次一题</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="index.html#vocab"><i>04</i>词汇</a>
+      <a href="index.html#confuse"><i>05</i>辨词</a>
+      <a href="index.html#analogy"><i>06</i>类比</a>
+      <a href="quiz.html"><i>09</i>刷题</a>
+      <a href="coach.html"><i>10</i>带练</a>
+      <a href="map.html"><i>11</i>图谱</a>
+      <a href="grammar.html"><i>12</i>语法</a>
+      <a href="drill.html" class="active" aria-current="page"><i>13</i>陪练</a>
+      <a href="reading.html"><i>14</i>阅读</a>
+      <a href="resources.html"><i>15</i>资源</a>
+      <a href="skills.html"><i>16</i>技巧</a>
+    </nav>
+    <a class="back-link" href="grammar.html">← 回到课程包</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="dr-hero">
+    <p class="kicker">CET-4 · 语法陪练 · 先答后反馈</p>
+    <h1>一次一题，<br /><em>先出题，不给答案。</em></h1>
+    <p class="lede">
+      五模块循环：<b>三大从句 → 非谓语 → 虚拟语气 → 时态语态主谓一致 → 倒装强调</b>。
+      你作答后，我按 <b>判断依据 → 你错在哪 → 同类场景句 → 下一题</b> 的节奏反馈。
+      也可以指定只练某一个模块。进度只存本机。
+    </p>
+  </section>
+
+  <section class="panel dr-console" id="drConsole">
+    <div class="panel-head">
+      <p class="sec-label">DRILL / 陪练台</p>
+      <h2 id="drTitle">选一个模块开始</h2>
+      <p>默认按五模块循环出题；点「指定模块」可只练一类。</p>
+    </div>
+
+    <div class="dr-modules" id="drModules" role="group" aria-label="模块选择"></div>
+
+    <div class="dr-stage" id="drStage" hidden>
+      <div class="dr-qtop">
+        <span class="dr-mod-tag" id="drModTag"></span>
+        <span class="dr-type-tag" id="drTypeTag"></span>
+        <span class="dr-count" id="drCount"></span>
+      </div>
+      <div class="dr-question" id="drQuestion"></div>
+      <div class="dr-options" id="drOptions"></div>
+      <div class="dr-free" id="drFree" hidden></div>
+      <div class="dr-feedback" id="drFeedback" hidden></div>
+      <div class="dr-actions" id="drActions"></div>
+    </div>
+  </section>
+
+  <section class="panel dr-stats">
+    <div class="panel-head"><p class="sec-label">STATS / 记录</p><h2>答题记录</h2></div>
+    <div class="dr-stat-strip">
+      <div><b id="stTotal">0</b><span>累计答题</span></div>
+      <div><b id="stRight">0</b><span>答对</span></div>
+      <div><b id="stAcc">—</b><span>正确率</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p class="brand-line">同构四六级</p>
+      <p class="foot-note">语法陪练台 · 题目为四级难度原创改编，非官方真题。</p>
+    </div>
+    <div class="foot-cols">
+      <div><span class="mini-label">陪练</span><a href="drill.html#drConsole">开始刷题</a><a href="grammar.html">语法课程包</a></div>
+      <div><span class="mini-label">更多</span><a href="quiz.html">刷题</a><a href="map.html">图谱</a></div>
+      <div><span class="mini-label">入口</span><a href="coach.html">带练台</a><a href="index.html">主站</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="drill.js"></script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>
