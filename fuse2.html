@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>融合台 v2 · 本站 + 词网工坊(8787) | 同构四六级</title>
+<meta name="description" content="把本站词网能力与本地词网工坊（127.0.0.1:8787）放进同一页：apply 词网、任意词、场景词群、试卷答题、工坊。本机访问效果最佳。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='45' font-size='22' text-anchor='middle' fill='%23f4f0e7'%3E%E8%9E%8D2%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.f2-hero{padding:clamp(20px,3vw,34px) 0 8px}
+.f2-hero h1{font-size:clamp(22px,3.2vw,34px); margin:6px 0 8px}
+.f2-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.f2-hero .lede{max-width:78ch; color:var(--ink-2); margin:0; font-size:13.5px}
+.f2-tabs{display:flex; gap:6px; flex-wrap:wrap; margin:12px 0 8px; position:sticky; top:0; z-index:5; background:var(--paper); padding:8px 0}
+.f2-t{border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:7px 13px; font-size:12.5px; cursor:pointer; color:var(--ink-2)}
+.f2-t.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.f2-frame{width:100%; height:76vh; min-height:540px; border:1px solid var(--line); border-radius:var(--r); background:#fff; box-shadow:var(--shadow)}
+.f2-hint{font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-top:6px}
+.f2-note{background:var(--paper-2); border-left:3px solid var(--jade); padding:8px 10px; font-size:12.8px; line-height:1.8; color:var(--ink); margin-top:10px; border-radius:2px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="hub.html"><span class="brand-mark">同构</span><span class="brand-sub">融合台 v2</span></a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="fuse.html"><i>43</i>融合台</a>
+      <a href="fuse2.html" class="active"><i>44</i>融合台 v2</a>
+      <a href="wordnet3.html"><i>39</i>卡片流</a>
+      <a href="hub.html"><i>00</i>总目录</a>
+    </nav>
+    <a class="back-link" href="hub.html">← 回到总目录</a>
+  </div>
+</header>
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 24px">
+  <section class="f2-hero">
+    <p class="kicker">本站能力 + 本地词网工坊（8787）· 一个页面</p>
+    <h1>两个词网系统，<br /><em>在同一页里切换着用。</em></h1>
+    <p class="lede">左标签是本站能力（apply 词网、任意词、场景词群、试卷、深度模式），最后一个是本地运行的「词网工坊」（http://127.0.0.1:8787/）。工坊跑在本机，所以用本机地址打开本页最稳。</p>
+    <div class="f2-tabs" id="f2Tabs"></div>
+    <p class="f2-note">提示：如果「词网工坊」标签空白，多半是工坊服务没开，先在 8787 端口把它启动；本站其它标签不受影响。</p>
+  </section>
+  <iframe class="f2-frame" id="f2Frame" src="wordnet3.html" title="能力面板"></iframe>
+  <p class="f2-hint" id="f2Hint">当前：本站 · apply 词网</p>
+</main>
+<footer class="foot"><div class="foot-in">
+  <div><p class="brand-line">同构四六级</p><p class="foot-note">融合台 v2 · 原创整理。</p></div>
+  <div class="foot-cols">
+    <div><span class="mini-label">本机</span><a href="http://127.0.0.1:8765/fuse2.html">8765 融合台</a><a href="http://127.0.0.1:8787/">8787 工坊</a></div>
+    <div><span class="mini-label">线上</span><a href="hub.html">总目录</a><a href="wordnet3.html">卡片流</a></div>
+  </div>
+</div></footer>
+<script>
+(function () {
+  "use strict";
+  var PANELS = [
+    { k: "apply", name: "本站 · apply 词网", src: "wordnet-word.html?w=apply", hint: "本站按词根/同缀/同场景生成的 apply 词网" },
+    { k: "net", name: "本站 · 卡片流", src: "wordnet3.html", hint: "14 个中心词卡片流（含 apply）" },
+    { k: "deep", name: "本站 · 深度模式", src: "deep.html", hint: "A 卡六槽 · 14 个中心词" },
+    { k: "scene", name: "本站 · 场景词群", src: "root4500b.html", hint: "work + 10 场景，4549 词全列" },
+    { k: "quiz", name: "本站 · 试卷答题", src: "quiz-papers.html", hint: "4588 题，判分含主谓宾" },
+    { k: "bg", name: "词网工坊 8787", src: "http://127.0.0.1:8787/", hint: "本地词网工坊（apply 词网 · 10 场景 × 12 线 · 219 一级节点）" }
+  ];
+  var cur = PANELS[0].k, frame = document.getElementById("f2Frame"), hint = document.getElementById("f2Hint");
+  document.getElementById("f2Tabs").innerHTML = PANELS.map(function (p) {
+    return '<button class="f2-t' + (p.k === cur ? " on" : "") + '" data-k="' + p.k + '">' + p.name + "</button>";
+  }).join("");
+  document.getElementById("f2Tabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".f2-t");
+    if (!b) return;
+    cur = b.getAttribute("data-k");
+    var p = PANELS.filter(function (x) { return x.k === cur; })[0];
+    frame.src = p.src;
+    hint.textContent = "当前：" + p.name + " —— " + p.hint;
+    document.querySelectorAll(".f2-t").forEach(function (x) { x.classList.toggle("on", x === b); });
+  });
+  hint.textContent = "当前：" + PANELS[0].name + " —— " + PANELS[0].hint;
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>
