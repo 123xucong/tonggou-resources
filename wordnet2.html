@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>自主词网 v2 · 八中心词总览 | 同构四六级</title>
+<meta name="description" content="8 个自主选定中心词的词网总览：场景数、节点数、去重、S/M/W 与 A/B/C 分层，一键进入详情。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='24' text-anchor='middle' fill='%23f4f0e7'%3Ev2%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.w2-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.w2-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.w2-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.w2-hero .lede{max-width:74ch; color:var(--ink-2); margin:0}
+.w2-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px; margin-top:14px}
+.w2-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px 16px}
+.w2-card h3{margin:0 0 4px; font-size:17px}
+.w2-card h3 small{font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:400; margin-left:8px}
+.w2-row{display:flex; justify-content:space-between; font-size:13px; padding:4px 0; border-top:1px dotted var(--line); color:var(--ink-2)}
+.w2-row b{color:var(--ink)}
+.w2-badge{font-family:var(--mono); font-size:10px; padding:1px 5px; border-radius:3px; background:var(--paper-2); color:var(--ink-2); margin-right:4px}
+.w2-scene{font-size:12.5px; color:var(--ink-2); margin-top:6px; line-height:1.8}
+.w2-link{display:inline-block; margin-top:10px; font-size:13px; color:var(--accent)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="wordnet.html"><span class="brand-mark">同构</span><span class="brand-sub">词网 v2</span></a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="wordnet.html"><i>33</i>自主词网</a>
+      <a href="wordnet2.html" class="active"><i>38</i>v2 总览</a>
+      <a href="wordnet-word.html"><i>35</i>任意词</a>
+      <a href="matrix.html"><i>37</i>根词矩阵</a>
+    </nav>
+    <a class="back-link" href="wordnet.html">← 回到自主词网</a>
+  </div>
+</header>
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="w2-hero">
+    <p class="kicker">新版本 · 8 个中心词 · 一页看全</p>
+    <h1>每个中心词一张网，<br /><em>总量一眼看全。</em></h1>
+    <p class="lede">八张词网（use / take / make / give / get / change / learn / help）的规模、强度分布与 A/B/C 分层；点卡片进详情。</p>
+    <div id="w2Sum" style="margin-top:10px;font-size:13px;color:var(--ink-2)">—</div>
+  </section>
+  <section class="w2-grid" id="w2Body"></section>
+</main>
+<footer class="foot"><div class="foot-in">
+  <div><p class="brand-line">同构四六级</p><p class="foot-note">词网 v2 · 原创整理。</p></div>
+  <div class="foot-cols">
+    <div><span class="mini-label">词</span><a href="all-words.html">词总表</a><a href="wordnet-full.html">4549 全量</a></div>
+    <div><span class="mini-label">法</span><a href="matrix.html">根词矩阵</a><a href="svo-types.html">全题型主谓宾</a></div>
+  </div>
+</div></footer>
+<script src="wordnet-data.js"></script>
+<script src="wordnet-take-data.js"></script>
+<script src="wordnet-make-data.js"></script>
+<script src="wordnet-give-data.js"></script>
+<script src="wordnet-get-data.js"></script>
+<script src="wordnet-change-data.js"></script>
+<script src="wordnet-learn-data.js"></script>
+<script src="wordnet-help-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var RAW = [
+    ["use", window.WN], ["take", window.WN2], ["make", window.WN3], ["give", window.WN4],
+    ["get", window.WN5], ["change", window.WN6], ["learn", window.WN7], ["help", window.WN8]
+  ];
+
+  function norm(N) {
+    if (!N) return null;
+    var rows = (N.rows || []).map(function (r) {
+      if (Array.isArray(r)) {
+        if (r.length >= 7 && typeof r[4] === "string" && r[4].length === 1 && "SMW".indexOf(r[4]) >= 0) {
+          return { scene: r[0], w: r[1], coll: r[3], strength: r[4], tier: r[5], cet: r[7] !== 0 };
+        }
+        return { scene: r[0], w: r[1], coll: r[3], tier: r[4], cet: r[6] !== 0 };
+      }
+      return r;
+    });
+    return { center: N.center || {}, scenes: N.scenes || [], rows: rows, hops: N.hops || [], supp: N.supp || [] };
+  }
+
+  var cards = [], totalRows = 0, totalUniq = {}, allA = 0, allB = 0, allC = 0;
+  RAW.forEach(function (pair) {
+    var name = pair[0], N = norm(pair[1]);
+    if (!N) return;
+    var rows = N.rows;
+    var uniq = {}, pool = [];
+    rows.concat(N.hops || []).concat(N.supp || []).forEach(function (r) { if (!uniq[r.w]) { uniq[r.w] = 1; pool.push(r); } });
+    var A = pool.filter(function (r) { return r.tier === "A" && r.cet; }).length;
+    var B = pool.filter(function (r) { return r.tier === "B"; }).length;
+    var C = pool.filter(function (r) { return r.tier === "C"; }).length;
+    var S = rows.filter(function (r) { return r.strength === "S"; }).length;
+    var M = rows.filter(function (r) { return r.strength === "M"; }).length;
+    var W = rows.filter(function (r) { return r.strength === "W"; }).length;
+    totalRows += rows.length; allA += A; allB += B; allC += C;
+    pool.forEach(function (r) { totalUniq[r.w] = 1; });
+
+    cards.push('<div class="w2-card"><h3>中心词 ' + esc(name) + ' <small>' + esc(N.center.zh || "") + "</small></h3>" +
+      '<div class="w2-row"><span>直接节点</span><b>' + rows.length + "</b></div>" +
+      '<div class="w2-row"><span>去重候选</span><b>' + pool.length + "</b></div>" +
+      '<div class="w2-row"><span>S / M / W</span><b>' + S + " / " + M + " / " + W + "</b></div>" +
+      '<div class="w2-row"><span>A / B / C</span><b>' + A + " / " + B + " / " + C + "</b></div>" +
+      '<div class="w2-row"><span>场景</span><b>' + N.scenes.length + "</b></div>" +
+      '<p class="w2-scene">' + N.scenes.slice(0, 4).map(function (s) { return esc(s.name); }).join(" · ") + " …</p>" +
+      '<a class="w2-link" href="wordnet.html#' + esc(name) + '">看详情 →</a></div>');
+  });
+
+  document.getElementById("w2Body").innerHTML = cards.join("");
+  document.getElementById("w2Sum").textContent =
+    "合计：" + cards.length + " 个中心词 ｜ 直接节点 " + totalRows + " ｜ 去重候选 " + Object.keys(totalUniq).length +
+    " ｜ A " + allA + " / B " + allB + " / C " + allC + "（单中心候选池目标约 2000，当前为各中心直接节点合计）";
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>
