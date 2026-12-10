@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>词网 v3 · 卡片流模式 | 同构四六级</title>
+<meta name="description" content="新模式：把中心词词网渲染成卡片流，可按 S/M/W、场景、关键词过滤，点卡片看搭配与层级。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='24' text-anchor='middle' fill='%23f4f0e7'%3Ev3%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.v3-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.v3-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.v3-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.v3-hero .lede{max-width:74ch; color:var(--ink-2); margin:0}
+.v3-tabs{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 6px}
+.v3-t{border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; color:var(--ink-2)}
+.v3-t.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.v3-tools{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; align-items:center}
+.v3-in{flex:1; min-width:200px; border:1px solid var(--line-2); border-radius:999px; padding:8px 14px; font-size:13px; background:var(--paper)}
+.v3-sel{border:1px solid var(--line-2); border-radius:999px; padding:8px 12px; font-size:12.5px; background:var(--paper); color:var(--ink)}
+.v3-bar{font-family:var(--mono); font-size:12px; color:var(--ink-2); border-bottom:1px solid var(--line); padding-bottom:8px}
+.v3-stream{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; margin-top:10px}
+.v3-card{border:1px solid var(--line); border-radius:10px; background:var(--card); padding:9px 11px; box-shadow:var(--shadow)}
+.v3-card b{font-family:var(--sans); font-size:15px; color:var(--ink)}
+.v3-card .coll{font-family:var(--serif); font-size:12.8px; color:var(--ink-2); margin-top:3px}
+.v3-card .meta{font-family:var(--mono); font-size:10px; color:var(--muted); margin-top:5px; display:flex; gap:6px; flex-wrap:wrap}
+.st{font-family:var(--mono); font-size:9.5px; padding:1px 5px; border-radius:3px}
+.st-S{background:#eef6f2;color:var(--jade)}
+.st-M{background:#f6f1e6;color:#8a6b1f}
+.st-W{background:var(--paper-2);color:var(--muted)}
+.lv{font-family:var(--mono); font-size:9.5px; padding:1px 5px; border-radius:3px; background:var(--paper-2); color:var(--ink-2)}
+.v3-more{display:block; margin:14px auto 0; border:1px solid var(--line-2); background:var(--paper); border-radius:var(--r); padding:9px 16px; font-size:13px; cursor:pointer}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="wordnet2.html"><span class="brand-mark">同构</span><span class="brand-sub">词网 v3 · 卡片流</span></a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="wordnet.html"><i>33</i>自主词网</a>
+      <a href="wordnet2.html"><i>38</i>v2 总览</a>
+      <a href="wordnet3.html" class="active"><i>39</i>v3 卡片流</a>
+      <a href="matrix.html"><i>37</i>根词矩阵</a>
+    </nav>
+    <a class="back-link" href="wordnet2.html">← 回到 v2 总览</a>
+  </div>
+</header>
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="v3-hero">
+    <p class="kicker">新模式 · 卡片流 · S/M/W 过滤</p>
+    <h1>不爬表格了，<br /><em>一张张刷词。</em></h1>
+    <p class="lede" id="v3Lede">—</p>
+    <div class="v3-tabs" id="v3Tabs"></div>
+    <div class="v3-tools">
+      <input class="v3-in" id="v3In" placeholder="搜词或搭配，如 work out" />
+      <select class="v3-sel" id="v3St"><option value="all">全部强度</option><option value="S">S 强关系</option><option value="M">M 中关系</option><option value="W">W 弱关系</option></select>
+      <select class="v3-sel" id="v3Scene"></select>
+    </div>
+    <div class="v3-bar" id="v3Bar">—</div>
+  </section>
+  <section class="v3-stream" id="v3Body"></section>
+  <button class="v3-more" id="v3More">看更多 →</button>
+</main>
+<footer class="foot"><div class="foot-in">
+  <div><p class="brand-line">同构四六级</p><p class="foot-note">词网 v3 · 原创整理。</p></div>
+  <div class="foot-cols">
+    <div><span class="mini-label">词</span><a href="wordnet2.html">v2 总览</a><a href="all-words.html">词总表</a></div>
+    <div><span class="mini-label">法</span><a href="matrix.html">根词矩阵</a><a href="wordnet-word.html">任意词</a></div>
+  </div>
+</div></footer>
+<script src="wordnet-data.js"></script>
+<script src="wordnet-take-data.js"></script>
+<script src="wordnet-make-data.js"></script>
+<script src="wordnet-give-data.js"></script>
+<script src="wordnet-get-data.js"></script>
+<script src="wordnet-change-data.js"></script>
+<script src="wordnet-learn-data.js"></script>
+<script src="wordnet-help-data.js"></script>
+<script src="wordnet-work-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var RAW = [["use", window.WN], ["take", window.WN2], ["make", window.WN3], ["give", window.WN4], ["get", window.WN5],
+             ["change", window.WN6], ["learn", window.WN7], ["help", window.WN8], ["work", window.WN9]];
+  var NET = {};
+  RAW.forEach(function (p) {
+    var N = p[1];
+    if (!N) return;
+    var rows = (N.rows || []).map(function (r) {
+      if (Array.isArray(r)) {
+        if (r.length >= 7 && typeof r[4] === "string" && r[4].length === 1 && "SMW".indexOf(r[4]) >= 0) {
+          return { scene: r[0], w: r[1], line: (N.lines || [])[r[2] - 1], coll: r[3], st: r[4], tier: r[5], cet: r[7] !== 0 };
+        }
+        return { scene: r[0], w: r[1], line: (N.lines || [])[r[2] - 1], coll: r[3], st: r[4], tier: r[4], cet: r[6] !== 0 };
+      }
+      return { scene: r.scene, w: r.w, line: r.line, coll: r.coll, st: r.tier === "A" ? "S" : r.tier === "B" ? "M" : "W", tier: r.tier, cet: r.cet };
+    });
+    NET[p[0]] = { center: N.center || {}, scenes: N.scenes || [], rows: rows };
+  });
+
+  var cur = Object.keys(NET)[0], kw = "", st = "all", sc = "all", shown = 0, PAGE = 48;
+  var body = document.getElementById("v3Body");
+
+  document.getElementById("v3Tabs").innerHTML = Object.keys(NET).map(function (k) {
+    return '<button class="v3-t' + (k === cur ? " on" : "") + '" data-k="' + k + '">中心词 ' + k + "</button>";
+  }).join("");
+
+  function scenesOf() {
+    var seen = [], arr = NET[cur].rows;
+    arr.forEach(function (r) { if (seen.indexOf(r.scene) < 0) seen.push(r.scene); });
+    return seen;
+  }
+  function refreshScenes() {
+    document.getElementById("v3Scene").innerHTML = '<option value="all">全部场景</option>' +
+      scenesOf().map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
+  }
+  function match(r) {
+    if (st !== "all" && r.st !== st) return false;
+    if (sc !== "all" && r.scene !== sc) return false;
+    if (!kw) return true;
+    return r.w.indexOf(kw) >= 0 || (r.coll || "").indexOf(kw) >= 0;
+  }
+  function card(r) {
+    return '<div class="v3-card"><b>' + esc(r.w) + '</b><div class="coll">' + esc(r.coll || "—") + "</div>" +
+      '<div class="meta"><span class="st st-' + r.st + '">' + r.st + '</span><span class="lv">' + r.tier + "</span><span>" + esc(r.scene) + "</span></div></div>";
+  }
+  function draw(reset) {
+    var arr = NET[cur].rows.filter(match);
+    if (reset) { body.innerHTML = ""; shown = 0; }
+    var slice = arr.slice(shown, shown + PAGE);
+    body.insertAdjacentHTML("beforeend", slice.map(card).join(""));
+    shown += slice.length;
+    document.getElementById("v3Bar").textContent = cur + "：" + arr.length + " 条 · 已显示 " + Math.min(shown, arr.length);
+    document.getElementById("v3More").style.display = shown < arr.length ? "block" : "none";
+    var N = NET[cur];
+    document.getElementById("v3Lede").textContent = "中心词：" + N.center.w + "（" + (N.center.pos || "") + " " + (N.center.zh || "") + "）。" + (N.center.why || "");
+  }
+
+  document.getElementById("v3Tabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".v3-t");
+    if (!b) return;
+    cur = b.getAttribute("data-k"); st = "all"; sc = "all"; kw = "";
+    document.getElementById("v3In").value = "";
+    document.getElementById("v3St").value = "all";
+    document.querySelectorAll(".v3-t").forEach(function (x) { x.classList.toggle("on", x === b); });
+    refreshScenes(); draw(true);
+  });
+  document.getElementById("v3In").addEventListener("input", function (e) { kw = e.target.value.trim().toLowerCase(); draw(true); });
+  document.getElementById("v3St").addEventListener("change", function (e) { st = e.target.value; draw(true); });
+  document.getElementById("v3Scene").addEventListener("change", function (e) { sc = e.target.value; draw(true); });
+  document.getElementById("v3More").addEventListener("click", function () { draw(false); });
+
+  refreshScenes(); draw(true);
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>
