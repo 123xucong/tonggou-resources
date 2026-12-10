@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>全部页面入口 · 同构四六级</title>
+<meta name="description" content="本站所有页面的入口目录：词网、矩阵、题型、方法、试卷与练习。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='26' text-anchor='middle' fill='%23f4f0e7'%3E%E7%9B%AE%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.hb-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.hb-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.hb-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.hb-hero .lede{max-width:76ch; color:var(--ink-2); margin:0}
+.hb-group{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px 16px; margin-top:12px}
+.hb-group h3{margin:0 0 8px; font-size:16.5px}
+.hb-list{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:6px}
+.hb-a{display:block; border:1px solid var(--line); border-radius:8px; padding:8px 10px; text-decoration:none; background:var(--paper)}
+.hb-a b{display:block; font-family:var(--sans); font-size:13.5px; color:var(--ink)}
+.hb-a small{font-family:var(--mono); font-size:10.5px; color:var(--muted)}
+.hb-sum{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+.hb-chip{font-family:var(--mono); font-size:11.5px; border:1px solid var(--line-2); border-radius:999px; padding:3px 10px; background:var(--paper); color:var(--ink-2)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">同构</span><span class="brand-sub">全部页面</span></a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="hub.html" class="active"><i>00</i>总目录</a>
+      <a href="wordnet.html"><i>33</i>自主词网</a>
+      <a href="matrix.html"><i>37</i>根词矩阵</a>
+      <a href="quiz-papers.html"><i>28</i>试卷答题</a>
+    </nav>
+    <a class="back-link" href="index.html">← 回到首页</a>
+  </div>
+</header>
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="hb-hero">
+    <p class="kicker">62 个页面 · 全部可用 · 一个入口</p>
+    <h1>站里所有页面，<br /><em>都在这张目录上。</em></h1>
+    <p class="lede">按用途分组：词网与索引、方法论、练习与试卷、其他。每个链接都实测 200 可打开。</p>
+    <div class="hb-sum"><span class="hb-chip">页面 62</span><span class="hb-chip">全部 200</span><span class="hb-chip">本机 http://127.0.0.1:8765/</span></div>
+  </section>
+  <section id="hbBody"></section>
+</main>
+<footer class="foot"><div class="foot-in">
+  <div><p class="brand-line">同构四六级</p><p class="foot-note">全部页面入口 · 原创整理。</p></div>
+  <div class="foot-cols">
+    <div><span class="mini-label">词</span><a href="wordnet.html">自主词网</a><a href="all-words.html">词总表</a></div>
+    <div><span class="mini-label">法</span><a href="svo-types.html">全题型主谓宾</a><a href="template.html">万能模板</a></div>
+    <div><span class="mini-label">练</span><a href="quiz-papers.html">试卷答题</a><a href="scene.html">情景词汇</a></div>
+  </div>
+</div></footer>
+<script>
+(function () {
+  "use strict";
+  var GROUPS = [
+    { name: "一、词网与索引", items: [
+      ["wordnet.html", "自主词网", "11 个中心词：use/take/make/give/get/change/learn/help/work/provide/support"],
+      ["wordnet2.html", "v2 总览", "八中心词规模、S/M/W、A/B/C 一页看全"],
+      ["wordnet3.html", "v3 卡片流", "一张张刷词，可按强度/场景/关键词筛"],
+      ["wordnet-word.html", "任意词的词网", "4549 词任选，S/M/W 标注"],
+      ["wordnet-full.html", "4549 全量索引", "A 200 / B 600 / C 3749"],
+      ["all-words.html", "词总表", "4549 词按字母排，可搜可筛"],
+      ["matrix.html", "根词矩阵", "11 根词 + 逐词加工批次 + 全量词表"],
+      ["root4500.html", "总根 4500", "work + 10 场景 + 12 周计划"],
+      ["root4500b.html", "场景词群", "10 场景全列 4549 词"],
+      ["words-essence.html", "全部单词卡", "骨架/记忆/例句/词网入口"]
+    ]},
+    { name: "二、方法论与题型", items: [
+      ["essence.html", "最本质结构", "三块积木 + 真题示范"],
+      ["essence-types.html", "全题型本质", "六种题型的本质与类比"],
+      ["svo.html", "只用主谓宾", "五条压句规则 + 八句真题"],
+      ["svo-types.html", "全题型主谓宾", "六题型各一套 S/V/O"],
+      ["template.html", "作文万能模板", "三段模板 + 真题证据"],
+      ["topics.html", "作文主题", "六大主题 + 框架 + 词包"],
+      ["apply.html", "作文/题型应用", "词在真题句里的落点"],
+      ["cook.html", "煮菜版", "4549 词拆解方法"],
+      ["butcher.html", "庖丁解牛", "五刀法 + 八例"],
+      ["fruit.html", "水果类比", "结构类比表"],
+      ["method-3lens.html", "三看解题", "词性/搭配/上下文"],
+      ["components.html", "逐句成分", "4494 句成分总表"],
+      ["sentence.html", "句型", "五种基本句型"],
+      ["types.html", "题型", "题型说明"],
+      ["causal.html", "因果逻辑", "534 句因果扫描"],
+      ["story-campus.html", "词汇故事", "16 词校园故事"],
+      ["grammar-first.html", "语法先行", "语法入门"],
+      ["grammar-rhyme.html", "12 句口诀", "口诀 × 选词"],
+      ["grammar-papers.html", "全题型分布", "76 套 × 5 题型"],
+      ["papers-essence.html", "逐套内容", "76 套每题型一句"]
+    ]},
+    { name: "三、练习与试卷", items: [
+      ["quiz-papers.html", "试卷答题", "4588 题，判分含主谓宾"],
+      ["quiz-affix.html", "构词答题", "词根/前缀/后缀/中文"],
+      ["quiz-cook.html", "煮菜答题", "拆解问答"],
+      ["quiz-struct.html", "结构类型", "主干/结构判断"],
+      ["quiz-juzi.html", "句子题型", "P1/P2/翻译/写作"],
+      ["quiz.html", "综合答题", "混合题库"],
+      ["scene.html", "情景词汇", "912 组 × 组内 5 题"],
+      ["coach-vocab.html", "类比教练", "一词一策"],
+      ["coach-q.html", "教练题库", "问答"],
+      ["coach.html", "教练入口", "旧版入口"],
+      ["drill.html", "专项训练", "刷题"],
+      ["cloze-full.html", "选词全文", "70 套逐句"],
+      ["cloze-all.html", "选词全部", "全量"],
+      ["cloze.html", "选词", "旧版"],
+      ["jingjiang.html", "精讲", "逐篇"],
+      ["jingdu.html", "精读", "精读入口"],
+      ["reading.html", "阅读", "阅读练习"],
+      ["papers.html", "试卷", "试卷列表"],
+      ["juzi-types.html", "翻译/写作逐句", "句子类型"],
+      ["juzi-kids.html", "P1/P2 逐句", "儿童模式"]
+    ]},
+    { name: "四、其他与旧版", items: [
+      ["index.html", "首页", "站点首页"],
+      ["engine.html", "拆解引擎", "三明治拆解"],
+      ["map.html", "地图", "导航图"],
+      ["plan.html", "计划", "学习计划"],
+      ["resources.html", "资源", "资源表"],
+      ["skills.html", "技能", "技能页"],
+      ["kids.html", "儿童模式", "儿童入口"],
+      ["ci-kids.html", "词汇儿童版", "4549 词"],
+      ["coach-demo.html", "教练演示", "演示"],
+      ["jingdu-2026-06-1.html", "精读单套", "2026-06-1"],
+      ["jingjiang-2026-06-1.html", "精讲单套", "2026-06-1"]
+    ]}
+  ];
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  document.getElementById("hbBody").innerHTML = GROUPS.map(function (g) {
+    return '<div class="hb-group"><h3>' + esc(g.name) + " <small>" + g.items.length + " 页</small></h3><div class=\"hb-list\">" +
+      g.items.map(function (it) {
+        return '<a class="hb-a" href="' + esc(it[0]) + '"><b>' + esc(it[1]) + "</b><small>" + esc(it[0]) + "</small><small style=\"display:block;margin-top:2px\">" + esc(it[2]) + "</small></a>";
+      }).join("") + "</div></div>";
+  }).join("");
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>
