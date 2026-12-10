@@ -83,12 +83,14 @@
 <script src="wordnet-work-data.js"></script>
 <script src="wordnet-provide-data.js"></script>
 <script src="wordnet-support-data.js"></script>
+<script src="wordnet-improve-data.js"></script>
+<script src="wordnet-develop-data.js"></script>
 <script>
 (function () {
   "use strict";
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
   var RAW = [["use", window.WN], ["take", window.WN2], ["make", window.WN3], ["give", window.WN4], ["get", window.WN5],
-             ["change", window.WN6], ["learn", window.WN7], ["help", window.WN8], ["work", window.WN9], ["provide", window.WN10], ["support", window.WN11]];
+             ["change", window.WN6], ["learn", window.WN7], ["help", window.WN8], ["work", window.WN9], ["provide", window.WN10], ["support", window.WN11], ["improve", window.WN12], ["develop", window.WN13]];
   var NET = {};
   RAW.forEach(function (p) {
     var N = p[1];
