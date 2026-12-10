@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>鍥涚骇楂橀璇嶈嚜涓昏瘝缃?路 use / take | 鍚屾瀯鍥涘叚绾?/title>
-<meta name="description" content="鑷富閫夊畾涓績璇嶏紙use銆乼ake锛夛紝10 涓洓绾у満鏅?脳 12 鏉℃墿灞曠嚎 脳 浜岃烦锛岀敓鎴愬€欓€夎瘝缃戝苟鍒嗗眰 A/B/C銆? />
+<title>四级高频词自主词网 · use / take / make / give / get / change / learn</title>
+<meta name="description" content="自主选定中心词，10 个四级场景 × 12 条扩展线 × 二跳，生成候选词网并分层 A/B/C。" />
 <meta name="theme-color" content="#f4f0e7" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='26' text-anchor='middle' fill='%23f4f0e7'%3E%E7%BD%91%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="styles.css" />
@@ -19,9 +19,8 @@
 .wn-card h3{margin:0 0 6px; font-size:17px}
 .wn-card h3 small{font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:400; margin-left:8px}
 .wn-line{display:flex; gap:6px; flex-wrap:wrap; margin:8px 0}
-.wn-chip{font-family:var(--mono); font-size:11px; border:1px solid var(--line-2); border-radius:999px; padding:3px 9px; background:var(--paper); color:var(--ink-2)}
-.wn-chip.on{background:var(--ink); color:var(--paper); border-color:var(--ink); cursor:pointer}
-.wn-chip{cursor:pointer}
+.wn-chip{font-family:var(--mono); font-size:11.5px; border:1px solid var(--line-2); border-radius:999px; padding:3px 10px; background:var(--paper); color:var(--ink-2); cursor:pointer}
+.wn-chip.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
 .wn-row{display:flex; gap:10px; padding:5px 0; border-top:1px dotted var(--line); font-size:13.5px; line-height:1.8}
 .wn-row .k{flex:0 0 78px; font-family:var(--mono); font-size:10.5px; color:var(--accent); padding-top:3px}
 .wn-row .v{color:var(--ink-2)}
@@ -39,30 +38,29 @@ table.wn-t td.w{font-family:var(--sans); color:var(--ink); font-weight:600}
 </head>
 <body>
 
-<a class="skip" href="#main">璺冲埌姝ｆ枃</a>
+<a class="skip" href="#main">跳到正文</a>
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="words-essence.html">
-      <span class="brand-mark">鍚屾瀯</span>
-      <span class="brand-sub">鑷富璇嶇綉 路 use / take</span>
+    <a class="brand" href="matrix.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">自主词网</span>
     </a>
-    <nav class="tabs" aria-label="涓诲鑸?>
-      <a href="words-essence.html"><i>28</i>鍏ㄩ儴鍗曡瘝</a>
-      <a href="wordnet.html" class="active"><i>33</i>鑷富璇嶇綉</a>
-      <a href="wordnet-full.html"><i>34</i>4549 鍏ㄩ噺</a>
-      <a href="wordnet-word.html"><i>35</i>浠绘剰璇?/a>
-      <a href="svo-types.html"><i>32</i>鍏ㄩ鍨?/a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="matrix.html"><i>37</i>根词矩阵</a>
+      <a href="wordnet.html" class="active"><i>33</i>自主词网</a>
+      <a href="wordnet-word.html"><i>35</i>任意词</a>
+      <a href="all-words.html"><i>36</i>词总表</a>
     </nav>
-    <a class="back-link" href="words-essence.html">鈫?鍥炲埌鍏ㄩ儴鍗曡瘝</a>
+    <a class="back-link" href="matrix.html">← 回到根词矩阵</a>
   </div>
 </header>
 
 <main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
   <section class="wn-hero">
-    <p class="kicker">闃舵 0鈥? 路 涓績璇嶈嚜涓婚€?路 10 鍦烘櫙 脳 12 绾?/p>
-    <h1>涓嶉棶浣犺儗浠€涔堬紝<br /><em>鎴戣嚜宸遍€夎瘝銆佽嚜宸辩粐缃戙€?/em></h1>
-    <p class="lede" id="wnLede">鈥?/p>
+    <p class="kicker">中心词自主选 · 10 场景 × 12 线 × S/M/W</p>
+    <h1>不问你背什么，<br /><em>我自己选词、自己织网。</em></h1>
+    <p class="lede" id="wnLede">—</p>
     <div class="wn-line" id="wnCenters"></div>
   </section>
   <section id="wnBody"></section>
@@ -70,11 +68,11 @@ table.wn-t td.w{font-family:var(--sans); color:var(--ink); font-weight:600}
 
 <footer class="foot">
   <div class="foot-in">
-    <div><p class="brand-line">鍚屾瀯鍥涘叚绾?/p><p class="foot-note">鑷富璇嶇綉 路 鍘熷垱鏁寸悊銆?/p></div>
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">自主词网 · 原创整理。</p></div>
     <div class="foot-cols">
-      <div><span class="mini-label">璇?/span><a href="words-essence.html">鍏ㄩ儴鍗曡瘝</a><a href="wordnet-full.html">4549 鍏ㄩ噺</a></div>
-      <div><span class="mini-label">娉?/span><a href="svo-types.html">鍏ㄩ鍨嬩富璋撳</a><a href="essence-types.html">鍏ㄩ鍨嬫湰璐?/a></div>
-      <div><span class="mini-label">鍐?/span><a href="template.html">涓囪兘妯℃澘</a><a href="topics.html">浣滄枃涓婚</a></div>
+      <div><span class="mini-label">词</span><a href="all-words.html">词总表</a><a href="wordnet-full.html">4549 全量</a></div>
+      <div><span class="mini-label">法</span><a href="svo-types.html">全题型主谓宾</a><a href="template.html">万能模板</a></div>
+      <div><span class="mini-label">练</span><a href="quiz-papers.html">试卷答题</a><a href="wordnet-word.html">任意词</a></div>
     </div>
   </div>
 </footer>
@@ -92,143 +90,96 @@ table.wn-t td.w{font-family:var(--sans); color:var(--ink); font-weight:600}
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
   var body = document.getElementById("wnBody");
 
-  function normalize(N) {
+  function norm(N) {
     if (!N) return null;
     var rows = (N.rows || []).map(function (r) {
       if (Array.isArray(r)) {
-        if (r.length >= 7) return { scene: r[0], w: r[1], idx: r[2], line: N.lines[r[2] - 1], coll: r[3], strength: r[4], tier: r[5], hop: r[6], cet: r[7] !== 0 };
-        return { scene: r[0], w: r[1], idx: r[2], line: N.lines[r[2] - 1], coll: r[3], tier: r[4], hop: r[5], cet: r[6] !== 0 };
+        if (r.length >= 7 && typeof r[4] === "string" && r[4].length === 1 && "SMW".indexOf(r[4]) >= 0) {
+          return { scene: r[0], w: r[1], line: N.lines[r[2] - 1], coll: r[3], strength: r[4], tier: r[5], hop: r[6], cet: r[7] !== 0 };
+        }
+        return { scene: r[0], w: r[1], line: N.lines[r[2] - 1], coll: r[3], tier: r[4], hop: r[5], cet: r[6] !== 0 };
       }
       return r;
     });
     var hops = (N.hops || []).map(function (h) {
-      if (Array.isArray(h)) return { from: h[0], w: h[1], idx: h[2], line: N.lines[h[2] - 1], coll: h[3], tier: h[4], cet: h[5] !== 0 };
+      if (Array.isArray(h)) return { from: h[0], w: h[1], line: N.lines[h[2] - 1], coll: h[3], tier: h[4], hop: 2, cet: h[5] !== 0 };
       return h;
     });
-    return { center: N.center || {}, lines: N.lines || [], scenes: N.scenes || [], rows: rows, hops: hops, supp: N.supp || [], poolSize: N.poolSize || 0 };
+    return { center: N.center || {}, lines: N.lines || [], scenes: N.scenes || [], rows: rows, hops: hops, supp: N.supp || [] };
   }
 
-  var NET = { use: normalize(window.WN), take: normalize(window.WN2), make: normalize(window.WN3), give: normalize(window.WN4), get: normalize(window.WN5), change: normalize(window.WN6), learn: normalize(window.WN7) };
-  var cur = "use";
+  var RAW = { use: window.WN, take: window.WN2, make: window.WN3, give: window.WN4, get: window.WN5, change: window.WN6, learn: window.WN7 };
+  var NET = {};
+  Object.keys(RAW).forEach(function (k) { var n = norm(RAW[k]); if (n) NET[k] = n; });
+  var cur = Object.keys(NET)[0];
+
+  function tableRow(r) {
+    var st = r.strength ? '<span class="tier ' + (r.strength === "S" ? "A" : r.strength === "M" ? "B" : "C") + '">' + r.strength + "</span>" : "—";
+    return "<tr><td class=\"w\">" + esc(r.w) + "</td><td>" + esc(r.coll) + "</td><td>" + esc(r.line || "") + "</td><td>" + st +
+      '</td><td><span class="tier ' + r.tier + '">' + r.tier + "</span></td><td>" + r.hop + "</td><td>" + (r.cet ? "✓" : "拓展") + "</td></tr>";
+  }
 
   function render(name) {
     var N = NET[name];
     if (!N) return;
     var rows = N.rows;
-    var allRows = rows.concat(N.hops || []).concat(N.supp || []);
-    var wmap = {};
-    allRows.forEach(function (r) { if (!wmap[r.w]) wmap[r.w] = r; });
-    var pool = Object.keys(wmap).map(function (k) { return wmap[k]; });
-    var poolA = pool.filter(function (r) { return r.tier === "A" && r.cet; });
-    var poolB = pool.filter(function (r) { return r.tier === "B"; });
-    var poolC = pool.filter(function (r) { return r.tier === "C"; });
-    var uniq = new Set(rows.map(function (r) { return r.w; }));
+    var uniq = {}, pool = [];
+    rows.concat(N.hops || []).concat(N.supp || []).forEach(function (r) { if (!uniq[r.w]) { uniq[r.w] = 1; pool.push(r); } });
+    var A = pool.filter(function (r) { return r.tier === "A" && r.cet; });
+    var B = pool.filter(function (r) { return r.tier === "B"; });
+    var C = pool.filter(function (r) { return r.tier === "C"; });
 
     document.getElementById("wnLede").textContent =
-      "涓績璇嶏細" + N.center.w + "锛? + (N.center.pos || "") + " " + (N.center.zh || "") + "锛夈€? + (N.center.why || "") + " " + (N.center.scale || "");
+      "中心词：" + N.center.w + "（" + (N.center.pos || "") + " " + (N.center.zh || "") + "）。" + (N.center.why || "") + " " + (N.center.scale || "");
 
-    var stat = '<div class="wn-sum">' +
-      '<span class="wn-chip">鐩存帴鑺傜偣 ' + rows.length + "</span>" +
-      '<span class="wn-chip">鍘婚噸鍚?' + uniq.size + "</span>" +
-      '<span class="wn-chip">A ' + rows.filter(function (r) { return r.tier === "A"; }).length +
-      " 锛?B " + rows.filter(function (r) { return r.tier === "B"; }).length +
-      " 锛?C " + rows.filter(function (r) { return r.tier === "C"; }).length + "</span>" +
-      '<span class="wn-chip">鍥涚骇鍐?' + rows.filter(function (r) { return r.cet; }).length + "</span></div>";
-
-    var scenHTML = N.scenes.map(function (sc) {
+    var scenes = N.scenes.map(function (sc) {
       var rs = rows.filter(function (r) { return r.scene === sc.name; });
-      var trs = rs.map(function (r) {
-        var st = r.strength ? '<span class="tier ' + (r.strength === "S" ? "A" : r.strength === "M" ? "B" : "C") + '">' + r.strength + "</span>" : "鈥?;
-        return "<tr><td class=\"w\">" + esc(r.w) + "</td><td>" + esc(r.coll) + "</td><td>" + esc(r.line) +
-          "</td><td>" + st + '</td><td><span class="tier ' + r.tier + '">' + r.tier + "</span></td><td>" + r.hop +
-          "</td><td>" + (r.cet ? "鉁? : "鎷撳睍") + "</td></tr>";
-      }).join("");
-      return '<div class="wn-card"><h3>' + esc(sc.name) + ' <small>' + rs.length + " 鑺傜偣</small></h3>" +
-        '<div class="wn-row" style="border:0"><span class="k">鏍稿績闂</span><span class="v">' + esc(sc.q) + "</span></div>" +
-        '<div class="wn-row"><span class="k">杈撳嚭浠诲姟</span><span class="v">' + esc(sc.task) + "</span></div>" +
-        '<table class="wn-t"><thead><tr><th>鑺傜偣璇?璇嶅潡</th><th>楂橀鎼厤</th><th>鍏崇郴绾?/th><th>寮哄害</th><th>灞傜骇</th><th>璺虫暟</th><th>鍥涚骇鍐?/th></tr></thead><tbody>' +
-        trs + "</tbody></table></div>";
+      return '<div class="wn-card"><h3>' + esc(sc.name) + ' <small>' + rs.length + " 节点</small></h3>" +
+        '<div class="wn-row" style="border:0"><span class="k">核心问题</span><span class="v">' + esc(sc.q) + "</span></div>" +
+        '<div class="wn-row"><span class="k">输出任务</span><span class="v">' + esc(sc.task) + "</span></div>" +
+        '<table class="wn-t"><thead><tr><th>节点词/词块</th><th>高频搭配</th><th>关系线</th><th>强度</th><th>层级</th><th>跳数</th><th>四级内</th></tr></thead><tbody>' +
+        rs.map(tableRow).join("") + "</tbody></table></div>";
     }).join("");
 
-    body.innerHTML =
-      '<div class="wn-card"><h3>闃舵 0 路 鑷富閫夊畾涓績璇?/h3>' +
-      '<div class="wn-row" style="border:0"><span class="k">涓績璇?/span><span class="v"><b>' + esc(N.center.w) + "</b>锛? + esc(N.center.pos) + " " + esc(N.center.zh) + "锛?/span></div>" +
-      '<div class="wn-row"><span class="k">閫夎瘝鐞嗙敱</span><span class="v">' + esc(N.center.why) + "</span></div>" +
-      '<div class="wn-row"><span class="k">瑙勬ā棰勪及</span><span class="v">' + esc(N.center.scale) + "</span></div>" +
-      '<div class="wn-row"><span class="k">12 鏉＄嚎</span><span class="v">' + N.lines.map(function (l, i) { return (i + 1) + " " + esc(l); }).join(" 锝?") + "</span></div>" +
-      '<div class="wn-row"><span class="k">瑕嗙洊绛栫暐</span><span class="v">A 灞傚彧鏀跺洓绾?4500 鍐咃紱瓒呯翰璇嶆爣鈥滄嫇灞曗€濓紝涓嶈繘 A 灞備富浣撱€?/span></div>' + stat + "</div>" +
-      '<div class="wn-card"><h3>闃舵 1 路 10 涓洓绾у満鏅?/h3>' +
-      N.scenes.map(function (s, i) { return '<div class="wn-row"><span class="k">' + (i + 1) + " " + esc(s.name) + '</span><span class="v">' + esc(s.q) + "銆€鈫?" + esc(s.task) + "</span></div>"; }).join("") + "</div>" +
-      '<div class="wn-card"><h3>闃舵 2 路 姣忎釜鍦烘櫙鐨勭洿鎺ヨ妭鐐?<small>绾?20 涓?鍦烘櫙</small></h3>' +
-      '<p style="font-size:13px;color:var(--ink-2)">琛ㄥ垪锛氳妭鐐硅瘝/璇嶅潡銆侀珮棰戞惌閰嶃€佸叧绯荤嚎銆佸缓璁眰绾с€佽烦鏁般€佹槸鍚﹀洓绾?4500 鍐呫€?/p></div>' +
-      scenHTML +
-      (N.hops.length ? '<div class="wn-card"><h3>闃舵 3 路 浜岀骇璺?<small>' + N.hops.length + " 鏉?/small></h3>" +
-        '<table class="wn-t"><thead><tr><th>涓€绾ц妭鐐?/th><th>浜岃烦璇?璇嶅潡</th><th>鍏崇郴绾?/th><th>楂橀鎼厤</th><th>灞傜骇</th><th>璺虫暟</th><th>鍥涚骇鍐?/th></tr></thead><tbody>' +
-        N.hops.map(function (h) {
-          return "<tr><td class=\"w\">" + esc(h.from) + "</td><td class=\"w\">" + esc(h.w) + "</td><td>" + esc(h.line) +
-            "</td><td>" + esc(h.coll) + '</td><td><span class="tier ' + h.tier + '">' + h.tier + "</span></td><td>2</td><td>" +
-            (h.cet ? "鉁? : "鎷撳睍") + "</td></tr>";
-        }).join("") + "</tbody></table></div>"
-        : '<div class="wn-card"><h3>闃舵 3 路 浜岀骇璺?/h3><p style="font-size:13px;color:var(--ink-2)">鏈腑蹇冭瘝鐨勪簩璺冲湪涓嬩竴鎵瑰睍寮€锛堟湰椤靛厛缁欑洿鎺ヨ妭鐐逛笌鍒嗗眰锛夈€?/p></div>') +
-      (N.supp.length ? '<div class="wn-card"><h3>闃舵 4 路 琛ョ綉鍊欓€?<small>' + N.supp.length + " 鏉?/small></h3>" +
-        '<table class="wn-t"><thead><tr><th>鍦烘櫙</th><th>琛ョ綉璇?/th><th>鍏崇郴绾?/th><th>楂橀鎼厤</th><th>灞傜骇</th><th>鍥涚骇鍐?/th></tr></thead><tbody>' +
-        N.supp.map(function (s) {
-          return "<tr><td>" + esc(s.scene) + "</td><td class=\"w\">" + esc(s.w) + "</td><td>" + esc(s.line) +
-            "</td><td>" + esc(s.coll) + '</td><td><span class="tier ' + s.tier + '">' + s.tier + "</span></td><td>" +
-            (s.cet ? "鉁? : "鎷撳睍") + "</td></tr>";
-        }).join("") + "</tbody></table></div>"
-        : '<div class="wn-card"><h3>闃舵 4 路 琛ョ綉鍊欓€?/h3><p style="font-size:13px;color:var(--ink-2)">鏈腑蹇冭瘝鐨勮ˉ缃戝湪涓嬩竴鎵瑰睍寮€銆?/p></div>') +
-      '<div class="wn-card"><h3>闃舵 5 路 鍒嗗眰锛圓/B/C锛?<small>鍊欓€夋睜 ' + pool.length + " 璇?/small></h3>" +
-      '<p style="font-size:13px;color:var(--ink-2)">鐩爣 A鈮?00 / B鈮?00 / C鈮?200锛涘€欓€変笉瓒?2000 鏃跺瀹炴爣缂哄彛锛屼笉纭噾銆?/p>' +
-      '<div class="wn-sum"><span class="wn-chip">A ' + poolA.length + "</span><span class=\"wn-chip\">B " + poolB.length +
-      '</span><span class="wn-chip">C ' + poolC.length + "</span></div>" +
-      '<h3 style="margin-top:10px">A 灞傛繁搴﹀崱绱㈠紩 <small>' + poolA.length + "</small></h3>" +
-      '<table class="wn-t"><thead><tr><th>璇?/th><th>楂橀鎼厤</th><th>鍏崇郴绾?/th><th>鍥涚骇鍐?/th></tr></thead><tbody>' +
-      poolA.slice(0, 120).map(function (r) {
-        return "<tr><td class=\"w\">" + esc(r.w) + "</td><td>" + esc(r.coll) + "</td><td>" + esc(r.line) +
-          "</td><td>" + (r.cet ? "鉁? : "鎷撳睍") + "</td></tr>";
-      }).join("") + "</tbody></table>" +
-      '<h3 style="margin-top:10px">B 灞傝璇荤储寮?<small>' + poolB.length + "</small></h3><p style=\"font-size:13px;color:var(--ink-2)\">" +
-      poolB.slice(0, 80).map(function (r) { return esc(r.w) + "锛? + esc(r.coll) + "锛?; }).join(" 路 ") + " 鈥?/p>" +
-      '<h3 style="margin-top:10px">C 灞傜储寮?<small>' + poolC.length + "</small></h3><p style=\"font-size:13px;color:var(--ink-2)\">" +
-      poolC.slice(0, 80).map(function (r) { return esc(r.w) + "锛? + esc(r.line) + "锛?; }).join(" 路 ") + " 鈥?/p></div>" +
-      '<div class="wn-card"><h3>闃舵 6 路 7 澶╂墽琛岃鍒?/h3>' +
-      '<table class="wn-t"><thead><tr><th>澶?/th><th>鏂拌瘝</th><th>澶嶄範</th><th>A/B/C 澶勭悊</th><th>杈撳嚭浠诲姟</th></tr></thead><tbody>' +
-      [["D1", "A 20 + B 30", "鈥?, "A 寤哄崱銆丅 璁よ銆丆 鍙繃鐪?, "鍐?3 鍙ヤ富璋撳"],
-       ["D2", "A 20 + B 30", "D1锛? 澶╋級", "A 榛樺啓鎼厤銆丅 閫変箟銆丆 鎵", "鍙ｈ 1 鍒嗛挓"],
-       ["D3", "A 20 + B 30", "D1+D2", "A 閫犲彞銆丅 鎼厤濉┖銆丆 褰掔被", "100 璇嶇煭鏂?],
-       ["D4", "A 20 + B 30", "D1锛? 澶╋級", "A 鏄撴贩瀵规瘮銆丅 蹇€熻璇?, "缈昏瘧 1 娈?],
-       ["D5", "A 20 + B 30", "D2锛? 澶╋級+D3", "A 澶嶄範鍗°€丅 鍐嶈璇汇€丆 鍙壂", "瀵规瘮濉┖鍗?],
-       ["D6", "A 20 + B 30", "D1锛? 澶╋級", "A 涓诲姩杈撳嚭銆丅 娣峰悎娴?, "褰曢煶 1 鍒嗛挓"],
-       ["D7", "鈥?, "鍏ㄥ懆鍥炴粴", "A 鎶芥煡 50銆丅 鎶芥煡 100銆丆 鎶芥煡 200", "鍛ㄦ祴 + 琛ユ紡"]].map(function (d) {
-        return "<tr><td>" + d[0] + "</td><td>" + d[1] + "</td><td>" + d[2] + "</td><td>" + d[3] + "</td><td>" + d[4] + "</td></tr>";
-      }).join("") + "</tbody></table>" +
-      '<p style="font-size:12.5px;color:var(--ink-2);margin-top:6px">澶嶄範闂撮殧 1/3/7/15/30/60 澶╋紱娆℃棩鍥炲繂鐜?&lt;85% 鍒欐鏃ユ柊璇嶅噺鍗婏紱澶嶄範瀹屾垚鐜?&lt;90% 鍏堟竻绉帇涓嶅姞鏂拌瘝銆?/p></div>' +
-      '<div class="wn-card"><h3>闃舵 7 路 姣忓懆妯℃澘</h3>' +
-      '<table class="wn-t"><thead><tr><th>璇?/th><th>鎼厤</th><th>鍚?鍙嶄箟</th><th>鎴戠殑鍙?/th></tr></thead><tbody>' +
-      [["take", "take part in", "join / attend", "______"],
-       ["take", "take measures", "take action / take steps", "______"],
-       ["take", "take care of", "look after", "______"],
-       ["take", "take over", "replace", "______"]].map(function (r) {
-        return "<tr><td class=\"w\">" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>";
-      }).join("") + "</tbody></table>" +
-      '<p style="font-size:12.5px;color:var(--ink-2);margin-top:6px">涓夌杈撳嚭锛?00 璇嶇煭鏂囷紙10 涓?A 灞傝瘝锛夈€? 鍒嗛挓褰曢煶锛? 涓惌閰嶏級銆佸姣斿～绌哄崱锛堟槗娣?5 缁勶級銆?/p></div>';
+    var hopHTML = N.hops.length ? '<div class="wn-card"><h3>阶段 3 · 二级跳 <small>' + N.hops.length + " 条</small></h3>" +
+      '<table class="wn-t"><thead><tr><th>一级节点</th><th>二跳词/词块</th><th>关系线</th><th>强度</th><th>层级</th><th>跳数</th><th>四级内</th></tr></thead><tbody>' +
+      N.hops.map(function (h) {
+        return "<tr><td class=\"w\">" + esc(h.from) + "</td><td class=\"w\">" + esc(h.w) + "</td><td>" + esc(h.line) +
+          "</td><td>—</td><td><span class=\"tier " + h.tier + "\">" + h.tier + "</span></td><td>2</td><td>" + (h.cet ? "✓" : "拓展") + "</td></tr>";
+      }).join("") + "</tbody></table></div>" : "";
+
+    body.innerHTML = '<div class="wn-card"><h3>阶段 0 · 中心词 ' + esc(N.center.w) + "</h3>" +
+      '<div class="wn-row" style="border:0"><span class="k">选词理由</span><span class="v">' + esc(N.center.why) + "</span></div>" +
+      '<div class="wn-row"><span class="k">规模预估</span><span class="v">' + esc(N.center.scale) + "</span></div>" +
+      '<div class="wn-row"><span class="k">12 条线</span><span class="v">' + N.lines.map(function (l, i) { return (i + 1) + " " + esc(l); }).join(" ｜ ") + "</span></div>" +
+      '<div class="wn-sum"><span class="wn-chip">直接节点 ' + rows.length + "</span><span class=\"wn-chip\">去重 " + pool.length + "</span>" +
+      '<span class="wn-chip">A ' + A.length + " / B " + B.length + " / C " + C.length + "</span></div></div>" +
+      '<div class="wn-card"><h3>阶段 1 · 10 个场景</h3>' +
+      N.scenes.map(function (s, i) { return '<div class="wn-row"><span class="k">' + (i + 1) + " " + esc(s.name) + '</span><span class="v">' + esc(s.q) + " → " + esc(s.task) + "</span></div>"; }).join("") + "</div>" +
+      scenes + hopHTML +
+      '<div class="wn-card"><h3>阶段 5 · 分层（A/B/C） <small>候选池 ' + pool.length + " 词</small></h3>" +
+      '<p style="font-size:13px;color:var(--ink-2)">目标 A≈200 / B≈600 / C≈1200；候选不足 2000 时如实标缺口，不硬凑。</p>' +
+      '<div class="wn-sum"><span class="wn-chip">A ' + A.length + "</span><span class=\"wn-chip\">B " + B.length + "</span><span class=\"wn-chip\">C " + C.length + "</span></div>" +
+      '<h3 style="margin-top:10px">A 层</h3><p style="font-size:13px;color:var(--ink-2)">' + A.slice(0, 100).map(function (r) { return esc(r.w) + "（" + esc(r.coll) + "）"; }).join(" · ") + "</p>" +
+      '<h3 style="margin-top:10px">B 层</h3><p style="font-size:13px;color:var(--ink-2)">' + B.slice(0, 100).map(function (r) { return esc(r.w); }).join(" · ") + "</p>" +
+      '<h3 style="margin-top:10px">C 层</h3><p style="font-size:13px;color:var(--ink-2)">' + C.slice(0, 100).map(function (r) { return esc(r.w) + "（" + esc(r.line || "") + "）"; }).join(" · ") + "</p></div>" +
+      '<div class="wn-card"><h3>阶段 6 · 7 天计划</h3><p class="wn-row" style="border:0;font-size:13px">D1 A20+B30（建卡/认读/C 过眼）；D2 复 D1（1 天）；D3 复 D1+D2 + 短文；D4 复 D1（3 天）+ 翻译；D5 复 D2（3 天）+ 填空卡；D6 复 D1（7 天）+ 录音；D7 全周回滚 + 周测。次日回忆率 &lt;85% 减新词，复习完成率 &lt;90% 先清积压。</p></div>' +
+      '<div class="wn-card"><h3>阶段 7 · 每周模板</h3><p class="wn-row" style="border:0;font-size:13px">四列表：词—搭配—同反义—我的句；三种输出：100 词短文 / 1 分钟录音 / 对比填空卡。</p></div>';
   }
 
-  function renderCenters() {
+  function chips() {
     document.getElementById("wnCenters").innerHTML = Object.keys(NET).map(function (k) {
-      return '<span class="wn-chip' + (k === cur ? " on" : "") + '" data-k="' + k + '">涓績璇?' + esc(k) + "</span>";
-    }).join("") + '<span class="wn-chip">鏇村涓績璇嶏細鍚庣画鎵规</span>';
+      return '<span class="wn-chip' + (k === cur ? " on" : "") + '" data-k="' + k + '">中心词 ' + k + "</span>";
+    }).join("");
   }
   document.getElementById("wnCenters").addEventListener("click", function (e) {
     var c = e.target.closest(".wn-chip[data-k]");
     if (!c) return;
     cur = c.getAttribute("data-k");
-    renderCenters(); render(cur);
+    chips(); render(cur);
   });
 
-  renderCenters();
-  render(cur);
+  chips(); render(cur);
 })();
 </script>
 <script src="kid-mode.js" defer></script>
