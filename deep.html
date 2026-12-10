@@ -85,6 +85,7 @@ table.dp-t td{border-bottom:1px solid var(--line); padding:5px 4px; color:var(--
 <script src="wordnet-support-data.js"></script>
 <script src="wordnet-improve-data.js"></script>
 <script src="wordnet-develop-data.js"></script>
+<script src="wordnet-apply-data.js"></script>
 <script src="matrix-words.js"></script>
 <script>
 (function () {
@@ -94,7 +95,7 @@ table.dp-t td{border-bottom:1px solid var(--line); padding:5px 4px; color:var(--
   MXR.forEach(function (r) { zh[r.w] = r.zh; });
   var RAW = [["use", window.WN], ["take", window.WN2], ["make", window.WN3], ["give", window.WN4], ["get", window.WN5],
              ["change", window.WN6], ["learn", window.WN7], ["help", window.WN8], ["work", window.WN9],
-             ["provide", window.WN10], ["support", window.WN11], ["improve", window.WN12], ["develop", window.WN13]];
+             ["provide", window.WN10], ["support", window.WN11], ["improve", window.WN12], ["develop", window.WN13], ["apply", window.WN14]];
   var NET = {};
   RAW.forEach(function (p) {
     var N = p[1];
