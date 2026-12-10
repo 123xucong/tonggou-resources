@@ -74,7 +74,7 @@
   function match(r){if(tier!=="all"&&r.tier!==tier)return false;if(!q)return true;return r.w.indexOf(q)>=0||(r.zh||"").indexOf(q)>=0}
   function render(){var arr=AW.filter(match);if(shown===0)grid.innerHTML="";
     var slice=arr.slice(shown,shown+PAGE);
-    grid.insertAdjacentHTML("beforeend",slice.map(function(r){return '<div class="aw-w"><b>'+esc(r.w)+'</b><span class="t t-'+r.tier+'">'+r.tier+'</span><span>'+esc(r.zh||"")+'</span></div>'}).join(""));
+    grid.insertAdjacentHTML("beforeend",slice.map(function(r){return '<a class="aw-w" href="wordnet-word.html?w='+encodeURIComponent(r.w)+'" style="text-decoration:none"><b>'+esc(r.w)+'</b><span class="t t-'+r.tier+'">'+r.tier+'</span><span>'+esc(r.zh||"")+'</span></a>'}).join(""));
     shown+=slice.length;document.getElementById("awBar").textContent="共 "+arr.length+" 词 · 已显示 "+Math.min(shown,arr.length);
     document.getElementById("awMore").style.display=shown<arr.length?"block":"none";}
   document.getElementById("awIn").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();shown=0;render()});
