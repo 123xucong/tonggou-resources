@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>深度模式 · 中心词 A 卡六槽 | 同构四六级</title>
+<meta name="description" content="中心词深度模式：A 层六槽卡（音形/义/词块/自造句/易混/钩子）、B 层认读、C 层索引、7 天计划，12 个中心词可切。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='26' text-anchor='middle' fill='%23f4f0e7'%3E%E6%B7%B1%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.dp-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.dp-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.dp-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.dp-hero .lede{max-width:76ch; color:var(--ink-2); margin:0}
+.dp-tabs{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 6px}
+.dp-t{border:1px solid var(--line-2); background:var(--paper); border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; color:var(--ink-2)}
+.dp-t.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.dp-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 18px; margin-top:12px}
+.dp-card h3{margin:0 0 6px; font-size:17px}
+.dp-card h3 small{font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:400; margin-left:8px}
+.dp-row{display:flex; gap:10px; padding:5px 0; border-top:1px dotted var(--line); font-size:13.4px; line-height:1.8}
+.dp-row .k{flex:0 0 76px; font-family:var(--mono); font-size:10.5px; color:var(--accent); padding-top:3px}
+.dp-row .v{color:var(--ink-2)}
+.dp-row .v b{color:var(--ink)}
+.dp-6{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:8px; margin-top:8px}
+.dp-a{border:1px solid var(--line); border-radius:10px; background:var(--paper); padding:10px 12px}
+.dp-a b{font-family:var(--sans); font-size:15px; color:var(--ink)}
+.dp-a .z{font-size:12.8px; color:var(--ink-2); margin-top:2px}
+.dp-a dl{margin:6px 0 0; font-size:12.4px; color:var(--ink-2); line-height:1.8}
+.dp-a dt{font-family:var(--mono); font-size:9.5px; color:var(--accent); margin-top:4px}
+.dp-a dd{margin:0}
+.dp-list{font-size:13px; color:var(--ink-2); line-height:1.9; margin-top:6px}
+table.dp-t{width:100%; border-collapse:collapse; margin-top:8px; font-size:12.6px}
+table.dp-t th{text-align:left; color:var(--ink); border-bottom:1px solid var(--line-2); padding:5px 4px; font-size:11px}
+table.dp-t td{border-bottom:1px solid var(--line); padding:5px 4px; color:var(--ink-2)}
+.st{font-family:var(--mono); font-size:9.5px; padding:1px 5px; border-radius:3px}
+.st-S{background:#eef6f2;color:var(--jade)}
+.st-M{background:#f6f1e6;color:#8a6b1f}
+.st-W{background:var(--paper-2);color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="hub.html"><span class="brand-mark">同构</span><span class="brand-sub">深度模式</span></a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="wordnet.html"><i>33</i>自主词网</a>
+      <a href="wordnet3.html"><i>39</i>卡片流</a>
+      <a href="deep.html" class="active"><i>42</i>深度模式</a>
+      <a href="hub.html"><i>00</i>总目录</a>
+    </nav>
+    <a class="back-link" href="hub.html">← 回到总目录</a>
+  </div>
+</header>
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="dp-hero">
+    <p class="kicker">新页面 · A 卡六槽 · 12 个中心词</p>
+    <h1>一个词，<br /><em>拆成六格再看一遍。</em></h1>
+    <p class="lede" id="dpLede">—</p>
+    <div class="dp-tabs" id="dpTabs"></div>
+  </section>
+  <section id="dpBody"></section>
+</main>
+<footer class="foot"><div class="foot-in">
+  <div><p class="brand-line">同构四六级</p><p class="foot-note">深度模式 · 原创整理。</p></div>
+  <div class="foot-cols">
+    <div><span class="mini-label">词</span><a href="wordnet.html">自主词网</a><a href="wordnet-word.html">任意词</a></div>
+    <div><span class="mini-label">表</span><a href="hub.html">总目录</a><a href="matrix.html">根词矩阵</a></div>
+  </div>
+</div></footer>
+<script src="wordnet-data.js"></script>
+<script src="wordnet-take-data.js"></script>
+<script src="wordnet-make-data.js"></script>
+<script src="wordnet-give-data.js"></script>
+<script src="wordnet-get-data.js"></script>
+<script src="wordnet-change-data.js"></script>
+<script src="wordnet-learn-data.js"></script>
+<script src="wordnet-help-data.js"></script>
+<script src="wordnet-work-data.js"></script>
+<script src="wordnet-provide-data.js"></script>
+<script src="wordnet-support-data.js"></script>
+<script src="wordnet-improve-data.js"></script>
+<script src="matrix-words.js"></script>
+<script>
+(function () {
+  "use strict";
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var MXR = window.MXR || [], zh = {};
+  MXR.forEach(function (r) { zh[r.w] = r.zh; });
+  var RAW = [["use", window.WN], ["take", window.WN2], ["make", window.WN3], ["give", window.WN4], ["get", window.WN5],
+             ["change", window.WN6], ["learn", window.WN7], ["help", window.WN8], ["work", window.WN9],
+             ["provide", window.WN10], ["support", window.WN11], ["improve", window.WN12]];
+  var NET = {};
+  RAW.forEach(function (p) {
+    var N = p[1];
+    if (!N) return;
+    var rows = (N.rows || []).map(function (r) {
+      if (Array.isArray(r)) {
+        if (r.length >= 7 && typeof r[4] === "string" && r[4].length === 1 && "SMW".indexOf(r[4]) >= 0) {
+          return { scene: r[0], w: r[1], line: (N.lines || [])[r[2] - 1], coll: r[3], st: r[4], tier: r[5] };
+        }
+        var t = r[4] || "C";
+        return { scene: r[0], w: r[1], line: (N.lines || [])[r[2] - 1], coll: r[3], st: t === "A" ? "S" : t === "B" ? "M" : "W", tier: t };
+      }
+      return { scene: r.scene, w: r.w, line: r.line, coll: r.coll, st: r.tier === "A" ? "S" : r.tier === "B" ? "M" : "W", tier: r.tier };
+    });
+    NET[p[0]] = { center: N.center || {}, scenes: N.scenes || [], rows: rows };
+  });
+
+  var cur = "improve";
+  document.getElementById("dpTabs").innerHTML = Object.keys(NET).map(function (k) {
+    return '<button class="dp-t' + (k === cur ? " on" : "") + '" data-k="' + k + '">' + k + "</button>";
+  }).join("");
+
+  function render() {
+    var N = NET[cur];
+    if (!N) return;
+    var rows = N.rows;
+    var S = rows.filter(function (r) { return r.st === "S"; });
+    var M = rows.filter(function (r) { return r.st === "M"; });
+    var W = rows.filter(function (r) { return r.st === "W"; });
+    var A = rows.filter(function (r) { return r.tier === "A"; });
+    document.getElementById("dpLede").textContent = "当前中心词：" + N.center.w + "（" + (N.center.pos || "") + " " + (N.center.zh || "") + "）。" + (N.center.why || "");
+
+    var aCards = S.slice(0, 12).map(function (r, i) {
+      return '<div class="dp-a"><b>' + esc(r.w) + "</b><div class=\"z\">" + esc(zh[r.w] || "") + "</div><dl>" +
+        "<dt>音形</dt><dd>待核验（站内未收音标）；音节：" + esc(r.w) + "</dd>" +
+        "<dt>核心义</dt><dd>义1 " + esc(zh[r.w] || "—") + "</dd>" +
+        "<dt>词块</dt><dd>" + esc(r.coll) + "</dd>" +
+        "<dt>自造句</dt><dd>我用 " + esc(r.w) + " 写一句和" + esc(r.scene) + "有关的话。</dd>" +
+        "<dt>易混</dt><dd>—</dd>" +
+        "<dt>钩子</dt><dd>—</dd></dl></div>";
+    }).join("");
+
+    var sceneRows = N.scenes.map(function (sc) {
+      var rs = rows.filter(function (r) { return r.scene === sc.name; });
+      return "<tr><td>" + esc(sc.name) + "</td><td>" + rs.length + "</td><td>" +
+        esc(rs.slice(0, 6).map(function (r) { return r.w; }).join(" · ")) + "</td></tr>";
+    }).join("");
+
+    document.getElementById("dpBody").innerHTML =
+      '<div class="dp-card"><h3>阶段 0 · 中心词 ' + esc(N.center.w) + "</h3>" +
+      '<div class="dp-row" style="border:0"><span class="k">选词理由</span><span class="v">' + esc(N.center.why) + "</span></div>" +
+      '<div class="dp-row"><span class="k">规模</span><span class="v">' + esc(N.center.scale) + "</span></div>" +
+      '<div class="dp-row"><span class="k">当前统计</span><span class="v">直接节点 ' + rows.length + " ｜ S " + S.length + " / M " + M.length + " / W " + W.length +
+      " ｜ A " + A.length + "</span></div></div>" +
+      '<div class="dp-card"><h3>阶段 1 · 场景 <small>' + N.scenes.length + " 个</small></h3>" +
+      '<table class="dp-t"><thead><tr><th>场景</th><th>节点</th><th>词例</th></tr></thead><tbody>' + sceneRows + "</tbody></table></div>" +
+      '<div class="dp-card"><h3>A 卡六槽 <small>S 层前 12</small></h3><div class="dp-6">' + aCards + "</div></div>" +
+      '<div class="dp-card"><h3>B 层认读 <small>' + M.length + " 个</small></h3><p class=\"dp-list\">" +
+      M.slice(0, 60).map(function (r) { return esc(r.w) + "（" + esc(r.coll) + "）"; }).join(" · ") + "</p></div>" +
+      '<div class="dp-card"><h3>C 层索引 <small>' + W.length + " 个</small></h3><p class=\"dp-list\">" +
+      W.slice(0, 60).map(function (r) { return esc(r.w) + "（" + esc(r.scene) + "）"; }).join(" · ") + "</p></div>" +
+      '<div class="dp-card"><h3>7 天计划</h3><p class="dp-list">D1 A 20 + B 30（建卡/认读）｜D2 复 D1（1 天）｜D3 复 D1+D2 + 短文｜D4 复 D1（3 天）｜D5 复 D2（3 天）+ 填空｜D6 复 D1（7 天）+ 录音｜D7 全周回滚 + 周测。次日回忆率 &lt;85% 减新词；复习完成率 &lt;90% 先清积压。</p></div>';
+  }
+
+  document.getElementById("dpTabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".dp-t");
+    if (!b) return;
+    cur = b.getAttribute("data-k");
+    document.querySelectorAll(".dp-t").forEach(function (x) { x.classList.toggle("on", x === b); });
+    render();
+  });
+  render();
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>
