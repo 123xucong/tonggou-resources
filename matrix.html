@@ -64,6 +64,7 @@ table.mx-t td.w{font-family:var(--sans); color:var(--ink); font-weight:600}
 </div></footer>
 <script src="matrix-data.js"></script>
 <script src="pipeline-data.js"></script>
+<script src="pipeline2-data.js"></script>
 <script src="matrix-words.js"></script>
 <script>
 (function () {
@@ -107,9 +108,9 @@ table.mx-t td.w{font-family:var(--sans); color:var(--ink); font-weight:600}
     " 词；A/B 层从 C 层升级，当前词库按频次已分出 A 200 / B 600 / C 3749，目标 A 300 / B 1200 需继续扩，差额如实标注。</p></div>" +
     '<div class="mx-card"><h3>下一步</h3><p style="font-size:13px;color:var(--ink-2)">按根词逐场景输出 S 层 A 卡、M 层 B 卡、W 层 C 索引，每批更新累计统计与缺口；最后做 A–Z 与根词矩阵双审计。</p></div>';
 
-  // 逐词加工流水线 · 第 1 批
-  var PL = window.PL;
-  if (PL) {
+  // 逐词加工流水线（可多批）
+  function renderBatch(PL, doneSoFar) {
+    if (!PL) return;
     var pcard = document.createElement("div");
     pcard.className = "mx-card";
     var rows = PL.words.map(function (x) {
@@ -118,18 +119,21 @@ table.mx-t td.w{font-family:var(--sans); color:var(--ink); font-weight:600}
         "</td><td>" + esc(x.line) + "</td><td>" + esc(x.st) + "</td><td>" + esc(x.tier) + "</td><td>" + x.hop +
         "</td><td>" + (x.cet ? "四级内" : "拓展") + "</td><td>" + esc(x.scene) + "</td></tr>";
     }).join("");
-    var A = PL.words.filter(function (x) { return x.tier === "A"; }).length;
-    var B = PL.words.filter(function (x) { return x.tier === "B"; }).length;
-    var C = PL.words.filter(function (x) { return x.tier === "C"; }).length;
+    var A = PL.words.filter(function (x) { return x.tier.indexOf("A") === 0; }).length;
+    var B = PL.words.filter(function (x) { return x.tier.indexOf("B") === 0; }).length;
+    var C = PL.words.filter(function (x) { return x.tier.indexOf("C") === 0; }).length;
+    var acc = doneSoFar + PL.words.length;
     pcard.innerHTML = '<h3>逐词加工 · 第 ' + PL.batch + ' 批 <small>' + esc(PL.range) + "</small></h3>" +
-      '<p style="font-size:13px;color:var(--ink-2)">批次计划：每批 20–30 词，逐词套同一模板（音形 → 义 → 搭配 → 自造句 → 易混 → 钩子 → 12 线 → S/M/W → A/B/C → 四级校验）。本批 ' + PL.words.length + " 词。</p>" +
+      '<p style="font-size:13px;color:var(--ink-2)">每批 20–30 词，逐词套同一模板（音形 → 义 → 搭配 → 自造句 → 易混 → 钩子 → 12 线 → S/M/W → A/B/C → 四级校验）。本批 ' + PL.words.length + " 词。</p>" +
       '<table class="mx-t"><thead><tr><th>单词</th><th>音标/音节</th><th>四级核心义</th><th>高频搭配</th><th>自造句模板</th><th>易混</th><th>钩子</th><th>主要关系线</th><th>S/M/W</th><th>层</th><th>跳</th><th>四级</th><th>场景</th></tr></thead><tbody>' +
       rows + "</tbody></table>" +
       '<div class="mx-sum"><span class="mx-chip">本批 ' + PL.words.length + "</span><span class=\"mx-chip\">A " + A + "</span><span class=\"mx-chip\">B " + B +
-      "</span><span class=\"mx-chip\">C " + C + "</span><span class=\"mx-chip\">四级内 " + PL.words.filter(function (x) { return x.cet; }).length + "</span></div>" +
-      '<p style="font-size:12.5px;color:var(--ink-2)">累计覆盖：已加工 ' + PL.words.length + " / " + PL.total + " 词（缺口 " + (PL.total - PL.words.length) + "）；下一批继续按高频段推进。</p>";
+      "</span><span class=\"mx-chip\">C " + C + '</span><span class="mx-chip">四级内 ' + PL.words.filter(function (x) { return x.cet; }).length + "</span></div>" +
+      '<p style="font-size:12.5px;color:var(--ink-2)">累计覆盖：已加工 ' + acc + " / " + PL.total + " 词（缺口 " + (PL.total - acc) + "）。</p>";
     document.getElementById("mxBody").appendChild(pcard);
   }
+  renderBatch(window.PL, 0);
+  renderBatch(window.PL2, window.PL ? window.PL.words.length : 0);
 
   // 全量词表：4549 词 × 根词/场景/层级
   var MXR = window.MXR || [];
