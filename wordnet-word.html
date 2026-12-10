@@ -27,6 +27,11 @@
 .wg-row .v b{color:var(--ink)}
 .wg-chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
 .wg-chip{font-family:var(--sans); font-size:12.5px; border:1px solid var(--line-2); border-radius:999px; padding:4px 10px; background:var(--paper); color:var(--ink); text-decoration:none}
+.wg-chip .st{font-family:var(--mono); font-size:9px; margin-left:5px; padding:0 3px; border-radius:2px}
+.wg-chip .st-S{background:#eef6f2;color:var(--jade)}
+.wg-chip .st-M{background:#f6f1e6;color:#8a6b1f}
+.wg-chip .st-W{background:var(--paper-2);color:var(--muted)}
+.wg-chip .lv{font-family:var(--mono); font-size:9px; margin-left:3px; color:var(--muted)}
 .wg-kid{background:var(--paper-2); border-left:3px solid var(--jade); border-radius:2px; padding:7px 10px; font-size:13px; line-height:1.8; margin:6px 0; color:var(--ink)}
 .wg-ex{font-family:var(--serif); font-size:13.5px; line-height:1.8; color:var(--ink); margin:4px 0}
 .wg-ex i{font-style:normal; font-family:var(--mono); font-size:10px; color:var(--accent); margin-right:6px}
@@ -89,6 +94,8 @@
   var AP = window.AP || {};
   var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
   var byW = {}, sceneOf = {}, famOf = {};
+  var AWd = window.AW || [], TIER = {};
+  AWd.forEach(function (r) { if (r && r.w) TIER[r.w] = r; });
   CI.forEach(function (x) { if (x.w) byW[x.w] = x; });
   SU.forEach(function (u) { u.words.forEach(function (x) { sceneOf[x.w] = u.sceneName; famOf[x.w] = u.family; }); });
 
@@ -121,24 +128,40 @@
     var scene = sceneOf[w] || "其他";
     var same = CI.filter(function (y) { return sceneOf[y.w] === scene && y.w !== w; }).slice(0, 16).map(function (y) { return y.w; });
     var ex = (AP[w] || []).slice(0, 2);
+    var tierOf = function (v) { return (TIER[v] && TIER[v].tier) || "C"; };
+    var chip = function (v, st) {
+      return '<a class="wg-chip" href="wordnet-word.html?w=' + encodeURIComponent(v) + '">' + esc(v) +
+        '<span class="st st-' + st + '">' + st + "</span><span class=\"lv\">" + tierOf(v) + "</span></a>";
+    };
+    var sN = fam.length, mN = pre.length + suf.length, wN = same.length;
+    var total = sN + mN + wN;
 
     document.getElementById("wgBody").innerHTML =
-      '<div class="wg-card"><h3>' + esc(w) + ' <small>' + esc(x.pos || "") + " ｜ " + esc(x.zh) + "</small></h3>" +
+      '<div class="wg-card"><h3>阶段 0 · 中心词 ' + esc(w) + ' <small>' + esc(x.pos || "") + " ｜ " + esc(x.zh) + " ｜ " + tierOf(w) + " 层</small></h3>" +
       '<div class="wg-row" style="border:0"><span class="k">单词骨架</span><span class="v">' + esc(x.split) + "</span></div>" +
       '<div class="wg-row"><span class="k">拆出部件</span><span class="v">词根 <b>' + esc(r || "—") + "</b> ｜ 前缀 <b>" + esc(p || "—") + "</b> ｜ 后缀 <b>" + esc(sf || "—") + "</b></span></div>" +
+      '<div class="wg-row"><span class="k">四级校验</span><span class="v">四级内（词库 4549 收录）；本页不作“超纲”判断。</span></div>' +
       '<div class="wg-kid">🧱 小朋友版：' + (r ? "车身是“" + esc(r) + "”" : "这个词整体记") + (p ? "，车头是“" + esc(p) + "”" : "") + (sf ? "，车尾是“" + esc(sf) + "”" : "") + "；换车头就换方向，换车尾就换身份。</div>" +
+      '<div class="wg-row"><span class="k">关系强度</span><span class="v">S 强 ' + sN + " ｜ M 中 " + mN + " ｜ W 弱 " + wN + " ｜ 合计 " + total + " 个候选索引</span></div>" +
       "</div>" +
-      '<div class="wg-card"><h3>词族（同词根） <small>S 强关系 · ' + fam.length + " 个</small></h3>" +
-      '<div class="wg-chips">' + (fam.length ? fam.map(function (v) { return '<a class="wg-chip" href="wordnet-word.html?w=' + esc(v) + '">' + esc(v) + "</a>"; }).join("") : '<span class="wg-row" style="border:0">这个词没有可共用词根的同族词。</span>') + "</div></div>" +
-      '<div class="wg-card"><h3>同前缀 / 同后缀 <small>M 中关系 · 结构同族</small></h3>' +
-      '<div class="wg-row" style="border:0"><span class="k">前缀 ' + esc(p || "—") + '</span><span class="v">' + (pre.length ? pre.map(function (v) { return esc(v); }).join(" · ") : "—") + "</span></div>" +
-      '<div class="wg-row"><span class="k">后缀 ' + esc(sf || "—") + '</span><span class="v">' + (suf.length ? suf.map(function (v) { return esc(v); }).join(" · ") : "—") + "</span></div></div>" +
-      '<div class="wg-card"><h3>同场景 · ' + esc(scene) + ' <small>W 弱关系 · ' + same.length + " 个（截取）</small></h3>" +
-      '<div class="wg-chips">' + same.map(function (v) { return '<a class="wg-chip" href="wordnet-word.html?w=' + esc(v) + '">' + esc(v) + "</a>"; }).join("") + "</div></div>" +
-      '<div class="wg-card"><h3>真题例句 <small>' + (AP[w] ? AP[w].length : 0) + " 条</small></h3>" +
+      '<div class="wg-card"><h3>阶段 2 · S 强关系（可进 A 层） <small>' + sN + " 个</small></h3>" +
+      '<div class="wg-chips">' + (sN ? fam.map(function (v) { return chip(v, "S"); }).join("") : '<span class="wg-row" style="border:0">这个词没有可共用词根的同族词（整体记词）。</span>') + "</div></div>" +
+      '<div class="wg-card"><h3>阶段 2 · M 中关系（可进 B 层） <small>' + mN + " 个</small></h3>" +
+      '<div class="wg-row" style="border:0"><span class="k">同前缀 ' + esc(p || "—") + '</span><span class="v">' + (pre.length ? pre.map(function (v) { return chip(v, "M"); }).join(" ") : "—") + "</span></div>" +
+      '<div class="wg-row"><span class="k">同后缀 ' + esc(sf || "—") + '</span><span class="v">' + (suf.length ? suf.map(function (v) { return chip(v, "M"); }).join(" ") : "—") + "</span></div></div>" +
+      '<div class="wg-card"><h3>阶段 2 · W 弱关系（只进 C 层） <small>' + wN + " 个</small></h3>" +
+      '<div class="wg-chips">' + (wN ? same.map(function (v) { return chip(v, "W"); }).join("") : '<span class="wg-row" style="border:0">无</span>') + "</div></div>" +
+      '<div class="wg-card"><h3>阶段 4 · 真题语料 <small>' + (AP[w] ? AP[w].length : 0) + " 条</small></h3>" +
       (ex.length ? ex.map(function (e) { return '<p class="wg-ex"><i>' + esc(e.k) + " " + esc(e.id) + "</i>" + esc(e.en) + "</p>"; }).join("") : '<p class="wg-row" style="border:0">这批试卷语料里没出现这个词形。</p>') + "</div>" +
+      '<div class="wg-card"><h3>阶段 5 · 分层统计</h3>' +
+      '<div class="wg-row" style="border:0"><span class="k">A/B/C</span><span class="v">本词为 ' + tierOf(w) + " 层；A 层 200、B 层 600、C 层 3749（全库口径）</span></div>" +
+      '<div class="wg-row"><span class="k">缺口</span><span class="v">单个词的结构网只有 S/M/W 三条线，达不到 2000；2000 是“中心词做主题”时 10 场景 × 12 线 × 二跳的池子，不是每个词都有。</span></div></div>' +
+      '<div class="wg-card"><h3>阶段 6 · 7 天执行计划</h3>' +
+      '<p class="wg-row" style="border:0">D1 记本词 + 3 个 S 同族；D2 复 D1（1 天）+ 3 个 M；D3 复 D1+D2 + 3 个 W；D4 复 D1（3 天）+ 写 1 句主谓宾；D5 复 D2（3 天）+ 造 3 句；D6 复 D1（7 天）+ 混合测；D7 全周回滚 + 周测。<br>次日回忆率 &lt;85% 新词减半；复习完成率 &lt;90% 先清积压。</p></div>' +
+      '<div class="wg-card"><h3>阶段 7 · 每周模板</h3>' +
+      '<p class="wg-row" style="border:0">四列表：词—搭配—同反义—我的句。三种输出：100 词短文（用本词 + 6 个同族）、1 分钟录音（8 个搭配）、对比填空卡（3 组易混）。</p></div>' +
       '<div class="wg-card"><h3>再运用</h3><p class="wg-row" style="border:0">' +
-      "① 遮住中文，用拆解说一遍 " + esc(w) + " 的意思；② 从上面同族词里挑 3 个，各写一句主谓宾；③ 用 " + esc(w) + " 写一句和" + esc(scene) + "有关的话。</p></div>";
+      "① 遮住中文，用拆解说一遍 " + esc(w) + " 的意思；② 从 S 同族里挑 3 个，各写一句主谓宾；③ 用 " + esc(w) + " 写一句和" + esc(scene) + "有关的话。</p></div>";
   }
 
   document.getElementById("wgGo").addEventListener("click", function () { render(document.getElementById("wgIn").value); });
