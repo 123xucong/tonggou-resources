@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>任意词的词网 · 4549 词都能拆 | 同构四六级</title>
+<meta name="description" content="输入任意四级词，按词根/前缀/后缀/场景生成它的词网：同族词、同缀词、同场景词、真题例句与拆解。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='46' font-size='26' text-anchor='middle' fill='%23f4f0e7'%3E%E7%BD%91%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.wg-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.wg-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.wg-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.wg-hero .lede{max-width:74ch; color:var(--ink-2); margin:0}
+.wg-tools{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 6px; align-items:center}
+.wg-in{flex:1; min-width:220px; border:1px solid var(--line-2); border-radius:999px; padding:9px 15px; font-size:14px; background:var(--paper)}
+.wg-btn{border:1px solid var(--line-2); background:var(--ink); color:var(--paper); border-radius:999px; padding:8px 16px; font-size:13px; cursor:pointer}
+.wg-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:16px 18px; margin-top:12px}
+.wg-card h3{margin:0 0 6px; font-size:17px}
+.wg-card h3 small{font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:400; margin-left:8px}
+.wg-row{display:flex; gap:10px; padding:5px 0; border-top:1px dotted var(--line); font-size:13.5px; line-height:1.85}
+.wg-row .k{flex:0 0 76px; font-family:var(--mono); font-size:10.5px; color:var(--accent); padding-top:3px}
+.wg-row .v{color:var(--ink-2)}
+.wg-row .v b{color:var(--ink)}
+.wg-chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
+.wg-chip{font-family:var(--sans); font-size:12.5px; border:1px solid var(--line-2); border-radius:999px; padding:4px 10px; background:var(--paper); color:var(--ink); text-decoration:none}
+.wg-kid{background:var(--paper-2); border-left:3px solid var(--jade); border-radius:2px; padding:7px 10px; font-size:13px; line-height:1.8; margin:6px 0; color:var(--ink)}
+.wg-ex{font-family:var(--serif); font-size:13.5px; line-height:1.8; color:var(--ink); margin:4px 0}
+.wg-ex i{font-style:normal; font-family:var(--mono); font-size:10px; color:var(--accent); margin-right:6px}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="wordnet.html">
+      <span class="brand-mark">同构</span>
+      <span class="brand-sub">任意词的词网</span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="wordnet.html"><i>33</i>自主词网</a>
+      <a href="wordnet-word.html" class="active"><i>35</i>任意词</a>
+      <a href="wordnet-full.html"><i>34</i>4549 全量</a>
+      <a href="words-essence.html"><i>28</i>全部单词</a>
+    </nav>
+    <a class="back-link" href="wordnet.html">← 回到自主词网</a>
+  </div>
+</header>
+
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="wg-hero">
+    <p class="kicker">输入任意四级词 · 按词根/前缀/后缀/场景生成</p>
+    <h1>4549 个词，<br /><em>每一个都能长出一张网。</em></h1>
+    <p class="lede">不用等我想中心词：你把任意一个词丢进来，我按它的词根、前缀、后缀、场景，把同族词、同缀词、同场景词和真题例句拉出来。</p>
+    <div class="wg-tools">
+      <input class="wg-in" id="wgIn" placeholder="输入一个词，如 use / accept / education" />
+      <button class="wg-btn" id="wgGo">生成词网</button>
+      <a class="wg-btn" style="background:var(--paper);color:var(--ink);text-decoration:none" href="wordnet.html">看 use / take</a>
+    </div>
+  </section>
+  <section id="wgBody"><p class="wg-row" style="border:0;color:var(--muted)">先输入一个词，或从「全部单词」页点「词网 →」进来。</p></section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><p class="brand-line">同构四六级</p><p class="foot-note">任意词的词网 · 原创整理。</p></div>
+    <div class="foot-cols">
+      <div><span class="mini-label">词</span><a href="words-essence.html">全部单词</a><a href="wordnet-full.html">4549 全量</a></div>
+      <div><span class="mini-label">法</span><a href="svo-types.html">全题型主谓宾</a><a href="essence-types.html">全题型本质</a></div>
+      <div><span class="mini-label">写</span><a href="template.html">万能模板</a><a href="topics.html">作文主题</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="ci-data.js"></script>
+<script src="scene-units.js"></script>
+<script src="apply-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CI = window.CI || [];
+  var SU = window.SU || [];
+  var AP = window.AP || {};
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var byW = {}, sceneOf = {}, famOf = {};
+  CI.forEach(function (x) { if (x.w) byW[x.w] = x; });
+  SU.forEach(function (u) { u.words.forEach(function (x) { sceneOf[x.w] = u.sceneName; famOf[x.w] = u.family; }); });
+
+  var rootRe = /词根\s*[:：]?\s*([a-zA-Z-]{2,})\s*[（(]/;
+  var preRe = /前缀\s*[:：]?\s*([a-zA-Z-]{1,})\s*[（(]/;
+  var sufRe = /后缀\s*[:：]?\s*([a-zA-Z-]{1,})\s*[（(]/;
+  function grab(re, s) { var m = re.exec(s || ""); return m ? m[1].toLowerCase() : ""; }
+
+  var ROOT = {}, PRE = {}, SUF = {};
+  CI.forEach(function (x) {
+    if (!x.w) return;
+    var r = grab(rootRe, x.split), p = grab(preRe, x.split), sf = grab(sufRe, x.split);
+    if (r) (ROOT[r] = ROOT[r] || []).push(x.w);
+    if (p) (PRE[p] = PRE[p] || []).push(x.w);
+    if (sf) (SUF[sf] = SUF[sf] || []).push(x.w);
+  });
+
+  function render(w) {
+    w = (w || "").trim().toLowerCase();
+    if (!w) return;
+    var x = byW[w];
+    if (!x) {
+      document.getElementById("wgBody").innerHTML = '<div class="wg-card"><h3>没找到这个词</h3><p class="wg-row" style="border:0">4549 词库里没有“' + esc(w) + '”。换一个词试试（只收四级 4500 内的单词原形）。</p></div>';
+      return;
+    }
+    var r = grab(rootRe, x.split), p = grab(preRe, x.split), sf = grab(sufRe, x.split);
+    var fam = r ? (ROOT[r] || []).filter(function (v) { return v !== w; }).slice(0, 14) : [];
+    var pre = p ? (PRE[p] || []).filter(function (v) { return v !== w; }).slice(0, 10) : [];
+    var suf = sf ? (SUF[sf] || []).filter(function (v) { return v !== w; }).slice(0, 10) : [];
+    var scene = sceneOf[w] || "其他";
+    var same = CI.filter(function (y) { return sceneOf[y.w] === scene && y.w !== w; }).slice(0, 16).map(function (y) { return y.w; });
+    var ex = (AP[w] || []).slice(0, 2);
+
+    document.getElementById("wgBody").innerHTML =
+      '<div class="wg-card"><h3>' + esc(w) + ' <small>' + esc(x.pos || "") + " ｜ " + esc(x.zh) + "</small></h3>" +
+      '<div class="wg-row" style="border:0"><span class="k">单词骨架</span><span class="v">' + esc(x.split) + "</span></div>" +
+      '<div class="wg-row"><span class="k">拆出部件</span><span class="v">词根 <b>' + esc(r || "—") + "</b> ｜ 前缀 <b>" + esc(p || "—") + "</b> ｜ 后缀 <b>" + esc(sf || "—") + "</b></span></div>" +
+      '<div class="wg-kid">🧱 小朋友版：' + (r ? "车身是“" + esc(r) + "”" : "这个词整体记") + (p ? "，车头是“" + esc(p) + "”" : "") + (sf ? "，车尾是“" + esc(sf) + "”" : "") + "；换车头就换方向，换车尾就换身份。</div>" +
+      "</div>" +
+      '<div class="wg-card"><h3>词族（同词根） <small>' + fam.length + " 个</small></h3>" +
+      '<div class="wg-chips">' + (fam.length ? fam.map(function (v) { return '<a class="wg-chip" href="wordnet-word.html?w=' + esc(v) + '">' + esc(v) + "</a>"; }).join("") : '<span class="wg-row" style="border:0">这个词没有可共用词根的同族词。</span>') + "</div></div>" +
+      '<div class="wg-card"><h3>同前缀 / 同后缀 <small>结构同族</small></h3>' +
+      '<div class="wg-row" style="border:0"><span class="k">前缀 ' + esc(p || "—") + '</span><span class="v">' + (pre.length ? pre.map(function (v) { return esc(v); }).join(" · ") : "—") + "</span></div>" +
+      '<div class="wg-row"><span class="k">后缀 ' + esc(sf || "—") + '</span><span class="v">' + (suf.length ? suf.map(function (v) { return esc(v); }).join(" · ") : "—") + "</span></div></div>" +
+      '<div class="wg-card"><h3>同场景 · ' + esc(scene) + ' <small>' + same.length + " 个（截取）</small></h3>" +
+      '<div class="wg-chips">' + same.map(function (v) { return '<a class="wg-chip" href="wordnet-word.html?w=' + esc(v) + '">' + esc(v) + "</a>"; }).join("") + "</div></div>" +
+      '<div class="wg-card"><h3>真题例句 <small>' + (AP[w] ? AP[w].length : 0) + " 条</small></h3>" +
+      (ex.length ? ex.map(function (e) { return '<p class="wg-ex"><i>' + esc(e.k) + " " + esc(e.id) + "</i>" + esc(e.en) + "</p>"; }).join("") : '<p class="wg-row" style="border:0">这批试卷语料里没出现这个词形。</p>') + "</div>" +
+      '<div class="wg-card"><h3>再运用</h3><p class="wg-row" style="border:0">' +
+      "① 遮住中文，用拆解说一遍 " + esc(w) + " 的意思；② 从上面同族词里挑 3 个，各写一句主谓宾；③ 用 " + esc(w) + " 写一句和" + esc(scene) + "有关的话。</p></div>";
+  }
+
+  document.getElementById("wgGo").addEventListener("click", function () { render(document.getElementById("wgIn").value); });
+  document.getElementById("wgIn").addEventListener("keydown", function (e) { if (e.key === "Enter") render(this.value); });
+  var q = (location.search.match(/[?&]w=([^&]+)/) || [])[1];
+  if (q) { q = decodeURIComponent(q); document.getElementById("wgIn").value = q; render(q); }
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>
