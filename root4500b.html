@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>总根词 work × 场景词群 · 4500 覆盖 | 同构四六级</title>
+<meta name="description" content="总根词 work + 10 场景 + 10 补网词，每个场景可展开 4500 词的词群明细，按 A/B/C 与 S/M/W 标注。" />
+<meta name="theme-color" content="#f4f0e7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3Ctext x='32' y='45' font-size='20' text-anchor='middle' fill='%23f4f0e7'%3EW%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="papers.css" />
+<link rel="stylesheet" href="jingdu.css" />
+<style>
+.rb-hero{padding:clamp(24px,4vw,44px) 0 10px}
+.rb-hero h1{font-size:clamp(25px,3.8vw,42px); margin:6px 0 10px}
+.rb-hero h1 em{font-style:normal; color:var(--accent); font-family:var(--serif); font-weight:700}
+.rb-hero .lede{max-width:76ch; color:var(--ink-2); margin:0}
+.rb-tools{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 6px; align-items:center}
+.rb-in{flex:1; min-width:200px; border:1px solid var(--line-2); border-radius:999px; padding:8px 14px; font-size:13px; background:var(--paper)}
+.rb-sel{border:1px solid var(--line-2); border-radius:999px; padding:8px 12px; font-size:12.5px; background:var(--paper); color:var(--ink)}
+.rb-bar{font-family:var(--mono); font-size:12px; color:var(--ink-2); border-bottom:1px solid var(--line); padding-bottom:8px}
+.rb-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:14px 16px; margin-top:12px}
+.rb-card h3{margin:0 0 6px; font-size:16.5px}
+.rb-card h3 small{font-family:var(--mono); font-size:10.5px; color:var(--muted); font-weight:400; margin-left:8px}
+.rb-row{display:flex; gap:10px; padding:5px 0; border-top:1px dotted var(--line); font-size:13.2px; line-height:1.8}
+.rb-row .k{flex:0 0 72px; font-family:var(--mono); font-size:10.5px; color:var(--accent); padding-top:3px}
+.rb-row .v{color:var(--ink-2)}
+.rb-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:4px; margin-top:8px}
+.rb-w{font-size:12.8px; color:var(--ink-2); border-bottom:1px dotted var(--line); padding:3px 0}
+.rb-w b{color:var(--ink)}
+.rb-w .st{font-family:var(--mono); font-size:9px; padding:0 3px; border-radius:2px; margin-left:4px}
+.st-S{background:#eef6f2;color:var(--jade)}
+.st-M{background:#f6f1e6;color:#8a6b1f}
+.st-W{background:var(--paper-2);color:var(--muted)}
+.rb-more{display:block; margin:10px auto 0; border:1px solid var(--line-2); background:var(--paper); border-radius:var(--r); padding:7px 14px; font-size:12.5px; cursor:pointer}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="root4500.html"><span class="brand-mark">同构</span><span class="brand-sub">总根 × 场景词群</span></a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="root4500.html"><i>40</i>总根 4500</a>
+      <a href="root4500b.html" class="active"><i>41</i>场景词群</a>
+      <a href="matrix.html"><i>37</i>根词矩阵</a>
+      <a href="all-words.html"><i>36</i>词总表</a>
+    </nav>
+    <a class="back-link" href="root4500.html">← 回到总根 4500</a>
+  </div>
+</header>
+<main id="main" style="max-width:var(--max); margin:0 auto; padding:0 var(--pad) 40px">
+  <section class="rb-hero">
+    <p class="kicker">总根词 work · 10 场景 · 每个场景可展开词群</p>
+    <h1>点开一个场景，<br /><em>里面就是那一批词。</em></h1>
+    <p class="lede">总根词只是入口；每个场景有主责补网词与 450 上下的词群，逐词标 A/B/C 与 S/M/W。可搜、可按层筛。</p>
+    <div class="rb-tools">
+      <input class="rb-in" id="rbIn" placeholder="搜单词或中文，如 campus / 校园" />
+      <select class="rb-sel" id="rbTier"><option value="all">全部层级</option><option value="A">A 深度</option><option value="B">B 认读</option><option value="C">C 索引</option></select>
+    </div>
+    <div class="rb-bar" id="rbBar">—</div>
+  </section>
+  <section id="rbBody"></section>
+</main>
+<footer class="foot"><div class="foot-in">
+  <div><p class="brand-line">同构四六级</p><p class="foot-note">总根 × 场景词群 · 原创整理。</p></div>
+  <div class="foot-cols">
+    <div><span class="mini-label">词</span><a href="all-words.html">词总表</a><a href="wordnet3.html">v3 卡片流</a></div>
+    <div><span class="mini-label">法</span><a href="root4500.html">总根 4500</a><a href="matrix.html">根词矩阵</a></div>
+  </div>
+</div></footer>
+<script src="matrix-words.js"></script>
+<script src="root4500-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var MXR = window.MXR || [];
+  var R4 = window.R4 || { scenes: [], target: {} };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var kw = "", tier = "all";
+  var body = document.getElementById("rbBody");
+
+  var NET = {};
+  R4.scenes.forEach(function (s) { NET[s.name] = s.net; });
+
+  function wordsOf(scene) { return MXR.filter(function (r) { return r.scene === scene; }); }
+  function match(r) {
+    if (tier !== "all" && r.tier !== tier) return false;
+    if (!kw) return true;
+    return r.w.indexOf(kw) >= 0 || (r.zh || "").indexOf(kw) >= 0;
+  }
+
+  function card(scene, i) {
+    var all = wordsOf(scene);
+    var list = all.filter(match);
+    var shown = list.slice(0, 90);
+    return '<div class="rb-card"><h3>' + (i + 1) + " " + esc(scene) + ' <small>补网词 ' + esc(NET[scene] || "—") + " · 共 " + all.length + " 词</small></h3>" +
+      '<div class="rb-row" style="border:0"><span class="k">主根词</span><span class="v">work</span></div>' +
+      '<div class="rb-grid">' +
+      shown.map(function (r) {
+        return '<div class="rb-w"><b>' + esc(r.w) + '</b><span class="st st-' + r.st + '">' + r.st + "</span> " + esc(r.zh || "") + "</div>";
+      }).join("") + "</div>" +
+      (list.length > shown.length ? '<p style="font-size:12px;color:var(--muted);margin-top:6px">还有 ' + (list.length - shown.length) + " 词，用搜索或去词总表看全部。</p>" : "") +
+      "</div>";
+  }
+
+  function render() {
+    body.innerHTML = R4.scenes.map(card).join("");
+    var total = MXR.filter(match).length;
+    document.getElementById("rbBar").textContent = "匹配 " + total + " 词 · 显示每场景前 90 个";
+  }
+
+  document.getElementById("rbIn").addEventListener("input", function (e) { kw = e.target.value.trim().toLowerCase(); render(); });
+  document.getElementById("rbTier").addEventListener("change", function (e) { tier = e.target.value; render(); });
+  render();
+})();
+</script>
+<script src="kid-mode.js" defer></script>
+</body>
+</html>
