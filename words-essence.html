@@ -105,6 +105,7 @@
           (e.fr ? '<div class="we-fr">语法骨架：' + esc(e.fr) + "</div>" : "") + "</div>";
       }).join("") : '<div class="we-row">这套语料里暂无整句（只有词形统计）。</div>') +
       '<div class="we-row"><b>再运用：</b>遮住中文，看 ' + esc(x.w) + " 说一遍它的骨架，再用它造一句和校园生活有关的话。</div>" +
+      '<div class="we-row"><a href="wordnet-word.html?w=' + encodeURIComponent(x.w) + '">看它的词网 →</a></div>' +
       "</div></div>";
   }
   function render() {
